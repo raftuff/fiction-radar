@@ -300,28 +300,48 @@
     .bt-tag { font-size: .72rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); color: var(--ink-soft); line-height: 1.6; }
     .bt-tag--country { color: var(--accent-2); border-color: rgba(46,163,160,.4); }
     .bt-catch { font-family: var(--font-round); font-weight: 800; font-size: 1.12rem; color: #4a4540; line-height: 1.5 !important; margin: 0 0 14px !important; text-align: start; max-inline-size: 40ic; word-break: auto-phrase; }
-    .bt-card__top { display: flex; gap: 22px; align-items: flex-start; margin: 0 0 18px; }
+    .bt-card__top { display: flex; gap: 22px; align-items: flex-start; margin: 0 0 14px; }
     .bt-card__cover { flex: 0 0 140px; width: 140px; }
     .bt-card__cover img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 6px 18px rgba(60,45,30,.18); background: #f0ece3; }
     .bt-card__cover .no-cover { width: 100%; }
-    .bt-card__head { flex: 1; min-width: 0; max-inline-size: 474px; padding-top: 2px; }
-    .art-content .bt-card__title { font-family: var(--font-round); font-weight: 900; font-size: 1.42rem; line-height: 1.4; margin: 0 0 10px; overflow-wrap: anywhere; word-break: auto-phrase; }
-    .bt-biblio { margin: 0; font-size: .86rem; line-height: 1.7; color: #5a5348; }
-    .bt-biblio div { display: flex; gap: 10px; }
-    .bt-biblio div + div { margin-top: 2px; }
-    .bt-biblio dt { flex-shrink: 0; min-width: 4.5em; font-weight: 700; color: var(--ink-soft); }
-    .bt-biblio dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .bt-card__head { flex: 1; min-width: 0; padding-top: 2px; }
+    .art-content .bt-card__title { font-family: var(--font-round); font-weight: 900; font-size: 1.42rem; line-height: 1.4; margin: 0 0 6px; overflow-wrap: anywhere; word-break: auto-phrase; }
+    .bt-card__author { font-size: .9rem !important; font-weight: 700; color: #8a8378; line-height: 1.6 !important; margin: 0 !important; word-break: keep-all; overflow-wrap: anywhere; }
+    /* 書誌（北欧ミステリ30選の .nm-card__info と同じ型）：SPは書影の下に全幅の囲み、PCは右列に囲みなしで置く */
+    .bt-info { margin: 0 0 16px; padding: 8px 12px; background: #fbf7ef; border-radius: 8px; font-size: .8rem; line-height: 1.7; color: #5a5348; }
+    .bt-info div { display: flex; gap: 8px; }
+    .bt-info div + div { margin-top: 2px; }
+    .bt-info dt { flex-shrink: 0; font-weight: 700; color: var(--ink-soft); min-width: 4.5em; }
+    .bt-info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+    .bt-nw { white-space: nowrap; }
+    /* 選書ポイント：FICTION RADARの推薦コメントとして、あらすじ・読みどころと分けた控えめな囲み */
+    .bt-point { background: #f6efe2; border: 1px solid #e5d9c4; border-radius: 8px; padding: 13px 16px 12px; margin: 0 0 20px; }
+    .bt-point__title { font-family: var(--font-round); font-weight: 800; font-size: .8rem !important; color: #6b5a3c; letter-spacing: .04em; line-height: 1.4 !important; margin: 0 0 6px !important; }
+    .bt-point__recs { border-top: 1px dashed #d8c9ae; margin-top: 10px; padding-top: 8px; }
+    .bt-recs__h { font-size: .7rem !important; font-weight: 700; color: var(--ink-soft); line-height: 1.4 !important; margin: 0 0 3px !important; }
+    .bt-recs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    .bt-recs li { display: flex; gap: 4px; font-size: .78rem; line-height: 1.65; color: #5a5348; }
+    .bt-recs li::before { content: "✓"; color: var(--accent-2); font-weight: 800; flex-shrink: 0; }
     .bt-card__bottom { font-size: 16px; }
     .bt-card__bottom > * { max-inline-size: 40ic; text-align: start; }
-    .bt-block { margin: 0 0 14px; }
     .bt-why { list-style: none; margin: 0; padding: 0; }
-    .bt-why li { font-size: .92rem; line-height: 1.8; color: #3a3352; margin: 0 0 4px; }
+    .bt-why li { font-size: .9rem; line-height: 1.8; color: #3a3352; margin: 0 0 4px; }
     .bt-why li:last-child { margin-bottom: 0; }
     .bt-why__label { display: inline-block; font-size: .68rem; font-weight: 800; border-radius: 4px; padding: 0 6px; margin-right: 6px; border: 1px solid currentColor; vertical-align: 1px; }
     .bt-why__label--work { color: #7a4fb0; } .bt-why__label--series { color: #1f6f6c; } .bt-why__label--author { color: #8a6a1a; } .bt-why__label--edition { color: #6b6358; }
     .bt-text { font-size: 1rem !important; line-height: 1.9 !important; margin: 0 0 14px !important; }
     .bt-label { display: table; font-family: var(--font-round); font-weight: 800; font-size: .74rem; color: #1f6f6c; border: 1.5px solid rgba(46,163,160,.45); background: #fff; border-radius: 6px; padding: 1px 8px; margin: 0 0 6px; }
-    .bt-label--reason { color: #fff; background: var(--accent-4); border-color: var(--accent-4); }
+    /* PC（641px以上）：書影の右列に 作品名→著者→書誌。display:contents で並べ替え、DOM順＝SPの並び */
+    @media (min-width: 641px) {
+      .rank-item.bt-card { display: grid; grid-template-columns: 140px minmax(0, 478px); grid-template-rows: auto auto auto auto auto auto 1fr; column-gap: 22px; }
+      .bt-card__top, .bt-card__head, .bt-card__bottom { display: contents; }
+      .bt-rank, .bt-tags, .bt-catch { grid-column: 1 / -1; }
+      .bt-card__cover { grid-column: 1; grid-row: 4 / span 4; align-self: start; margin: 0 0 20px; }
+      .art-content .bt-card__title { grid-column: 2; grid-row: 4; padding-top: 2px; }
+      .bt-card__author { grid-column: 2; grid-row: 5; }
+      .bt-info { grid-column: 2; grid-row: 6; align-self: start; margin: 12px 0 20px; padding: 0; background: none; border-radius: 0; font-size: .84rem; }
+      .bt-card__bottom > :not(.bt-info) { grid-column: 1 / -1; }
+    }
     .bt-why__label--external { color: #fff; background: #3b4a6b; border-color: #3b4a6b; }
     .rank-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .86rem; }
     .rank-links a.is-ext { color: var(--ink-soft); font-weight: 500; }
@@ -358,13 +378,14 @@
       .bt-rank__no { font-size: 1.2rem; }
       .rank-item--gold .bt-rank__no { font-size: 1.5rem; }
       .bt-catch { font-size: 1rem; margin-bottom: 12px !important; }
-      .bt-card__top { gap: 14px; margin-bottom: 16px; }
+      .bt-card__top { gap: 14px; margin-bottom: 14px; }
       .bt-card__cover { flex-basis: clamp(105px, 32vw, 125px); width: clamp(105px, 32vw, 125px); }
-      .art-content .bt-card__title { font-size: 1.14rem; margin-bottom: 8px; }
-      .bt-biblio { font-size: .8rem; line-height: 1.6; }
-      .bt-biblio div { flex-direction: column; gap: 0; }
-      .bt-biblio div + div { margin-top: 4px; }
-      .bt-biblio dt { font-size: .72rem; min-width: 0; }
+      .art-content .bt-card__title { font-size: 1.14rem; margin-bottom: 4px; }
+      .bt-card__author { font-size: .84rem !important; }
+      .bt-info { font-size: .8rem; padding: 8px 11px; margin-bottom: 14px; }
+      .bt-info dt { min-width: 4em; }
+      .bt-point { padding: 12px 13px 11px; margin-bottom: 18px; }
+      .bt-recs { gap: 1px 12px; }
     }
   </style>
 </head>
@@ -463,14 +484,18 @@
             <a class="bt-card__cover" href="https://books.bunshun.jp/ud/book/num/9784167925147" target="_blank" rel="noopener"><img src="https://b-bunshun.ismcdn.jp/mwimgs/c/e/480/img_cec081fdd50f50ad3af60a4c57c3801a4841269.jpg" alt="『暗殺の冬』の書影（クリストフェル・カールソン）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">暗殺の冬</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>クリストフェル・カールソン</dd></div><div><dt>訳者</dt><dd>棚橋志行</dd></div><div><dt>出版社</dt><dd>文春文庫（文藝春秋）</dd></div><div><dt>刊行</dt><dd>2026年5月</dd></div></dl>
+              <p class="bt-card__author">クリストフェル・カールソン</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年5月、文春文庫から日本語版が刊行。著者の作品の本邦初紹介です。</li><li><span class="bt-why__label bt-why__label--work">作品</span>ニューヨーク・タイムズの年間ベスト・ミステリーに選ばれた作品です（出版社の紹介より）。</li><li><span class="bt-why__label bt-why__label--author">著者</span>著者は2024年にガラスの鍵賞を受けていますが、受賞作は本作とは別の作品です。</li><li><span class="bt-why__label bt-why__label--external">外部ランキング</span>「ミステリが読みたい！2027年版」（ミステリマガジン2027年1月号）海外篇で第3位。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>文春文庫（文藝春秋）／棚橋志行 訳／2026年5月／<span class="bt-nw">ISBN 978-4-16-792514-7</span></dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年5月、文春文庫から日本語版が刊行。著者の作品の本邦初紹介です。</li><li><span class="bt-why__label bt-why__label--work">作品</span>ニューヨーク・タイムズの年間ベスト・ミステリーに選ばれた作品です（出版社の紹介より）。</li><li><span class="bt-why__label bt-why__label--author">著者</span>著者は2024年にガラスの鍵賞を受けていますが、受賞作は本作とは別の作品です。</li><li><span class="bt-why__label bt-why__label--external">外部ランキング</span>「ミステリが読みたい！2027年版」（ミステリマガジン2027年1月号）海外篇で第3位。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>『殺人者の顔』が好き</li><li>骨太な北欧ミステリ</li><li>文学的な犯罪小説</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>1986年の冬、スウェーデン首相が暗殺された夜に、北部の寒村でひとりの女性が殺される。暗殺事件の余波で捜査は十分に行われず、犯人は第二、第三の事件を重ねていく。最初の被害者を救えなかった刑事スヴェンは単身で追い続け、その執念は警官になった息子ヴィダルへと受け継がれる。そして現在、作家の「私」が村に帰郷し、かつてスヴェンの相棒だった老女エヴィと出会う。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>二世代の刑事と、帰郷した作家。三つの視点と三十年以上の時間が重なり合い、国じゅうを揺るがした事件の陰で見過ごされた犯罪が、少しずつ輪郭を現していきます。派手な展開に頼らず、社会の翳りと人の業をじっくりと描く。硬質で美しい文体なのに、先が気になって止まらない。管理人が今年いちばん時間をかけて読み、1位に選んだ作品です。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>『殺人者の顔』のような骨太な北欧ミステリが好きな人／文学的な手ざわりのある犯罪小説を探している人。</p>
             <p class="rank-links"><a href="book.html?id=ansatsu-no-fuyu">作品詳細を見る →</a><a href="nordic-mystery-best-30.html#n-ansatsu-no-fuyu">北欧ミステリおすすめ30選での紹介を読む →</a><a class="is-ext" href="https://books.bunshun.jp/ud/book/num/9784167925147" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4167925141" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -484,14 +509,18 @@
             <a class="bt-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000448109/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/448109.jpg" alt="『ブラッディダイスの殺人 上』の書影（M・W・クレイヴン）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">ブラッディダイスの殺人（上・下）</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>M・W・クレイヴン</dd></div><div><dt>訳者</dt><dd>東野さやか</dd></div><div><dt>出版社</dt><dd>ハヤカワ・ミステリ文庫（早川書房）</dd></div><div><dt>刊行</dt><dd>2026年8月</dd></div><div><dt>シリーズ</dt><dd>〈ワシントン・ポー〉シリーズ第7作</dd></div></dl>
+              <p class="bt-card__author">M・W・クレイヴン</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年8月刊。〈ワシントン・ポー〉シリーズの第7作です。</li><li><span class="bt-why__label bt-why__label--series">シリーズ</span>シリーズ累計30万部（出版社の紹介より）。第1作『ストーンサークルの殺人』は英国推理作家協会賞ゴールド・ダガーを受賞しています。</li><li><span class="bt-why__label bt-why__label--external">外部ランキング</span>「ミステリが読みたい！2027年版」（ミステリマガジン2027年1月号）海外篇で第6位。</li></ul></div>
+            <dl class="bt-info"><div><dt>シリーズ</dt><dd>〈ワシントン・ポー〉シリーズ第7作</dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／東野さやか 訳／2026年8月／<span class="bt-nw">ISBN 978-4-15-184259-7</span>（上巻）</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年8月刊。〈ワシントン・ポー〉シリーズの第7作です。</li><li><span class="bt-why__label bt-why__label--series">シリーズ</span>シリーズ累計30万部（出版社の紹介より）。第1作『ストーンサークルの殺人』は英国推理作家協会賞ゴールド・ダガーを受賞しています。</li><li><span class="bt-why__label bt-why__label--external">外部ランキング</span>「ミステリが読みたい！2027年版」（ミステリマガジン2027年1月号）海外篇で第6位。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>安定して面白い英国ミステリ</li><li>個性的な捜査コンビもの</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>英国各地で、17人の市民が同じ手口で射殺される。被害者どうしにつながりは見つからず、犯人の目的もわからない。政府は事件解決の切り札として、解散していた重大犯罪分析課の元メンバーを呼び集める。久しぶりに顔をそろえたポーとティリー。やがてティリーは、17の犯行現場の選び方に、特殊なサイコロを使ったような法則が隠れていることに気づく。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>偏屈だが有能な捜査官ポーと、人付き合いは苦手でも天才的な分析官ティリー。二人の掛け合いと、緻密に張られた伏線というシリーズの持ち味に、本作では無差別に見える連続射殺の「法則」を読み解く知的なサスペンスが加わります。管理人はシリーズ第1作の紹介で「シリーズすべてが最高と言いたくなる」と書いたほどのファン。シリーズを追ってきた人には外せない最新作です。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>安定して面白い英国ミステリを探している人／キャラクターの立った捜査コンビものが好きな人。</p>
             <p class="rank-links"><a href="book.html?id=stone-circle">シリーズ第1作の詳細を見る →</a><a href="cwa-gold-dagger.html#c-puppet-show">第1作をCWAダガー賞特集で読む →</a><a href="translated-fiction-2026.html#b-the-final-vow">年間カタログ（8月）で見る →</a><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000448109/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4151842594" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -505,14 +534,18 @@
             <a class="bt-card__cover" href="https://www.kodansha.co.jp/book/products/0000388937" target="_blank" rel="noopener"><img src="https://dvs-cover.kodansha.co.jp/0000388937/psd2tTt5PSxWmzKRLy8brWtYhnp87zvz6bCFSgSG.jpg" alt="『空、はてしない青 上』の書影（メリッサ・ダ・コスタ）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">空、はてしない青（上・下）</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>メリッサ・ダ・コスタ</dd></div><div><dt>訳者</dt><dd>山本知子</dd></div><div><dt>出版社</dt><dd>講談社</dd></div><div><dt>刊行</dt><dd>2025年9月</dd></div><div><dt>原題</dt><dd>Tout le bleu du ciel</dd></div></dl>
+              <p class="bt-card__author">メリッサ・ダ・コスタ</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年本屋大賞・翻訳小説部門で1位（講談社の受賞情報より）。日本語版は2025年9月刊ですが、受賞をきっかけに2026年に大きな注目を集めました。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>講談社／山本知子 訳／2025年9月／<span class="bt-nw">ISBN 978-4-06-535416-2</span>（上巻）</dd></div><div><dt>原題</dt><dd>Tout le bleu du ciel</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年本屋大賞・翻訳小説部門で1位（講談社の受賞情報より）。日本語版は2025年9月刊ですが、受賞をきっかけに2026年に大きな注目を集めました。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>命や時間を考える物語</li><li>旅を描いた小説</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>26歳のエミルは若年性アルツハイマー病と宣告され、余命は長くても2年だと告げられる。病院や周囲の同情から逃れたい彼は、キャンピングカーで最後の旅に出る同行者を掲示板で募集する。待ち合わせ場所に現れたのは、ジョアンヌと名乗る小柄な若い女性。自分のことは何も語らない彼女と、エミルはピレネー山脈へ向けて走り出す。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>喪失と別れを扱いながら、旅の途中の風景や出会う人々、少しずつ近づいていく二人の距離が、物語に穏やかな明るさを与えています。過去を語らないジョアンヌが何を抱えているのかも、ページをめくらせる力に。ミステリ中心のFICTION RADARでは異色の選出ですが、日本の読者に広く届いた2026年の翻訳小説として外せませんでした。フランスではデビュー作ながらミリオンセラーになっています。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>命や時間について考える物語を読みたい人／旅を描いた小説が好きな人。</p>
             <p class="rank-links"><a class="is-ext" href="https://www.kodansha.co.jp/book/products/0000388937" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4065354161" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -526,14 +559,18 @@
             <a class="bt-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0005210533/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/5210533.jpg" alt="『オービタル ある一日の16回の夜明け』の書影（サマンサ・ハーヴィー）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">オービタル ある一日の16回の夜明け</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>サマンサ・ハーヴィー</dd></div><div><dt>訳者</dt><dd>小澤身和子</dd></div><div><dt>出版社</dt><dd>ハヤカワ・プラス（早川書房）</dd></div><div><dt>刊行</dt><dd>2026年7月</dd></div><div><dt>原題</dt><dd>Orbital</dd></div></dl>
+              <p class="bt-card__author">サマンサ・ハーヴィー</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2024年ブッカー賞受賞作。日本語版は2026年7月刊。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>ハヤカワ・プラス（早川書房）／小澤身和子 訳／2026年7月／<span class="bt-nw">ISBN 978-4-15-210533-2</span></dd></div><div><dt>原題</dt><dd>Orbital</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2024年ブッカー賞受賞作。日本語版は2026年7月刊。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>静かな文学</li><li>宇宙・地球規模の視点</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>地球の軌道上を回る国際宇宙ステーションで、国籍の異なる6人の飛行士が任務にあたっている。一日のあいだに、彼らは16回の日の出と日の入りを迎える。実験や点検の合間に、窓の外を流れる地球を見つめながら、それぞれが家族や過去を思う。地上から母の死の知らせを受けた日本人飛行士がいて、壊れかけた結婚と向き合う飛行士もいる。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>事件も大きな対立も起きない、たった一日の物語です。そのかわり、眼下を流れる大陸や海、雲の描写と、6人の内面が静かに重ねられていきます。224ページの短い長篇に、地球と人間の時間がぎゅっと詰まっているのが魅力。SFとして読むより、宇宙という視点から地上の暮らしを見つめ直す文学と捉えると、この作品の良さがいちばん伝わります。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>静かな文学が好きな人／宇宙や地球規模の視点に惹かれる人。</p>
             <p class="rank-links"><a href="translated-fiction-2026.html#b-orbital">年間カタログ（7月）で見る →</a><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0005210533/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/415210533X" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -547,14 +584,18 @@
             <a class="bt-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0005210514/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/5210514.jpg" alt="『預言者の歌』の書影（ポール・リンチ）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">預言者の歌</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>ポール・リンチ</dd></div><div><dt>訳者</dt><dd>栩木伸明</dd></div><div><dt>出版社</dt><dd>ハヤカワ・プラス（早川書房）</dd></div><div><dt>刊行</dt><dd>2026年5月</dd></div><div><dt>原題</dt><dd>Prophet Song</dd></div></dl>
+              <p class="bt-card__author">ポール・リンチ</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2023年ブッカー賞受賞のディストピア小説。日本語版は2026年5月刊。</li><li><span class="bt-why__label bt-why__label--work">作品</span>管理人が読了し、作品詳細ページに感想を書いている一作です。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>ハヤカワ・プラス（早川書房）／栩木伸明 訳／2026年5月／<span class="bt-nw">ISBN 978-4-15-210514-1</span></dd></div><div><dt>原題</dt><dd>Prophet Song</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2023年ブッカー賞受賞のディストピア小説。日本語版は2026年5月刊。</li><li><span class="bt-why__label bt-why__label--work">作品</span>管理人が読了し、作品詳細ページに感想を書いている一作です。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>社会派ディストピア</li><li>文体で味わう世界観</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>近未来のアイルランド。政府は全体主義へと傾き、教員組合の幹部である夫ラリーが国家警察に連行される。生物学の研究者で、四人の子の母でもあるエイリッシュは、夫の帰りを待つか、子どもたちを連れて国外へ逃れるかの決断を迫られていく。何とかなるはずだった日常は、少しずつ、しかし確実に崩れ始めていた。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>改行や段落の区切りを極端に絞った文体が、逃げ場のない不安をそのまま読者に流し込んできます。管理人は本作を『1984年』に近い読み味としつつ、「そこへ向かう途中で普通の人が何を失っていくのかを描いた小説」と評しました。政治の話としてではなく、台所や子ども部屋にまで染み込んでくる恐怖として描かれる。そこに、この作品ならではの切実さがあります。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>社会派のディストピア小説を読みたい人／文体で世界観を体感したい人。</p>
             <p class="rank-links"><a href="book.html?id=prophet-song">作品詳細と管理人メモを読む →</a><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0005210514/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4152105143" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -568,14 +609,18 @@
             <a class="bt-card__cover" href="https://www.kawade.co.jp/np/isbn/9784309209289/" target="_blank" rel="noopener"><img src="https://www.kawade.co.jp/img/cover_l/9784309209289.jpg" alt="『ジェイムズ』の書影（パーシヴァル・エヴェレット）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">ジェイムズ</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>パーシヴァル・エヴェレット</dd></div><div><dt>訳者</dt><dd>木原善彦</dd></div><div><dt>出版社</dt><dd>河出書房新社</dd></div><div><dt>刊行</dt><dd>2025年6月</dd></div><div><dt>原題</dt><dd>James</dd></div></dl>
+              <p class="bt-card__author">パーシヴァル・エヴェレット</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>ピュリツァー賞（2025年）と全米図書賞（2024年）をダブル受賞。カーカス賞なども受けています。</li><li><span class="bt-why__label bt-why__label--work">作品</span>2026年本屋大賞・翻訳小説部門3位。日本語版は2025年6月刊。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>河出書房新社／木原善彦 訳／2025年6月／<span class="bt-nw">ISBN 978-4-309-20928-9</span></dd></div><div><dt>原題</dt><dd>James</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>ピュリツァー賞（2025年）と全米図書賞（2024年）をダブル受賞。カーカス賞なども受けています。</li><li><span class="bt-why__label bt-why__label--work">作品</span>2026年本屋大賞・翻訳小説部門3位。日本語版は2025年6月刊。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>現代アメリカ文学の話題作</li><li>古典の「読み替え」</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>南北戦争前のミズーリ州。自分がよそへ売られることになると知った奴隷のジムは、生き延びるために逃亡を決意する。家出してきた少年ハックとともにミシシッピ川を下る旅は、奴隷主や追っ手、ペテン師たちが待ち受ける過酷なものだった。マーク・トウェインの古典『ハックルベリー・フィンの冒険』を、ジムの側から語り直した長篇。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>原典では脇役だったジムが、自らの名前と声、知性を取り戻していく物語です。白人の前では話し方を使い分けるといった設定が、痛烈な皮肉とユーモアを生み、古典の見え方をがらりと変えてくれます。逃避行の冒険小説として読み進められる一方、奴隷制が人をどう扱ったのかという問いは鋭い。アメリカでは2024年の年間ベストに最も多く選ばれた一冊です（出版社の紹介より）。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>現代アメリカ文学の話題作を押さえたい人／古典の「読み替え」に興味がある人。</p>
             <p class="rank-links"><a class="is-ext" href="https://www.kawade.co.jp/np/isbn/9784309209289/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4309209289" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -589,14 +634,18 @@
             <a class="bt-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000012526/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/12526.jpg" alt="『反ミーム部門は存在しない』の書影（qntm）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">反ミーム部門は存在しない</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>qntm</dd></div><div><dt>訳者</dt><dd>鳴庭真人</dd></div><div><dt>出版社</dt><dd>ハヤカワ文庫SF（早川書房）</dd></div><div><dt>刊行</dt><dd>2026年7月</dd></div><div><dt>原題</dt><dd>There Is No Antimemetics Division</dd></div></dl>
+              <p class="bt-card__author">qntm</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年7月、ハヤカワ文庫SFで日本語版が刊行。作家・梨さんが推薦しています（出版社の紹介より）。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>ハヤカワ文庫SF（早川書房）／鳴庭真人 訳／2026年7月／<span class="bt-nw">ISBN 978-4-15-012526-4</span></dd></div><div><dt>原題</dt><dd>There Is No Antimemetics Division</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年7月、ハヤカワ文庫SFで日本語版が刊行。作家・梨さんが推薦しています（出版社の紹介より）。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>奇妙な設定のSF・ホラー</li><li>枠に収まらない作品</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>人の記憶や記録から自らを消し去る、得体の知れない存在「反ミーム」。人類を守るため、その脅威にひそかに立ち向かう秘密組織の部門がある。しかし相手を認識しても、すぐに忘れてしまう。職員たちは、自分が何と戦っていたのかさえ覚えていられない。インターネット上の共同創作「SCP財団」から生まれた物語。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>「覚えていられない」という設定そのものが、物語の組み立てにまで入り込んでいるのが本作の面白さ。読んでいる側も、登場人物と同じように何かが抜け落ちていく感覚を味わうことになります。SFの発想とホラーの不気味さが混ざり合った、ジャンルの境目にある作品。インターネット発の物語が一冊の長篇として翻訳されたという点でも、今年の翻訳SFの中で異色の存在です。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>奇妙な設定のSF・ホラーが好きな人／既存の枠に収まらない作品を探している人。</p>
             <p class="rank-links"><a href="translated-fiction-2026.html#b-antimemetics-division">年間カタログ（7月）で見る →</a><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000012526/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4150125260" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -610,14 +659,18 @@
             <a class="bt-card__cover" href="https://www.kawade.co.jp/np/isbn/9784309209524/" target="_blank" rel="noopener"><img src="https://www.kawade.co.jp/img/cover_l/9784309209524.jpg" alt="『絶滅種たちの国』の書影（マリア・レヴァ）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">絶滅種たちの国</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>マリア・レヴァ</dd></div><div><dt>訳者</dt><dd>山北めぐみ</dd></div><div><dt>出版社</dt><dd>河出書房新社</dd></div><div><dt>刊行</dt><dd>2026年8月</dd></div><div><dt>原題</dt><dd>Endling</dd></div></dl>
+              <p class="bt-card__author">マリア・レヴァ</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2025年ブッカー賞のロングリストに選出（出版社の著者紹介より）。日本語版は2026年8月刊。</li><li><span class="bt-why__label bt-why__label--work">作品</span>著者のデビュー長篇です。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>河出書房新社／山北めぐみ 訳／2026年8月／<span class="bt-nw">ISBN 978-4-309-20952-4</span></dd></div><div><dt>原題</dt><dd>Endling</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2025年ブッカー賞のロングリストに選出（出版社の著者紹介より）。日本語版は2026年8月刊。</li><li><span class="bt-why__label bt-why__label--work">作品</span>著者のデビュー長篇です。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>一筋縄でいかない世界文学</li><li>ユーモアと批評性</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>戦争の影が迫るウクライナ。絶滅危惧種のカタツムリを守るため、移動ラボのトレーラーで暮らす研究者イェヴァは、資金を得るために外国人男性向けの婚活ツアーに参加している。そこで出会った18歳のナスチャが打ち明けたのは、ツアーに集まった独身男性たちを大量に誘拐するという計画だった。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>絶滅寸前のカタツムリ、花嫁ビジネス、誘拐計画、女性たちの抗議運動。奇妙な要素がぶつかり合いながら、物語はダークなユーモアとともに思わぬ方向へ転がっていきます。悲惨な現実を正面から描くのではなく、喜劇の手ざわりで包むことで、かえって戦争の理不尽さが際立つ。パーシヴァル・エヴェレットが推薦の言葉を寄せており、6位の『ジェイムズ』と並べて読むのも一興です。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>一筋縄でいかない世界文学を読みたい人／ユーモアと批評性が同居した小説が好きな人。</p>
             <p class="rank-links"><a href="translated-fiction-2026.html#b-endling">年間カタログ（8月）で見る →</a><a class="is-ext" href="https://www.kawade.co.jp/np/isbn/9784309209524/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4309209521" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -631,14 +684,18 @@
             <a class="bt-card__cover" href="https://www.tsogen.co.jp/np/isbn/9784488229061/" target="_blank" rel="noopener"><img src="https://www.tsogen.co.jp/img/cover_image_l/22906.jpg" alt="『スズメバチ』の書影（マルク・ラーベ）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">スズメバチ</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>マルク・ラーベ</dd></div><div><dt>訳者</dt><dd>酒寄進一</dd></div><div><dt>出版社</dt><dd>創元推理文庫（東京創元社）</dd></div><div><dt>刊行</dt><dd>2026年6月</dd></div><div><dt>シリーズ</dt><dd>〈刑事トム・バビロン〉シリーズ第3作</dd></div></dl>
+              <p class="bt-card__author">マルク・ラーベ</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年6月刊。〈刑事トム・バビロン〉シリーズ第3作です。</li><li><span class="bt-why__label bt-why__label--series">シリーズ</span>全4作のシリーズは、本国ドイツで累計発行部数43万部を超えています（出版社の紹介より）。</li></ul></div>
+            <dl class="bt-info"><div><dt>シリーズ</dt><dd>〈刑事トム・バビロン〉シリーズ第3作</dd></div><div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／酒寄進一 訳／2026年6月／<span class="bt-nw">ISBN 978-4-488-22906-1</span></dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年6月刊。〈刑事トム・バビロン〉シリーズ第3作です。</li><li><span class="bt-why__label bt-why__label--series">シリーズ</span>全4作のシリーズは、本国ドイツで累計発行部数43万部を超えています（出版社の紹介より）。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>英米・北欧以外のミステリ</li><li>テンポの速いサスペンス</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>ベルリンで開かれたロックスター、ブラッド・ギャロウェイのライブ。演奏の最中、一人の女性が彼に謎の封筒を手渡す。中のアルミケースには、凝固した血の上に小さな白い羽根が載せられていた。翌日、警察のゲストハウスでブラッドが血まみれの死体となって見つかる。刑事トム・バビロンは、臨床心理士のジータとともに捜査に乗り出す。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>不気味な「贈り物」から始まる事件が、息つく間もなく次の展開へと連鎖していくスピード感が持ち味です。ベルリンという都市の空気と、それぞれに過去を抱えたトムとジータの関係も読みどころ。著者は10代から映像制作に携わり、映像制作会社を経営していた経歴の持ち主です（出版社の紹介より）。シリーズを順に追うなら、第1作『17の鍵』からどうぞ。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>英米・北欧以外の海外ミステリを開拓したい人／テンポの速いサスペンスが好きな人。</p>
             <p class="rank-links"><a href="translated-fiction-2026.html#b-die-hornisse">年間カタログ（6月）で見る →</a><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488229061/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4488229069" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
@@ -652,14 +709,18 @@
             <a class="bt-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000012506/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/12506.jpg" alt="『プロジェクト・ヘイル・メアリー 上』の書影（アンディ・ウィアー）" width="236" height="340" loading="lazy" decoding="async" /></a>
             <div class="bt-card__head">
               <h3 class="bt-card__title">プロジェクト・ヘイル・メアリー（上・下）</h3>
-              <dl class="bt-biblio"><div><dt>著者</dt><dd>アンディ・ウィアー</dd></div><div><dt>訳者</dt><dd>小野田和子</dd></div><div><dt>出版社</dt><dd>ハヤカワ文庫SF（早川書房）</dd></div><div><dt>刊行</dt><dd>文庫版 2026年1月（単行本 2021年12月）</dd></div><div><dt>原題</dt><dd>Project Hail Mary</dd></div></dl>
+              <p class="bt-card__author">アンディ・ウィアー</p>
             </div>
           </div>
           <div class="bt-card__bottom">
-            <div class="bt-block"><span class="bt-label bt-label--reason">2026年に読む理由</span><ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年3月20日、ライアン・ゴズリング主演の映画が日米同時公開されました。</li><li><span class="bt-why__label bt-why__label--edition">この版</span>2026年1月に文庫版（上・下）が刊行。2026年の新作ではなく、「いま読み返す価値がある作品」として選んでいます。</li></ul></div>
+            <dl class="bt-info"><div><dt>日本語版</dt><dd>ハヤカワ文庫SF（早川書房）／小野田和子 訳／文庫版 2026年1月（単行本 2021年12月）／<span class="bt-nw">ISBN 978-4-15-012506-6</span>（上巻）</dd></div><div><dt>原題</dt><dd>Project Hail Mary</dd></div></dl>
+            <div class="bt-point">
+              <p class="bt-point__title">選書ポイント</p>
+              <ul class="bt-why"><li><span class="bt-why__label bt-why__label--work">作品</span>2026年3月20日、ライアン・ゴズリング主演の映画が日米同時公開されました。</li><li><span class="bt-why__label bt-why__label--edition">この版</span>2026年1月に文庫版（上・下）が刊行。2026年の新作ではなく、「いま読み返す価値がある作品」として選んでいます。</li></ul>
+              <div class="bt-point__recs"><p class="bt-recs__h">こんな人におすすめ</p><ul class="bt-recs"><li>映画から原作へ</li><li>前向きで痛快なSF</li></ul></div>
+            </div>
             <p class="bt-text"><span class="bt-label">あらすじ</span>目を覚ますと、男は宇宙船の中にいた。自分の名前も、なぜここにいるのかも思い出せない。そばにいるのは、すでに息絶えた乗組員だけ。断片的によみがえる記憶から、彼は自分がもともと科学教師だったこと、そして太陽の異常で滅びかけた地球を救うため、遠い星系へ送り込まれたことを知っていく。</p>
             <p class="bt-text"><span class="bt-label">読みどころ</span>科学の知識を武器に、目の前の問題を一つずつ解いていく過程が痛快で、理系の謎解きとしても読みごたえがあります。そこにユーモアと、物語の途中で訪れる思いがけない出会いが加わり、宇宙SFの醍醐味がたっぷり。事前の情報が少ないほど驚きが大きい作品なので、映画を観る前に原作から入るのもひとつの楽しみ方です。</p>
-            <p class="rank-osusume"><b>こんな人におすすめ：</b>映画を観て原作も読みたくなった人／前向きで痛快なSFを読みたい人。</p>
             <p class="rank-links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000012506/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a class="is-ext" href="https://calil.jp/book/4150125066" target="_blank" rel="noopener">図書館で探す（カーリル） ↗</a></p>
           </div>
         </article>
