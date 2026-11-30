@@ -1343,9 +1343,9 @@ const CURATOR_KEY = "__curator"; // 「管理人おすすめ」絞り込み用�
 /* カテゴリページ定義（category.html?cat=<key> で固有URL）。
    データは books 一元管理。各カテゴリは sectionId で books から抽出する。 */
 const CATEGORIES = {
-  "new":         { sectionId: "新着・注目の翻訳本",     h1: "新着・注目の翻訳本", title: "新着・注目の翻訳本｜FICTION RADAR", desc: "いま話題の翻訳本や、いまあらためて注目したい海外小説をピックアップ。FICTION RADARの新着・注目カテゴリ。" },
-  "awards":      { sectionId: "受賞作",                 h1: "受賞作",             title: "受賞作｜FICTION RADAR",             desc: "ブッカー賞、ダガー賞など、海外文学賞・ミステリー賞の受賞作を日本語で読めるガイド。" },
-  "adaptations": { sectionId: "映像化原作",             h1: "映像化原作",         title: "映像化原作｜FICTION RADAR",         desc: "ドラマ化・映画化された海外小説の原作を紹介する翻訳小説ガイド。" },
+  "new":         { page: "books-new.html", sectionId: "新着・注目の翻訳本",     h1: "新着・注目の翻訳本", title: "新着・注目の翻訳本｜FICTION RADAR", desc: "いま話題の翻訳本や、いまあらためて注目したい海外小説をピックアップ。FICTION RADARの新着・注目カテゴリ。" },
+  "awards":      { page: "books-awards.html", sectionId: "受賞作", h1: "受賞作品",             title: "受賞作｜FICTION RADAR",             desc: "ブッカー賞、ダガー賞など、海外文学賞・ミステリー賞の受賞作を日本語で読めるガイド。" },
+  "adaptations": { page: "books-adaptations.html", sectionId: "映像化原作", h1: "映像化作品",         title: "映像化原作｜FICTION RADAR",         desc: "ドラマ化・映画化された海外小説の原作を紹介する翻訳小説ガイド。" },
   "suspense":    { sectionId: "サスペンス・犯罪小説",   h1: "サスペンス・犯罪小説", title: "サスペンス小説｜FICTION RADAR",     desc: "サスペンス・犯罪小説・心理スリラーの海外作品を日本語で読めるガイド。" },
   "dystopia":    { sectionId: "社会派・ディストピア",   h1: "社会派・ディストピア", title: "社会派・ディストピア小説｜FICTION RADAR", desc: "社会派文学・ディストピア小説の海外作品を紹介する翻訳小説ガイド。" },
   "classics":    { sectionId: "名作・定番",             h1: "名作・定番",         title: "名作・定番｜FICTION RADAR",         desc: "いつ読んでも色あせない海外小説の名作・定番を紹介する翻訳小説ガイド。" },
@@ -1534,7 +1534,7 @@ function mainTitle(book) {
 /* =========================================================
    一覧ページ（index.html）
    ========================================================= */
-const TOP_CATALOG_STEP = 12; // TOPカタログの初期表示件数＝「もっと作品を見る」1回で追加する件数
+const TOP_CATALOG_STEP = 9; // TOPカタログの初期表示件数＝「もっと作品を見る」1回で追加する件数
 const state = { query: "", genre: "all", activeSection: "all", topCount: TOP_CATALOG_STEP };
 
 function cardHtml(book) {
@@ -1657,6 +1657,13 @@ function renderIndex() {
   // 全作品を更新日の新しい順に、各作品1回だけ表示。まず12件、「もっと見る」で全件。
   // カテゴリは棚ではなくカード上のタグ＋一覧ページへの導線として扱う。
   const catalog = applyFilters(books.filter((b) => b.translationStatus === "translated"));
+  // TOP：注目の海外小説は9作品だけ。検索・絞り込み・追加表示は作品一覧ページ（books.html）に任せる。
+  // 「すべての作品を見る」リンクは index.html の固定HTML
+  if (setHead("注目の海外小説", "いま話題の翻訳本や、いまあらためて注目したい海外小説を紹介します。")) {
+    root.innerHTML = `<div class="cards">${catalog.slice(0, TOP_CATALOG_STEP).map(cardHtml).join("")}</div>`;
+    initCovers(root);
+    return;
+  }
   // 検索・絞り込み中も同じく topCount 件ずつ（初期12件、「もっと作品を見る」で＋12件ずつ）。
   // 条件を変えたら setupIndexControls 側で topCount を12件に戻す
   const limit = state.topCount;
@@ -1671,12 +1678,13 @@ function renderIndex() {
   // カテゴリページへの導線（固有URL）
   const catItems = Object.keys(CATEGORIES)
     .filter((key) => !CATEGORIES[key].hidden)
-    .map((key) => `<a class="cat-link" href="category.html?cat=${key}">${escapeHtml(CATEGORIES[key].h1)}</a>`)
+    .map((key) => `<a class="cat-link" href="${CATEGORIES[key].page || "category.html?cat=" + key}">${escapeHtml(CATEGORIES[key].h1)}</a>`)
     .join("");
   const catNav = `<nav class="cat-nav" aria-label="カテゴリから探す"><span class="cat-nav__label">カテゴリから探す：</span>${catItems}</nav>`;
 
-  if (setHead("作品一覧", "いま話題の翻訳本や、いまあらためて注目したい海外小説を紹介します。")) {
-    root.innerHTML = `<div class="cards">${cards}</div>${moreBtn}${catNav}`;
+  if (setHead("注目の海外小説", "いま話題の翻訳本や、いまあらためて注目したい海外小説を紹介します。")) {
+    // 試作：カテゴリ導線はTOPの「カテゴリから探す」セクション（固定HTML）へ移動
+    root.innerHTML = `<div class="cards">${cards}</div>${moreBtn}`;
   } else {
     root.innerHTML = `
     <section class="section">
@@ -1955,7 +1963,7 @@ function renderDetail() {
   if (!book) {
     root.innerHTML = `
       <p class="empty empty--big">作品が見つかりませんでした。<br>
-      <a class="back-link" href="index.html">← 一覧に戻る</a></p>`;
+      <a class="back-link" href="books.html">← 作品一覧に戻る</a></p>`;
     document.title = "作品が見つかりません｜FICTION RADAR";
     return;
   }
@@ -2031,7 +2039,7 @@ function detailHtml(book) {
     : `<span class="chip chip--wait">翻訳待ち（日本語版なし）</span>`;
 
   return `
-    <p class="d-back"><a class="back-link" href="index.html">← 一覧に戻る</a></p>
+    <p class="d-back"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
 
     <div class="d-hero">
       <div class="d-cover">${coverHtml(book, "cover--detail", productUrl(book))}
@@ -2062,7 +2070,7 @@ function detailHtml(book) {
     ${relatedBlock}
     ${linksBlock}
 
-    <p class="d-back d-back--bottom"><a class="back-link" href="index.html">← 一覧に戻る</a></p>
+    <p class="d-back d-back--bottom"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
   `;
 }
 
@@ -2088,11 +2096,21 @@ function renderCategory() {
   if (!root) return;
   const key = getParam("cat");
   const conf = CATEGORIES[key];
+  // 作品一覧ページへ移した分類（受賞作品・映像化作品・新着）は、新しいURLへ転送（履歴を残さない）
+  if (conf && conf.page) {
+    // 転送先は books-*.html（転送処理を持たない静的ページ）なので、転送ループにはならない
+    setAttrBySel("#seo-canonical", "href", SITE_BASE + conf.page);
+    document.title = conf.title;
+    root.innerHTML = `<p class="empty empty--big">「${escapeHtml(conf.h1)}」の一覧は新しいページに移りました。<br>
+      <a class="back-link" href="${conf.page}">${escapeHtml(conf.h1)}の一覧へ移動する →</a></p>`;
+    location.replace(conf.page);
+    return;
+  }
 
   if (!conf) {
     document.title = "カテゴリ｜FICTION RADAR";
     root.innerHTML = `<p class="empty empty--big">カテゴリが見つかりませんでした。<br>
-      <a class="back-link" href="index.html">← 作品一覧に戻る</a></p>`;
+      <a class="back-link" href="books.html">← 作品一覧に戻る</a></p>`;
     return;
   }
 
@@ -2108,14 +2126,123 @@ function renderCategory() {
   const cards = list.map(cardHtml).join("") || `<p class="empty">このカテゴリの作品はまだありません。</p>`;
 
   root.innerHTML = `
-    <p class="d-back"><a class="back-link" href="index.html">← 作品一覧に戻る</a></p>
+    <p class="d-back"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
     <div class="section__head">
       <h1 class="section__title">${escapeHtml(conf.h1)}</h1>
       <p class="section__note">${escapeHtml(note)}</p>
     </div>
     <div class="cards">${cards}</div>
-    <p class="d-back d-back--bottom"><a class="back-link" href="index.html">← 作品一覧に戻る</a></p>`;
+    <p class="d-back d-back--bottom"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>`;
   initCovers(root);
+}
+
+
+/* =========================================================
+   作品一覧ページ（books.html / books-awards.html / books-adaptations.html / books-new.html）
+   4ページとも同じ機能・同じデザイン。違うのは初期表示の分類だけ（ページごとに固有URL・H1・title）。
+   作品データは books の一元管理。各ページの初期HTML（対象作品のカード）は books-generator が
+   ここと同じ関数で書き出すので、JSを実行しなくても対象作品とリンクを取得できる。
+   ========================================================= */
+const BOOK_LISTS = {
+  all:         { file: "books.html",             tab: "すべての作品",   h1: "海外小説 作品一覧",
+                 title: "海外小説 作品一覧｜FICTION RADAR",
+                 desc: "FICTION RADARで紹介している海外小説の作品一覧。受賞作品・映像化作品・新着の翻訳本を、タイトル・著者・キーワードやジャンルから探せます。",
+                 lead: "FICTION RADARで紹介している海外小説の一覧です。分類・キーワード・ジャンルを組み合わせて探せます。" },
+  awards:      { file: "books-awards.html",      tab: "受賞作品",       cat: "awards",
+                 title: "受賞作品 一覧｜海外文学賞・ミステリー賞の翻訳小説｜FICTION RADAR" },
+  adaptations: { file: "books-adaptations.html", tab: "映像化作品",     cat: "adaptations",
+                 title: "映像化作品 一覧｜ドラマ化・映画化された海外小説｜FICTION RADAR" },
+  new:         { file: "books-new.html",         tab: "新着・注目作品", cat: "new",
+                 title: "新着・注目の翻訳本｜FICTION RADAR" },
+};
+const BOOKS_STEP = 24; // 初期表示件数＝「もっと見る」1回で追加する件数
+
+/* 分類ごとの対象作品（カテゴリページと同じ抽出。並びは applyFilters と同じ：追加日の新しい順） */
+function bookListBase(key) {
+  const conf = BOOK_LISTS[key];
+  if (!conf || !conf.cat) return books.filter((b) => b.translationStatus === "translated");
+  const sec = SECTIONS.find((s) => s.id === CATEGORIES[conf.cat].sectionId);
+  if (sec && sec.weekly) {
+    const picks = books.filter((b) => b.weeklyPick === true);
+    return picks.length ? picks : books.filter((b) => b.section.includes(sec.id));
+  }
+  return books.filter((b) => sec && b.section.includes(sec.id));
+}
+function bookListMeta(key) {
+  const conf = BOOK_LISTS[key];
+  if (!conf.cat) return conf;
+  const c = CATEGORIES[conf.cat];
+  return Object.assign({ h1: c.h1, desc: c.desc, lead: c.desc }, conf);
+}
+function bookListSorted(key) {
+  const keepQ = state.query, keepG = state.genre;
+  state.query = ""; state.genre = "all";
+  const list = applyFilters(bookListBase(key));
+  state.query = keepQ; state.genre = keepG;
+  return list;
+}
+
+function renderBooks() {
+  const root = $("#books-results");
+  if (!root) return;
+  const key = root.getAttribute("data-books") || "all";
+  const base = bookListSorted(key);
+  const params = new URLSearchParams(location.search);
+  state.query = (params.get("q") || "").trim();
+  state.genre = params.get("genre") || "all";
+  let limit = BOOKS_STEP;
+
+  const search = $("#books-search"), genreSel = $("#books-genre"), countEl = $("#books-count"), clearEl = $("#books-clear");
+  const genres = [...new Set(base.flatMap((b) => b.genre))].sort();
+  if (state.genre !== "all" && !genres.includes(state.genre)) genres.push(state.genre);
+  genreSel.innerHTML = `<option value="all">すべてのジャンル</option>` +
+    genres.map((g) => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+  genreSel.value = state.genre;
+  search.value = state.query;
+
+  // 条件をURL（?q=&genre=）に残し、分類タブにも引き継ぐ（例：受賞作品＋ミステリー）
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (state.query) p.set("q", state.query);
+    if (state.genre !== "all") p.set("genre", state.genre);
+    const qs = p.toString() ? "?" + p.toString() : "";
+    history.replaceState(null, "", location.pathname + qs);
+    $$(".bl-tabs a").forEach((a) => { a.href = a.getAttribute("data-file") + qs; });
+  }
+
+  function draw(focusFrom) {
+    const list = applyFilters(base.slice());
+    const shown = list.slice(0, limit);
+    const filtered = !!state.query || state.genre !== "all";
+    countEl.innerHTML = filtered
+      ? `<strong>${list.length}</strong>作品が該当（${base.length}作品中）`
+      : `<strong>${list.length}</strong>作品`;
+    clearEl.hidden = !filtered;
+    if (!list.length) {
+      root.innerHTML = `<div class="bl-empty"><p class="bl-empty__title">条件に合う作品が見つかりませんでした。</p><p>キーワードやジャンルを変えるか、条件を解除してください。</p><button type="button" class="bl-clear" data-clear>条件を解除する</button></div>`;
+    } else {
+      const rest = list.length - shown.length;
+      root.innerHTML = `<div class="cards">${shown.map(cardHtml).join("")}</div>` +
+        (rest > 0 ? `<div class="top-more"><button type="button" class="top-more__btn" data-more>もっと見る（あと${rest}作品）</button></div>` : "");
+    }
+    initCovers(root);
+    if (focusFrom != null) {
+      const next = root.querySelectorAll(".cards .card")[focusFrom];
+      if (next) next.focus({ preventScroll: true });
+    }
+  }
+  function update() { limit = BOOKS_STEP; syncUrl(); draw(); }
+  function clearAll() { state.query = ""; state.genre = "all"; search.value = ""; genreSel.value = "all"; update(); search.focus(); }
+
+  search.addEventListener("input", (e) => { state.query = e.target.value.trim(); update(); });
+  genreSel.addEventListener("change", (e) => { state.genre = e.target.value; update(); });
+  clearEl.addEventListener("click", clearAll);
+  root.addEventListener("click", (e) => {
+    if (e.target.closest("[data-clear]")) clearAll();
+    if (e.target.closest("[data-more]")) { const from = limit; limit += BOOKS_STEP; draw(from); }
+  });
+  syncUrl();
+  draw();
 }
 
 /* =========================================================
@@ -2138,5 +2265,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if ($("#category-list")) {       // カテゴリページ
     renderCategory();
+  }
+  if ($("#books-results")) {       // 作品一覧ページ
+    renderBooks();
   }
 });

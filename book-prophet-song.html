@@ -68,10 +68,10 @@
 </head>
 <body>
 
-  <!-- ============ ヘッダー ============ -->
-  <header class="header">
+  <!-- ============ ヘッダー（共通。生成元：common/chrome.py） ============ -->
+  <header class="header header--compact" id="site-header">
     <div class="header__inner">
-      <a href="index.html" class="logo">
+      <a href="index.html" class="logo" aria-label="FICTION RADAR トップページ">
         <img class="logo__icon" src="assets/images/icon.png" alt="" aria-hidden="true" width="32" height="32" />
         <span class="logo__text">FICTION&nbsp;RADAR</span>
       </a>
@@ -80,17 +80,22 @@
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="nav nav--simple" id="main-nav">
-        <a href="index.html">トップ</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+      <nav class="nav" id="main-nav" aria-label="メインメニュー">
+        <a href="features.html">特集・読書ガイド</a>
+        <a href="features.html#annual">年間特集</a>
+        <a href="books.html">作品一覧</a>
+        <a href="books-new.html">新着・注目の翻訳本</a>
+        <a href="books-awards.html">受賞作品</a>
+        <a href="books-adaptations.html">映像化作品</a>
+        <a href="about.html" class="nav__util nav__util--sep">About</a>
+        <a href="contact.html" class="nav__util">Contact</a>
       </nav>
     </div>
   </header>
 
   <!-- ============ 作品詳細（静的HTML） ============ -->
   <main class="container container--detail" id="book-detail" data-book-id="prophet-song">
-    <p class="d-back"><a class="back-link" href="index.html">← 一覧に戻る</a></p>
+    <p class="d-back"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
 
     <div class="d-hero">
       <div class="d-cover"><a class="cover-link" href="https://www.hayakawa-online.co.jp/shop/g/g0005210514/" target="_blank" rel="noopener" title="商品ページを開く">
@@ -136,7 +141,7 @@
         <div class="d-links"><a class="d-link" href="best-translated-fiction-2026.html" target="_blank" rel="noopener">特集：2026年の海外小説おすすめ10選（第5位で紹介）</a></div>
       </section>
 
-    <p class="d-back d-back--bottom"><a class="back-link" href="index.html">← 一覧に戻る</a></p>
+    <p class="d-back d-back--bottom"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
   </main>
 
   <!-- ============ フッター ============ -->
@@ -145,7 +150,7 @@
       <div class="footer__brand">
         <img class="logo__icon" src="assets/images/icon.png" alt="" aria-hidden="true" width="32" height="32" />
         <span class="logo__text">FICTION RADAR</span>
-        <p class="footer__tag">海外小説の話題作・名作ガイド</p>
+        <p class="footer__tag">海外小説、良作推薦。<span class="footer__desc">海外小説をもっと広く、もっと深く探すWebマガジン。</span></p>
       </div>
       <div class="footer__links">
         <a href="about.html">About</a>

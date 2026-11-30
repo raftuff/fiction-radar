@@ -31,10 +31,35 @@
       if (isOpen() && !nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
     });
     // メニューボタンが出ない幅（PC）に戻ったら閉じる
-    var mq = window.matchMedia("(max-width: 860px)");
+    var mq = window.matchMedia("(max-width: 1024px)");
     var onChange = function () { if (!mq.matches) setOpen(false); };
     if (mq.addEventListener) mq.addEventListener("change", onChange); else mq.addListener(onChange);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-  else init();
+
+  /* TOP（.header--float）：ヒーロー直下のナビ（#hero-nav）が画面上端に届いたら、共通ヘッダーを追従表示。
+     ヘッダーは position: fixed なので、出し入れでコンテンツの位置はずれない。隠れている間は操作対象から外す */
+  function initFloat() {
+    var head = document.querySelector(".header--float");
+    var anchor = document.getElementById("hero-nav");
+    if (!head || !anchor) return;
+    var shown = null;
+    function update() {
+      var s = anchor.getBoundingClientRect().top <= 0;
+      if (s === shown) return;
+      shown = s;
+      head.classList.toggle("is-shown", s);
+      if ("inert" in head) head.inert = !s;
+      if (!s) {  // 隠すときはメニューも閉じる
+        var nav = document.getElementById("main-nav"), btn = document.getElementById("menu-toggle");
+        if (nav && nav.classList.contains("is-open") && btn) btn.click();
+      }
+    }
+    window.addEventListener("scroll", update, { passive: true });  // 位置を1回測るだけの軽い処理
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  function start() { init(); initFloat(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();
