@@ -1075,30 +1075,25 @@
 </head>
 <body>
 
-  <!-- ============ ヘッダー ============ -->
-  <header class="header">
+  <!-- ============ ヘッダー（共通。生成元：common/chrome.py） ============ -->
+  <header class="header header--compact" id="site-header">
     <div class="header__inner">
-      <a href="index.html" class="logo">
+      <a href="index.html" class="logo" aria-label="FICTION RADAR トップページ">
         <img class="logo__icon" src="assets/images/icon.png" alt="" aria-hidden="true" width="32" height="32" />
         <span class="logo__text">FICTION&nbsp;RADAR</span>
       </a>
-      <div class="header__util">
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-      </div>
+
       <button class="menu-toggle" id="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="nav" id="main-nav">
-        <a href="index.html" data-cat="__all">作品一覧</a>
-        <a href="category.html?cat=new" data-cat="new">新着・注目の翻訳本</a>
-        <a href="category.html?cat=awards" data-cat="awards">受賞作</a>
-        <a href="category.html?cat=adaptations" data-cat="adaptations">映像化原作</a>
-        <a href="category.html?cat=suspense" data-cat="suspense">サスペンス</a>
-        <a href="category.html?cat=dystopia" data-cat="dystopia">社会派・ディストピア</a>
-        <a href="category.html?cat=classics" data-cat="classics">名作</a>
-        <!-- 翻訳待ちウォッチ：実在作品を掲載したら復活 <a href="category.html?cat=wishlist" data-cat="wishlist">翻訳待ち</a> -->
-        <a href="category.html?cat=recommend" data-cat="recommend" class="nav__pick">管理人おすすめ</a>
+
+      <nav class="nav" id="main-nav" aria-label="メインメニュー">
+        <a href="features.html">特集・読書ガイド</a>
+        <a href="features.html#annual">年間特集</a>
+        <a href="books.html">作品一覧</a>
+        <a href="books-new.html">新着・注目の翻訳本</a>
+        <a href="books-awards.html">受賞作品</a>
+        <a href="books-adaptations.html">映像化作品</a>
         <a href="about.html" class="nav__util nav__util--sep">About</a>
         <a href="contact.html" class="nav__util">Contact</a>
       </nav>
@@ -1108,7 +1103,7 @@
   <!-- ============ 記事本文 ============ -->
   <!-- 生成元：fiction-radar/plans/radar-generator/（data.py が正本。HTMLを直接編集しない） -->
   <main class="art-wrap">
-    <p class="art-back"><a class="back-link" href="index.html">← 作品一覧に戻る</a></p>
+    <p class="art-back"><a class="back-link" href="features.html#annual">← 年間特集一覧へ</a></p>
 
     <header class="art-hero">
       <p class="art-hero__eyebrow">特集｜年間カタログ</p>
@@ -3629,10 +3624,11 @@
         <a class="rel-card" href="nordic-mystery-best-30.html">❄️ <b>北欧ミステリおすすめ30選</b><span>今年の北欧ミステリの新刊を読んだら、名作・人気シリーズへ。国別にたどる入門ガイド。</span></a>
         <a class="rel-card" href="cwa-gold-dagger.html">🗡️ <b>CWAダガー賞｜ゴールド・ダガー受賞作おすすめ30選</b><span>英国の長編ミステリ賞の歴代受賞作から、日本語で読める30作。</span></a>
         <a class="rel-card" href="edgar-award-best-30.html">🦅 <b>エドガー賞受賞作30選</b><span>アメリカ探偵作家クラブ賞の最優秀長編賞から、日本語で読める30作と歴代受賞作一覧。</span></a>
-        <a class="rel-card" href="category.html?cat=awards">🏆 <b>受賞作から探す</b><span>ブッカー賞・各国ミステリー賞など、世界の文学賞受賞作を日本語で。</span></a>
+        <a class="rel-card" href="books-awards.html">🏆 <b>受賞作から探す</b><span>ブッカー賞・各国ミステリー賞など、世界の文学賞受賞作を日本語で。</span></a>
+        <a class="rel-card" href="books-new.html">🆕 <b>新着・注目の翻訳本を探す</b><span>FICTION RADARで紹介している、新刊・話題作の一覧。</span></a>
       </div>
 
-      <p class="art-back" style="margin-top:30px;"><a class="back-link" href="index.html">← 作品一覧に戻る</a></p>
+      <p class="art-back" style="margin-top:30px;"><a class="back-link" href="features.html#annual">← 年間特集一覧へ</a></p>
 
     </div><!-- /.art-content -->
   </main>
@@ -3731,7 +3727,7 @@
       <div class="footer__brand">
         <img class="logo__icon" src="assets/images/icon.png" alt="" aria-hidden="true" width="32" height="32" />
         <span class="logo__text">FICTION RADAR</span>
-        <p class="footer__tag">海外小説の話題作・名作ガイド</p>
+        <p class="footer__tag">海外小説、良作推薦。<span class="footer__desc">海外小説をもっと広く、もっと深く探すWebマガジン。</span></p>
       </div>
       <div class="footer__links">
         <a href="about.html">About</a>
