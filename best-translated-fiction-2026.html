@@ -287,6 +287,58 @@
       .rank-item__title { font-size:1.18rem; }
     }
 
+    /* 追従目次（年間カタログ・北欧ミステリ30選と同じ方式・2026-12-01）。本文カラム（860px）の右外に固定。1440px未満は下部の「目次」ボタン */
+    .side-toc { display: none; }
+    @media (min-width: 1440px) {
+      .side-toc { display: block; position: fixed; z-index: 30; top: 96px; left: calc(50% + 430px + 28px); width: min(200px, calc(50% - 430px - 28px - 20px));
+        max-height: calc(100vh - 96px - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 2px 0; transition: opacity .2s, visibility .2s; }
+      .side-toc.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .side-toc__title { font-family: var(--font-round); font-weight: 900; font-size: .85rem; color: var(--ink); margin: 0 0 8px; }
+    .side-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+    .side-toc li[hidden] { display: none; }
+    .side-toc a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; font-size: .82rem; line-height: 1.5; color: #8a8378; }
+    .side-toc a:hover { color: var(--ink); }
+    .side-toc a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; border-radius: 4px; }
+    .side-toc a[aria-current="location"] { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
+    .side-toc__rank { display: inline-block; min-width: 2.4em; font-family: var(--font-round); font-weight: 900; }
+    .side-toc__sep { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+    .side-toc__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .side-toc__close { display: none; }
+    /* 下部のボタン群：1440px未満＝中央に「目次｜現在地」＋右に「TOP」。1440px以上＝右下に「TOP」だけ */
+    .toc-dock { display: flex; align-items: center; gap: 8px; position: fixed; z-index: 45; pointer-events: none; transition: opacity .2s, visibility 0s;
+      left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); justify-content: center; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .toc-dock.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+    .toc-dock__btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 44px; padding: 0 16px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 700; font-size: .86rem; color: var(--ink); cursor: pointer; }
+    .toc-dock__label { color: var(--accent-2); flex-shrink: 0; }
+    .toc-dock__cur { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-soft); font-weight: 500; }
+    .toc-dock__cur:empty { display: none; }
+    .toc-dock__cur::before { content: "｜"; color: var(--line); margin-right: 2px; }
+    .toc-dock__icon { flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2); transform: translateY(2px) rotate(-135deg); transition: transform .2s; }
+    .toc-dock.is-open .toc-dock__icon { transform: translateY(-2px) rotate(45deg); }
+    .toc-dock__btn:focus-visible, .page-top:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+    .page-top { pointer-events: auto; flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 44px;
+      border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 900; color: var(--accent-2); line-height: 1; text-decoration: none; }
+    .page-top span { font-size: .95rem; }
+    .page-top small { font-size: .52rem; letter-spacing: .06em; margin-top: 1px; }
+    @media (min-width: 1440px) {
+      .toc-dock { left: auto; right: 24px; transform: none; width: auto; }
+      .toc-dock__btn { display: none; }
+    }
+    @media (max-width: 1439px) {
+      .side-toc.is-open { display: block; position: fixed; z-index: 46; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px));
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px)); max-height: min(62vh, 480px); overflow-y: auto; overscroll-behavior: contain;
+        padding: 12px 16px 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 36px rgba(60,45,30,.2); }
+      .side-toc.is-open .side-toc__close { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff; font-family: var(--font-round); font-weight: 700; font-size: .8rem; color: var(--ink-soft); cursor: pointer; }
+      .side-toc.is-open a { font-size: .92rem; padding: 8px 0 8px 12px; color: var(--ink-soft); }
+      .side-toc.is-open a[aria-current="location"] { color: var(--accent); }
+    }
+    .rank-item { scroll-margin-top: 80px; }
+    @media (prefers-reduced-motion: reduce) { .side-toc, .toc-dock, .toc-dock__icon { transition: none; } }
     /* 2026-11-30 改修で追加 */
     /* 2026-12-01 ヒーロー画像：北欧ミステリ30選・CWA・エドガー賞と同じ表示（16:9をトリミングせず全幅で表示） */
     .nm-hero { margin: 0 0 18px; }
@@ -783,6 +835,88 @@
 
     </div><!-- /.art-content -->
   </main>
+
+  <!-- 追従目次：幅1440px以上は本文の右側に固定。それ未満は下部の「目次」ボタンで同じ目次をシート表示。右下に「ページ上部へ」 -->
+  <nav class="side-toc is-hidden" id="side-toc" aria-label="目次（固定）" aria-hidden="true">
+    <div class="side-toc__head"><p class="side-toc__title">目次</p><button type="button" class="side-toc__close" id="toc-dock-close" aria-label="目次を閉じる">閉じる<span aria-hidden="true"> ✕</span></button></div>
+    <ol>
+      <li><a href="#rank1"><span class="side-toc__rank">1位</span>暗殺の冬</a></li>
+      <li><a href="#rank2"><span class="side-toc__rank">2位</span>ブラッディダイスの殺人</a></li>
+      <li><a href="#rank3"><span class="side-toc__rank">3位</span>空、はてしない青</a></li>
+      <li><a href="#rank4"><span class="side-toc__rank">4位</span>オービタル ある一日の16回の夜明け</a></li>
+      <li><a href="#rank5"><span class="side-toc__rank">5位</span>預言者の歌</a></li>
+      <li><a href="#rank6"><span class="side-toc__rank">6位</span>ジェイムズ</a></li>
+      <li><a href="#rank7"><span class="side-toc__rank">7位</span>反ミーム部門は存在しない</a></li>
+      <li><a href="#rank8"><span class="side-toc__rank">8位</span>絶滅種たちの国</a></li>
+      <li><a href="#rank9"><span class="side-toc__rank">9位</span>スズメバチ</a></li>
+      <li><a href="#rank10"><span class="side-toc__rank">10位</span>プロジェクト・ヘイル・メアリー</a></li>
+      <li class="side-toc__sep"><a href="#guide">どれから読む？好みで選ぶ</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ol>
+  </nav>
+  <div class="toc-dock is-hidden" id="toc-dock">
+    <button type="button" class="toc-dock__btn" id="toc-dock-btn" aria-expanded="false" aria-controls="side-toc">
+      <span class="toc-dock__label">目次</span><span class="toc-dock__cur" id="toc-dock-cur"></span><span class="toc-dock__icon" aria-hidden="true"></span>
+    </button>
+    <a class="page-top" id="page-top" href="#top" aria-label="ページ上部へ戻る"><span aria-hidden="true">↑</span><small>TOP</small></a>
+  </div>
+  <script>
+    (function () {
+      var start = document.getElementById('ranking');
+      var side = document.getElementById('side-toc');
+      var dock = document.getElementById('toc-dock');
+      var btn = document.getElementById('toc-dock-btn');
+      var cur = document.getElementById('toc-dock-cur');
+      var closeBtn = document.getElementById('toc-dock-close');
+      var topBtn = document.getElementById('page-top');
+      if (!start || !side || !dock || !btn) return;
+      var wideMq = window.matchMedia('(min-width: 1440px)');
+      var links = Array.prototype.slice.call(side.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      var open = false;
+      function setOpen(v, focusBtn) {
+        open = v;
+        side.classList.toggle('is-open', v);
+        dock.classList.toggle('is-open', v);
+        btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+        btn.setAttribute('aria-label', v ? '目次を閉じる' : '目次を開く');
+        if (!v && focusBtn) { btn.focus({ preventScroll: true }); }
+        update();
+        if (v) { (side.querySelector('[aria-current]') || links[0]).focus({ preventScroll: true }); }
+      }
+      // 「10選」の見出しが上部に来たら表示。現在地＝見出し・作品が固定ヘッダーの下（140px）を過ぎた最後の項目
+      function update() {
+        var wide = wideMq.matches;
+        if (wide && open) { open = false; side.classList.remove('is-open'); dock.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+        var passed = start.getBoundingClientRect().top <= 140;  // 「10選」の見出しが上部に来たら表示（目次から1位へ移動しても消えない）
+        var visible = wide ? passed : open;
+        side.classList.toggle('is-hidden', !visible);
+        side.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        var line = 140, current = -1;
+        targets.forEach(function (t, i) {
+          if (visible && t) links[i].removeAttribute('tabindex'); else links[i].setAttribute('tabindex', '-1');
+          if (t && t.getBoundingClientRect().top <= line) current = i;
+        });
+        links.forEach(function (a, i) { if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        cur.textContent = current >= 0 ? links[current].textContent.replace(/^(\d+位)/, '$1 ') : '';
+        var footer = document.querySelector('.footer');
+        var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
+        var showDock = open || (passed && !nearFooter);
+        dock.classList.toggle('is-hidden', !showDock);
+        btn.tabIndex = (showDock && !wide) ? 0 : -1;
+        if (topBtn) topBtn.tabIndex = showDock ? 0 : -1;
+      }
+      btn.addEventListener('click', function () { setOpen(!open); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
+      links.forEach(function (a) { a.addEventListener('click', function () { if (open) setOpen(false); }); });
+      if (topBtn) topBtn.addEventListener('click', function (e) { e.preventDefault(); if (open) setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') setOpen(false, true); });
+      document.addEventListener('click', function (e) { if (open && !side.contains(e.target) && !dock.contains(e.target)) setOpen(false); });
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
 
   <!-- ============ フッター ============ -->
   <footer class="footer">
