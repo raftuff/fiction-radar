@@ -1017,6 +1017,55 @@
       .radar-card--pick .radar-card__cover { flex-basis:clamp(105px, 32vw, 125px); width:clamp(105px, 32vw, 125px); }
       .radar-card--pick .radar-card__title { font-size:1.14rem; }
     }
+    /* 追従目次（北欧ミステリ30選と同じ方式・2026-12-01）。本文カラム（880px）の右外に固定。1440px未満は下部の「目次」ボタン */
+    .side-toc { display: none; }
+    @media (min-width: 1440px) {
+      .side-toc { display: block; position: fixed; z-index: 30; top: 132px; left: calc(50% + 440px + 28px); width: min(200px, calc(50% - 440px - 28px - 20px));
+        max-height: calc(100vh - 132px - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 2px 0; transition: opacity .2s, visibility .2s; }
+      .side-toc.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .side-toc__title { font-family: var(--font-round); font-weight: 900; font-size: .85rem; color: var(--ink); margin: 0 0 8px; }
+    .side-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+    .side-toc li[hidden] { display: none; }
+    .side-toc a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; font-size: .82rem; line-height: 1.5; color: #8a8378; }
+    .side-toc a:hover { color: var(--ink); }
+    .side-toc a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; border-radius: 4px; }
+    .side-toc a[aria-current="location"] { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
+    .side-toc__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .side-toc__close { display: none; }
+    /* 下部のボタン群：1440px未満＝中央に「目次｜現在の月」＋右に「TOP」。1440px以上＝右下に「TOP」だけ */
+    .toc-dock { display: flex; align-items: center; gap: 8px; position: fixed; z-index: 45; pointer-events: none; transition: opacity .2s, visibility 0s;
+      left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); justify-content: center; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .toc-dock.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+    .toc-dock__btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 44px; padding: 0 16px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 700; font-size: .86rem; color: var(--ink); cursor: pointer; }
+    .toc-dock__label { color: var(--accent-2); flex-shrink: 0; }
+    .toc-dock__cur { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-soft); font-weight: 500; }
+    .toc-dock__cur:empty { display: none; }
+    .toc-dock__cur::before { content: "｜"; color: var(--line); margin-right: 2px; }
+    .toc-dock__icon { flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2); transform: translateY(2px) rotate(-135deg); transition: transform .2s; }
+    .toc-dock.is-open .toc-dock__icon { transform: translateY(-2px) rotate(45deg); }
+    .toc-dock__btn:focus-visible, .page-top:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+    .page-top { pointer-events: auto; flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 44px;
+      border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 900; color: var(--accent-2); line-height: 1; text-decoration: none; }
+    .page-top span { font-size: .95rem; }
+    .page-top small { font-size: .52rem; letter-spacing: .06em; margin-top: 1px; }
+    @media (min-width: 1440px) {
+      .toc-dock { left: auto; right: 24px; transform: none; width: auto; }
+      .toc-dock__btn { display: none; }
+    }
+    @media (max-width: 1439px) {
+      .side-toc.is-open { display: block; position: fixed; z-index: 46; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px));
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px)); max-height: min(62vh, 480px); overflow-y: auto; overscroll-behavior: contain;
+        padding: 12px 16px 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 36px rgba(60,45,30,.2); }
+      .side-toc.is-open .side-toc__close { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff; font-family: var(--font-round); font-weight: 700; font-size: .8rem; color: var(--ink-soft); cursor: pointer; }
+      .side-toc.is-open a { font-size: .92rem; padding: 8px 0 8px 12px; color: var(--ink-soft); }
+      .side-toc.is-open a[aria-current="location"] { color: var(--accent); }
+    }
+    @media (prefers-reduced-motion: reduce) { .side-toc, .toc-dock, .toc-dock__icon { transition: none; } }
   </style>
 </head>
 <body>
@@ -1129,7 +1178,7 @@
         <h2 class="radar-month__title" id="h-m2026-01">2026年1月の注目海外小説</h2>
         <p class="radar-month__lead">エドガー賞の最新受賞作、ブッカー賞最終候補の詩的な長篇が並んだ年明け。映画公開を控えた『プロジェクト・ヘイル・メアリー』の文庫化や、サイバーパンクの原点を収めた短篇集の新版も出ました。</p>
         <p class="radar-month__count"><span class="js-count">7</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">1月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">1月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-the-in-crowd" data-genre="mystery" data-feat="award pick">
             <div class="radar-card__top">
@@ -1282,7 +1331,7 @@
         <h2 class="radar-month__title" id="h-m2026-02">2026年2月の注目海外小説</h2>
         <p class="radar-month__lead">フランス・ミステリの巨匠による歴史ミステリ大作、ゴンクール賞系の賞を受けた文学作品、中国発の冒険小説の文庫化など、国も味わいもさまざまな作品がそろった月です。</p>
         <p class="radar-month__count"><span class="js-count">9</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">2月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">2月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-le-jour-des-cendres" data-genre="mystery" data-feat="pick">
             <div class="radar-card__top">
@@ -1472,7 +1521,7 @@
         <h2 class="radar-month__title" id="h-m2026-03">2026年3月の注目海外小説</h2>
         <p class="radar-month__lead">異世界を舞台にした本格ミステリ、『イリアス』を女性の側から語り直す三部作の第2部、クリスティーの名作の改訳新版。ジャンルの境目を越える作品が目立ちます。</p>
         <p class="radar-month__count"><span class="js-count">6</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">3月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">3月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-the-tainted-cup" data-genre="mystery" data-feat="pick">
             <div class="radar-card__top">
@@ -1605,7 +1654,7 @@
         <h2 class="radar-month__title" id="h-m2026-04">2026年4月の注目海外小説</h2>
         <p class="radar-month__lead">ブッカー国際賞の受賞作、エドガー賞の新人賞受賞作、そしてル・カレのスマイリーを受け継ぐ新作。受賞作と話題作が重なった、海外文学とミステリの両方で充実した月です。</p>
         <p class="radar-month__count"><span class="js-count">8</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">4月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">4月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-time-shelter" data-genre="literature" data-feat="award pick">
             <div class="radar-card__top">
@@ -1773,7 +1822,7 @@
         <h2 class="radar-month__title" id="h-m2026-05">2026年5月の注目海外小説</h2>
         <p class="radar-month__lead">ブッカー賞受賞のディストピア小説と、ニューヨーク・タイムズの年間ベストに選ばれた北欧ミステリ。FICTION RADARの2026年の10選に入った2作が同じ月に出ました。</p>
         <p class="radar-month__count"><span class="js-count">7</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">5月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">5月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-ansatsu-no-fuyu" data-genre="mystery" data-feat="pick">
             <div class="radar-card__top">
@@ -1926,7 +1975,7 @@
         <h2 class="radar-month__title" id="h-m2026-06">2026年6月の注目海外小説</h2>
         <p class="radar-month__lead">ノーベル文学賞作家の代表作がついに初邦訳。ダブリン文学賞の最終候補や、HBO Maxで映像化が進む警察小説も同じ月に出ました。文学とミステリの両方で収穫の多い月です。</p>
         <p class="radar-month__count"><span class="js-count">16</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">6月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">6月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-morir-amor" data-genre="literature" data-feat="award adapt pick">
             <div class="radar-card__top">
@@ -2253,7 +2302,7 @@
         <h2 class="radar-month__title" id="h-m2026-07">2026年7月の注目海外小説</h2>
         <p class="radar-month__lead">映画公開を控えた終末小説の文庫化、ゴールド・ダガー候補のタイムリミット・ミステリ、ドイツの受賞作。中国・韓国からも実績のある作品が届いています。</p>
         <p class="radar-month__count"><span class="js-count">16</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">7月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">7月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-the-dog-stars" data-genre="suspense" data-feat="adapt pick">
             <div class="radar-card__top">
@@ -2577,7 +2626,7 @@
         <h2 class="radar-month__title" id="h-m2026-08">2026年8月の注目海外小説</h2>
         <p class="radar-month__lead">エドガー賞候補の孤島サスペンスと、英国の本格ミステリ賞受賞作。ブッカー賞や全米図書賞の候補になった文学作品も並びました。</p>
         <p class="radar-month__count"><span class="js-count">13</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">8月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">8月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-wild-dark-shore" data-genre="suspense" data-feat="award pick">
             <div class="radar-card__top">
@@ -2846,7 +2895,7 @@
         <h2 class="radar-month__title" id="h-m2026-09">2026年9月の注目海外小説</h2>
         <p class="radar-month__lead">映画『メッセージ』の脚本家によるSF、ゴールド・ダガーの最終候補、100万部を超えた犯罪小説。秋の大型新刊が続きます。</p>
         <p class="radar-month__count"><span class="js-count">12</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">9月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">9月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-simultaneous" data-genre="suspense" data-feat="adapt pick">
             <div class="radar-card__top">
@@ -3099,7 +3148,7 @@
         <h2 class="radar-month__title" id="h-m2026-10">2026年10月の注目海外小説</h2>
         <p class="radar-month__lead">国際ブッカー賞受賞作に、「ガラスの鍵」賞作家の初邦訳、映像化シリーズの文庫化。10月は刊行予定の作品を含みます（発売日は変更になる場合があります）。</p>
         <p class="radar-month__count"><span class="js-count">8</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">10月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">10月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-kairos" data-genre="literature" data-feat="award pick">
             <div class="radar-card__top">
@@ -3269,7 +3318,7 @@
         <h2 class="radar-month__title" id="h-m2026-11">2026年11月の注目海外小説</h2>
         <p class="radar-month__lead">北欧ミステリを代表するシリーズの最終巻、ゴンクール賞受賞作、ローカス賞受賞のSF。年の終わりに、シリーズの節目と受賞作が重なりました。</p>
         <p class="radar-month__count"><span class="js-count">5</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">11月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">11月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-the-cold-fire" data-genre="mystery" data-feat="pick">
             <div class="radar-card__top">
@@ -3379,7 +3428,7 @@
         <h2 class="radar-month__title" id="h-m2026-12">2026年12月の注目海外小説（刊行予定）</h2>
         <p class="radar-month__lead">全米で100万部を売ったベストセラー、全米図書賞の翻訳部門で最終候補になったアラブ発のディストピア、名作の新訳。12月の刊行予定から注目作を選びました（刊行後に情報を更新します）。</p>
         <p class="radar-month__count"><span class="js-count">7</span>作品を掲載</p>
-        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">12月のPICK UP</span><span class="radar-sub__note">掲載根拠がとくに強い作品を大きく紹介しています（順位ではありません）</span></p>
+        <p class="radar-sub radar-sub--pick"><span class="radar-sub__badge">12月のPICK UP</span></p>
         <div class="radar-list radar-list--pick">
           <article class="radar-card radar-card--pick" id="b-heaven-and-earth-grocery" data-genre="literature" data-feat="pick">
             <div class="radar-card__top">
@@ -3578,6 +3627,94 @@
     </div><!-- /.art-content -->
   </main>
 
+  <!-- 追従目次：幅1440px以上は本文の右側に固定。それ未満は下部の「目次」ボタンで同じ目次をシート表示。右下に「ページ上部へ」 -->
+  <nav class="side-toc is-hidden" id="side-toc" aria-label="目次（固定）" aria-hidden="true">
+    <div class="side-toc__head"><p class="side-toc__title">目次</p><button type="button" class="side-toc__close" id="toc-dock-close" aria-label="目次を閉じる">閉じる<span aria-hidden="true"> ✕</span></button></div>
+    <ol>
+      <li><a href="#month-nav">月別ナビ・絞り込み</a></li>
+      <li data-month="2026-01"><a href="#m2026-01">2026年1月</a></li>
+      <li data-month="2026-02"><a href="#m2026-02">2026年2月</a></li>
+      <li data-month="2026-03"><a href="#m2026-03">2026年3月</a></li>
+      <li data-month="2026-04"><a href="#m2026-04">2026年4月</a></li>
+      <li data-month="2026-05"><a href="#m2026-05">2026年5月</a></li>
+      <li data-month="2026-06"><a href="#m2026-06">2026年6月</a></li>
+      <li data-month="2026-07"><a href="#m2026-07">2026年7月</a></li>
+      <li data-month="2026-08"><a href="#m2026-08">2026年8月</a></li>
+      <li data-month="2026-09"><a href="#m2026-09">2026年9月</a></li>
+      <li data-month="2026-10"><a href="#m2026-10">2026年10月</a></li>
+      <li data-month="2026-11"><a href="#m2026-11">2026年11月</a></li>
+      <li data-month="2026-12"><a href="#m2026-12">2026年12月</a></li>
+      <li><a href="#faq">よくある質問</a></li>
+    </ol>
+  </nav>
+  <div class="toc-dock is-hidden" id="toc-dock">
+    <button type="button" class="toc-dock__btn" id="toc-dock-btn" aria-expanded="false" aria-controls="side-toc">
+      <span class="toc-dock__label">目次</span><span class="toc-dock__cur" id="toc-dock-cur"></span><span class="toc-dock__icon" aria-hidden="true"></span>
+    </button>
+    <a class="page-top" id="page-top" href="#top" aria-label="ページ上部へ戻る"><span aria-hidden="true">↑</span><small>TOP</small></a>
+  </div>
+  <script>
+    (function () {
+      var start = document.getElementById('month-nav');
+      var side = document.getElementById('side-toc');
+      var dock = document.getElementById('toc-dock');
+      var btn = document.getElementById('toc-dock-btn');
+      var cur = document.getElementById('toc-dock-cur');
+      var closeBtn = document.getElementById('toc-dock-close');
+      var topBtn = document.getElementById('page-top');
+      if (!start || !side || !dock || !btn) return;
+      var wideMq = window.matchMedia('(min-width: 1440px)');
+      var links = Array.prototype.slice.call(side.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      var open = false;
+      function setOpen(v, focusBtn) {
+        open = v;
+        side.classList.toggle('is-open', v);
+        dock.classList.toggle('is-open', v);
+        btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+        btn.setAttribute('aria-label', v ? '目次を閉じる' : '目次を開く');
+        if (!v && focusBtn) { btn.focus({ preventScroll: true }); }
+        update();
+        if (v) { (side.querySelector('[aria-current]') || links[0]).focus({ preventScroll: true }); }
+      }
+      // 月別ナビを通過したら表示。現在地＝見出しが固定ヘッダーの下（140px）を過ぎた最後の項目。絞り込みで隠れた月は目次からも外す
+      function update() {
+        var wide = wideMq.matches;
+        if (wide && open) { open = false; side.classList.remove('is-open'); dock.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+        var passed = start.getBoundingClientRect().bottom < 0;
+        var visible = wide ? passed : open;
+        side.classList.toggle('is-hidden', !visible);
+        side.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        var line = 140, current = -1;
+        targets.forEach(function (t, i) {
+          var shown = !!t && !t.hidden;
+          links[i].parentNode.hidden = !shown;
+          if (visible && shown) links[i].removeAttribute('tabindex'); else links[i].setAttribute('tabindex', '-1');
+          if (shown && t.getBoundingClientRect().top <= line) current = i;
+        });
+        links.forEach(function (a, i) { if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        cur.textContent = current >= 0 ? links[current].textContent : '';
+        var footer = document.querySelector('.footer');
+        var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
+        var showDock = open || (passed && !nearFooter);
+        dock.classList.toggle('is-hidden', !showDock);
+        btn.tabIndex = (showDock && !wide) ? 0 : -1;
+        if (topBtn) topBtn.tabIndex = showDock ? 0 : -1;
+      }
+      btn.addEventListener('click', function () { setOpen(!open); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
+      links.forEach(function (a) { a.addEventListener('click', function () { if (open) setOpen(false); }); });
+      if (topBtn) topBtn.addEventListener('click', function (e) { e.preventDefault(); if (open) setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') setOpen(false, true); });
+      document.addEventListener('click', function (e) { if (open && !side.contains(e.target) && !dock.contains(e.target)) setOpen(false); });
+      document.addEventListener('radar:filter', update);
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+  </script>
+
+
   <!-- ============ フッター ============ -->
   <footer class="footer">
     <div class="footer__inner">
@@ -3630,6 +3767,7 @@
           var g = b.hasAttribute('data-genre') ? 'genre' : 'feat';
           b.setAttribute('aria-pressed', b.getAttribute('data-' + g) === state[g] ? 'true' : 'false');
         });
+        document.dispatchEvent(new Event('radar:filter')); // 追従目次の月の表示を更新
       }
       box.addEventListener('click', function (ev) {
         var b = ev.target.closest('.radar-filter__btn');
