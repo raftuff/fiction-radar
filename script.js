@@ -1303,6 +1303,15 @@ const books = [
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
+/* 静的HTML化した作品（plans/book-generator/ が book-{id}.html を生成）。
+   ここに載せた作品は内部リンクが静的URLになり、旧URL book.html?id={id} からは静的URLへ転送する。 */
+const STATIC_BOOK_IDS = ["prophet-song", "stone-circle"];
+
+/* 作品詳細ページのURL（相対） */
+function bookUrl(id) {
+  return STATIC_BOOK_IDS.includes(id) ? `book-${id}.html` : `book.html?id=${encodeURIComponent(id)}`;
+}
+
 const CURATOR_KEY = "__curator"; // 「管理人おすすめ」絞り込み用の擬似セクションID
 
 /* カテゴリページ定義（category.html?cat=<key> で固有URL）。
@@ -1514,7 +1523,7 @@ function cardHtml(book) {
     : `<span class="chip chip--wait">翻訳待ち</span>`;
 
   return `
-  <a class="card" href="book.html?id=${encodeURIComponent(book.id)}">
+  <a class="card" href="${bookUrl(book.id)}">
     ${coverHtml(book, "cover--card")}
     <div class="card__body">
       <div class="card__badges">${badges}</div>
@@ -1797,7 +1806,7 @@ function setAttrBySel(sel, attr, val) {
 /* 詳細ページの canonical / OGP / Twitter / JSON-LD を作品に合わせて更新 */
 function updateDetailSeo(book, title, desc) {
   const fullTitle = `${title}｜FICTION RADAR`;
-  const url = SITE_BASE + "book.html?id=" + encodeURIComponent(book.id);
+  const url = SITE_BASE + bookUrl(book.id);
   const img = ogImageFor(book);
   setAttrBySel("#seo-canonical", "href", url);
   setAttrBySel("#seo-og-title", "content", fullTitle);
@@ -1808,6 +1817,22 @@ function updateDetailSeo(book, title, desc) {
   setAttrBySel("#seo-tw-desc", "content", desc);
   setAttrBySel("#seo-tw-image", "content", img);
 
+  const data = bookLd(book, title, desc);
+
+  let s = document.getElementById("ld-book");
+  if (!s) {
+    s = document.createElement("script");
+    s.type = "application/ld+json";
+    s.id = "ld-book";
+    (document.head || document.getElementsByTagName("head")[0]).appendChild(s);
+  }
+  s.textContent = JSON.stringify(data);
+}
+
+/* 詳細ページの JSON-LD（Book）。静的HTML生成でも使う */
+function bookLd(book, title, desc) {
+  const url = SITE_BASE + bookUrl(book.id);
+  const img = ogImageFor(book);
   const data = {
     "@context": "https://schema.org",
     "@type": "Book",
@@ -1821,15 +1846,7 @@ function updateDetailSeo(book, title, desc) {
   if (book.publisherJa) data.publisher = { "@type": "Organization", "name": book.publisherJa };
   if (book.genre && book.genre.length) data.genre = book.genre;
   if (book.awards && book.awards.length) data.award = book.awards;
-
-  let s = document.getElementById("ld-book");
-  if (!s) {
-    s = document.createElement("script");
-    s.type = "application/ld+json";
-    s.id = "ld-book";
-    (document.head || document.getElementsByTagName("head")[0]).appendChild(s);
-  }
-  s.textContent = JSON.stringify(data);
+  return data;
 }
 
 function detailRow(label, value) {
@@ -1895,7 +1912,18 @@ function renderDetail() {
   const root = $("#book-detail");
   if (!root) return;
 
+  // 静的HTML（book-{id}.html）：本文は生成済みなので書影の読み込みだけ行う
+  if (root.getAttribute("data-book-id")) {
+    initCovers(root);
+    return;
+  }
+
   const id = getParam("id");
+  // 静的HTML化済みの作品は旧URLから静的URLへ転送
+  if (id && STATIC_BOOK_IDS.includes(id)) {
+    window.location.replace(bookUrl(id));
+    return;
+  }
   const book = books.find((b) => b.id === id);
 
   if (!book) {
@@ -1912,6 +1940,13 @@ function renderDetail() {
   setMetaDescription(desc);
   updateDetailSeo(book, title, desc);
 
+  root.innerHTML = detailHtml(book);
+  initCovers(root);
+}
+
+/* 詳細ページ本文のHTML（静的HTML生成でも使う） */
+function detailHtml(book) {
+  const title = mainTitle(book);
   const badges = displayBadges(book).map(badgeHtml).join("");
   const genreLine = book.genre.join("・");
   const moodLine = (book.mood || []).join("・");
@@ -1944,7 +1979,7 @@ function renderDetail() {
   if (book.relatedBooks && book.relatedBooks.length) {
     const items = book.relatedBooks.map((t) => {
       const rb = books.find((b) => b.titleJa === t || b.titleOriginal === t);
-      if (rb) return `<a class="related-chip" href="book.html?id=${encodeURIComponent(rb.id)}">${t}</a>`;
+      if (rb) return `<a class="related-chip" href="${bookUrl(rb.id)}">${t}</a>`;
       return `<span class="related-chip related-chip--plain">${t}</span>`;
     }).join("");
     relatedBlock = `
@@ -1969,7 +2004,7 @@ function renderDetail() {
     ? `<span class="chip chip--ja">日本語版あり</span>`
     : `<span class="chip chip--wait">翻訳待ち（日本語版なし）</span>`;
 
-  root.innerHTML = `
+  return `
     <p class="d-back"><a class="back-link" href="index.html">← 一覧に戻る</a></p>
 
     <div class="d-hero">
@@ -2003,7 +2038,6 @@ function renderDetail() {
 
     <p class="d-back d-back--bottom"><a class="back-link" href="index.html">← 一覧に戻る</a></p>
   `;
-  initCovers(root);
 }
 
 /* =========================================================
