@@ -903,7 +903,7 @@
     /* カード共通（2026-12-01 改修：上段＝書影＋基本情報、下段＝選書ポイント→作品紹介→リンク。下段は最大約40字・左揃え） */
     .radar-card { background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:var(--shadow); scroll-margin-top:120px; min-width:0; }
     .radar-card__top { display:flex; gap:16px; align-items:flex-start; margin:0 0 12px; }
-    .radar-card__cover { flex:0 0 84px; width:84px; display:block; }
+    .radar-card__cover { flex:0 0 108px; width:108px; display:block; } /* 2026-12-01 書影拡大（84→108px） */
     .radar-card__head { flex:1; min-width:0; }
     .radar-card__cover img { width:100%; height:auto; display:block; border-radius:5px; box-shadow:0 4px 12px rgba(60,45,30,.16); background:#f0ece3; }
     .no-cover { width:100%; aspect-ratio:5/7; border-radius:5px; background:#efe7d7; border:1px dashed var(--line); display:flex; align-items:center; justify-content:center; text-align:center; font-size:.66rem; color:var(--ink-soft); padding:6px; line-height:1.5; }
@@ -943,7 +943,7 @@
     /* PICK UP（大きめのカード）：書影・タイトルを大きく、ゴールドのアクセント。カード幅は本文40字に合わせる */
     .radar-card--pick { border-left:5px solid var(--accent-3); padding:20px 22px; max-inline-size:660px; }
     .radar-card--pick .radar-card__top { gap:20px; margin-bottom:16px; }
-    .radar-card--pick .radar-card__cover { flex-basis:120px; width:120px; }
+    .radar-card--pick .radar-card__cover { flex-basis:150px; width:150px; } /* 120→150px */
     .radar-card--pick .radar-card__title { font-size:1.3rem; margin-bottom:5px; }
     .radar-card--pick .radar-card__author { font-size:.86rem; }
     .radar-card--pick .radar-card__ja { font-size:.8rem; }
@@ -1012,9 +1012,9 @@
       .art-hero__title { font-size:1.32rem; }
       .radar-card, .radar-card--pick { padding:14px; }
       .radar-card__top { gap:14px; }
-      .radar-card__cover { flex-basis:76px; width:76px; }
+      .radar-card__cover { flex-basis:clamp(92px, 26vw, 100px); width:clamp(92px, 26vw, 100px); }
       .radar-card--pick .radar-card__top { gap:14px; margin-bottom:14px; }
-      .radar-card--pick .radar-card__cover { flex-basis:clamp(96px, 28vw, 110px); width:clamp(96px, 28vw, 110px); }
+      .radar-card--pick .radar-card__cover { flex-basis:clamp(105px, 32vw, 125px); width:clamp(105px, 32vw, 125px); }
       .radar-card--pick .radar-card__title { font-size:1.14rem; }
     }
   </style>
