@@ -21,11 +21,13 @@
   <meta property="og:title" content="【2026年】海外小説カタログ｜月別の注目新刊・受賞作・映像化・話題作" />
   <meta property="og:description" content="2026年の海外小説・翻訳小説の注目新刊を月別に紹介。文学賞受賞作、映画・ドラマ化作品、国内外の話題作を中心に、ミステリ、サスペンス、海外文学、SFなどを選書した年間カタログ。" />
   <meta property="og:url" content="https://raftuff.github.io/fiction-radar/translated-fiction-2026.html" />
-  <meta property="og:image" content="https://raftuff.github.io/fiction-radar/assets/images/feature-catalog-2026-hero.webp" />
+  <meta property="og:image" content="https://raftuff.github.io/fiction-radar/assets/images/feature-catalog-2026-ogp.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="【2026年】海外小説カタログ｜月別の注目新刊・受賞作・映像化・話題作" />
   <meta name="twitter:description" content="2026年の海外小説・翻訳小説の注目新刊を月別に紹介。文学賞受賞作、映画・ドラマ化作品、国内外の話題作を中心に、ミステリ、サスペンス、海外文学、SFなどを選書した年間カタログ。" />
-  <meta name="twitter:image" content="https://raftuff.github.io/fiction-radar/assets/images/feature-catalog-2026-hero.webp" />
+  <meta name="twitter:image" content="https://raftuff.github.io/fiction-radar/assets/images/feature-catalog-2026-ogp.png" />
   <link rel="icon" type="image/png" href="assets/images/icon.png" />
   <link rel="apple-touch-icon" href="assets/images/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +43,7 @@
     "headline": "【2026年】海外小説カタログ｜月別の注目新刊・受賞作・映像化・話題作",
     "description": "2026年の海外小説・翻訳小説の注目新刊を月別に紹介。文学賞受賞作、映画・ドラマ化作品、国内外の話題作を中心に、ミステリ、サスペンス、海外文学、SFなどを選書した年間カタログ。",
     "inLanguage": "ja",
-    "image": "https://raftuff.github.io/fiction-radar/assets/images/feature-catalog-2026-hero.webp",
+    "image": "https://raftuff.github.io/fiction-radar/assets/images/feature-catalog-2026-ogp.png",
     "mainEntityOfPage": "https://raftuff.github.io/fiction-radar/translated-fiction-2026.html",
     "datePublished": "2026-10-03",
     "dateModified": "2026-11-30",
@@ -851,7 +853,10 @@
     .art-hero__title .nb { display:inline-block; }
     .art-hero__note { font-size:.8rem; font-weight:700; color:var(--accent-2); margin:-2px 0 16px; }
     .art-hero__title { word-break: keep-all; overflow-wrap: anywhere; }
-    .art-hero__title + .article-hero { margin-top: 18px; } /* タイトル直下に画像が来るときの余白（2026-12-01 サブコピー・注記を削除） */
+    .art-hero__title + .nm-hero { margin-top: 18px; } /* タイトル直下に画像が来るときの余白（2026-12-01 サブコピー・注記を削除） */
+    /* 2026-12-01 ヒーロー画像：北欧ミステリ30選・CWA・エドガー賞と同じ表示（16:9をトリミングせず全幅で表示） */
+    .nm-hero { margin: 0 0 18px; }
+    .nm-hero__image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #2c4650; }
     .art-hero__eyebrow { font-family: var(--font-round); font-weight:700; font-size:.8rem; color:var(--accent-2); margin:0 0 10px; }
     .art-hero__title { font-family: var(--font-round); font-weight: 900; font-size: clamp(1.45rem, 4.4vw, 2.1rem); line-height: 1.34; margin: 0 0 10px; }
     .art-hero__sub { font-size: .96rem; color: var(--ink-soft); margin: 0 0 16px; line-height:1.7; }
@@ -1108,8 +1113,8 @@
     <header class="art-hero">
       <p class="art-hero__eyebrow">特集｜年間カタログ</p>
       <h1 class="art-hero__title">【2026年】<wbr>海外小説カタログ｜<wbr>月別の注目新刊・<wbr>受賞作・<wbr>映像化・<wbr>話題作</h1>
-      <figure class="article-hero">
-        <img class="article-hero__image" style="--hero-pos: 50% 55%;" src="assets/images/feature-catalog-2026-hero.webp" alt="本とレーダーをモチーフにしたFICTION RADARの年間カタログイラスト" width="542" height="488" fetchpriority="high" />
+      <figure class="nm-hero">
+        <img class="nm-hero__image" src="assets/images/feature-catalog-2026-hero.webp" alt="「2026」の文字と、本棚が並ぶ通路の奥に広がるレーダーを描いたFICTION RADARの年間カタログのイラスト" width="1600" height="900" fetchpriority="high" decoding="async" />
       </figure>
       <p class="art-hero__meta">公開：<time datetime="2026-10-03">2026年10月3日</time>｜最終更新：<time datetime="2026-11-30">2026年11月30日</time>｜選・文：FICTION RADAR</p>
       <div class="art-tags">
