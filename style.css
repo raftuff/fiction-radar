@@ -1307,7 +1307,8 @@ a:hover .mag-lead__title, a:hover .mag-card__title, a:hover .mag-annual__title {
 /* =========================================================
    試作 2026-11-30（第3回）：TOPヒーロー／共通ヘッダー（C案）／作品一覧ページ
    ========================================================= */
-html { scroll-padding-top: 72px; }
+/* 追従ヘッダー（position: fixed）が重なるTOPだけ、アンカー移動の上余白をとる。記事ページは各記事の scroll-margin-top で調整済み */
+html:has(.header--float) { scroll-padding-top: 72px; }
 
 /* ---- 共通ヘッダー（コンパクト・1段）---- */
 .header--compact .header__inner { flex-wrap: nowrap; padding: 10px 20px; gap: 14px; min-height: 58px; }
