@@ -1304,8 +1304,34 @@ const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
 /* 静的HTML化した作品（plans/book-generator/ が book-{id}.html を生成）。
-   ここに載せた作品は内部リンクが静的URLになり、旧URL book.html?id={id} からは静的URLへ転送する。 */
-const STATIC_BOOK_IDS = ["prophet-song", "stone-circle"];
+   ここに載せた作品は内部リンクが静的URLになり、旧URL book.html?id={id} からは静的URLへ転送する。
+   新しい作品を books に追加したら、ここにも id を足して book-generator を実行する（足すまでは book.html?id= で表示される）。 */
+const STATIC_BOOK_IDS = [
+  "prophet-song",
+  "the-housemaid",
+  "where-the-crawdads-sing",
+  "santi",
+  "the-handmaids-tale",
+  "nineteen-eighty-four",
+  "millennium-1",
+  "alex",
+  "silence-of-the-lambs",
+  "stone-circle",
+  "faceless-killers",
+  "wasureta-towa-iwasenai",
+  "mabataki-sura-yurusanai",
+  "taiwan-manyu",
+  "sokoku-naki-monotachi-e",
+  "anna-o",
+  "anomaly",
+  "kokuya-no-hai",
+  "ansatsu-no-fuyu",
+  "hai-no-o",
+  "titan-noir",
+  "marble-hall",
+  "alperton-angels",
+  "yoake-madeni-dareka-ga",
+];
 
 /* 作品詳細ページのURL（相対） */
 function bookUrl(id) {
