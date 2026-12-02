@@ -58,8 +58,9 @@ const books = [
     country: "アイルランド",
 
     publisherJa: "早川書房",
-    translator: "",
-    publicationDateJa: "",
+    labelJa: "ハヤカワ・プラス",
+    translator: "栩木伸明",
+    publicationDateJa: "2026年5月",
     formatJa: "単行本",
     translationStatus: "translated",
     isbnJa: "9784152105141",   // 日本語版ISBN（13桁推奨）。入れると NDLサーチ／Google Books 経由で書影自動取得を試行
@@ -125,6 +126,37 @@ const books = [
 
     relatedBooks: ["侍女の物語", "1984年"],
     links: [{ label: "特集：2026年の海外小説おすすめ10選（第5位で紹介）", url: "best-translated-fiction-2026.html" }],
+
+    // 作品詳細ページ（新デザイン）用。DETAIL_V2_IDS に入っている作品だけで使う
+    detail: {
+      "catch": "国家が変わっていくのを、家の中から見る",
+      "awards": [
+        "2023年 ブッカー賞"
+      ],
+      "tags": [
+        "ディストピア",
+        "社会派",
+        "不穏",
+        "重い"
+      ],
+      "synopsis": "近未来のアイルランド。政府は全体主義へと傾き、教員組合の幹部である夫ラリーが国家警察に連行される。生物学の研究者で、四人の子の母でもあるエイリッシュは、夫の帰りを待つか、子どもたちを連れて国外へ逃れるかの決断を迫られていく。何とかなるはずだった日常は、少しずつ、しかし確実に崩れ始めていた。",
+      "highlights": [
+        "改行や段落の区切りを極端に絞った文体が、逃げ場のない不安をそのまま読者に流し込んできます。",
+        "描かれるのは、全体主義を理念として語る物語というより、台所や子ども部屋にまで染み込んでくる国家の変化です。政治の大きな動きを、家族を守ろうとする母親の側から追っていく構成が、この作品ならではの切実さを生んでいます。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説おすすめ10選",
+          "note": "第5位で紹介",
+          "url": "best-translated-fiction-2026.html#rank5"
+        },
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "2026年5月の注目作",
+          "url": "translated-fiction-2026.html#b-prophet-song"
+        }
+      ]
+    },
   },
   {
     id: "the-housemaid",
@@ -150,13 +182,13 @@ const books = [
 
     genre: ["心理スリラー", "サスペンス"],
     mood: ["どんでん返し", "イッキ読み", "不穏"],
-    badges: ["日本語版あり", "話題の新刊", "読書メーター高反応"],
+    badges: ["日本語版あり", "話題の新刊", "読書メーター高反応", "映像化原作"],
     awards: [],
     japanRecognition: ["話題の翻訳ミステリー"],
     readerReaction: "SNS・読書アプリで高反応",
 
-    adaptation: "",
-    section: ["新着・注目の翻訳本", "サスペンス・犯罪小説", "日本で読まれている海外小説"],
+    adaptation: "映画化（2025年製作、日本では2026年11月27日公開）",
+    section: ["新着・注目の翻訳本", "サスペンス・犯罪小説", "日本で読まれている海外小説", "映像化原作"],
 
     summary: "裕福な家庭の住み込み家政婦として働き始めた女性。屋根裏部屋の鍵は、なぜ内側からかからないのか。",
     recommendedFor: "二転三転するイッキ読み系の心理スリラーが好きな人に。",
@@ -173,6 +205,41 @@ const books = [
 
     relatedBooks: ["その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（シリーズ第3作『ハウスメイド3 最後の秘密』を掲載）", url: "translated-fiction-2026.html#b-housemaid-3" }],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "内側から鍵のかからない、屋根裏部屋",
+      "tags": [
+        "心理スリラー",
+        "どんでん返し",
+        "イッキ読み"
+      ],
+      "synopsis": "裕福な家庭の住み込み家政婦として、ひとりの女性が働き始める。あてがわれた屋根裏部屋の鍵は、なぜか内側からかからない造りになっていた。",
+      "highlights": [
+        "住み込みの仕事を始めた家政婦の目を通して、裕福な家庭の内側をのぞく心理スリラーです。家の中で見聞きした小さな違和感が積み重なり、誰の言葉を信じていいのかが揺らいでいきます。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "シリーズ第3作『ハウスメイド3 最後の秘密』を掲載",
+          "url": "translated-fiction-2026.html#b-housemaid-3"
+        }
+      ],
+      "adaptations": [
+        {
+          "kind": "映画",
+          "title": "ハウスメイド",
+          "year": "2025年製作",
+          "status": "日本では2026年11月27日公開",
+          "links": [
+            {
+              "label": "作品情報（映画.com）",
+              "url": "https://eiga.com/movie/105283/"
+            }
+          ]
+        }
+      ]
+    },
   },
   {
     id: "where-the-crawdads-sing",
@@ -221,6 +288,34 @@ const books = [
 
     relatedBooks: [],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "湿地の少女と、ひとりの男の死",
+      "tags": [
+        "ミステリー",
+        "叙情的",
+        "切ない"
+      ],
+      "synopsis": "ノースカロライナ州の湿地で、若い男の遺体が見つかる。村の人々が疑いの目を向けたのは、幼い頃に家族と離れ、湿地の小屋でひとり暮らしてきたカイアだった。事件を追う物語とともに、彼女が湿地で生きてきた歳月が描かれる。",
+      "highlights": [
+        "男の死をめぐる謎と、カイアが湿地でひとり育つ物語が並行して進みます。湿地の生き物や風景を細やかに描くことで、村の人々が「湿地の少女」と呼ぶ彼女の暮らしが、カイア自身の目線から見えてきます。"
+      ],
+      "adaptations": [
+        {
+          "kind": "映画",
+          "title": "ザリガニの鳴くところ",
+          "year": "2022年",
+          "status": "日本では2022年11月18日公開",
+          "links": [
+            {
+              "label": "作品情報（ソニー・ピクチャーズ）",
+              "url": "https://www.sonypictures.jp/corp/press/2022-09-16"
+            }
+          ]
+        }
+      ]
+    },
   },
   {
     id: "santi",
@@ -269,6 +364,61 @@ const books = [
 
     relatedBooks: ["1984年"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "科学者たちの連続自殺と、謎のゲーム「三体」",
+      "awards": [
+        "ヒューゴー賞"
+      ],
+      "tags": [
+        "SF",
+        "スケール大",
+        "知的興奮"
+      ],
+      "synopsis": "文化大革命のさなか、若い科学者が、極秘計画の進む軍事基地に招かれる。時代が下り、ナノテク研究者の汪淼（ワン・ミャオ）は、科学者たちが相次いで自殺していると刑事から聞かされる。手がかりを求め、汪淼は「三体」というVRゲームに足を踏み入れる。",
+      "highlights": [
+        "文化大革命期の極秘計画、科学者の連続自殺、仮想世界のゲーム。一見ばらばらの出来事がつながるにつれ、物語の射程が一人の研究者から人類全体へ広がっていきます。"
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "三体（テンセント版）",
+          "year": "2023年",
+          "status": "日本ではWOWOWで放送・配信",
+          "links": [
+            {
+              "label": "番組情報（WOWOW）",
+              "url": "https://www.wowow.co.jp/detail/193550"
+            }
+          ]
+        },
+        {
+          "kind": "ドラマ",
+          "title": "三体（Netflix版）",
+          "year": "2024年",
+          "status": "Netflixで配信中",
+          "links": [
+            {
+              "label": "Netflixで観る",
+              "url": "https://www.netflix.com/jp/title/81024821"
+            }
+          ]
+        }
+      ],
+      "featuredIn": [
+        {
+          "label": "『ニューロマンサー』完全読書ガイド",
+          "note": "「次に読むなら」で紹介",
+          "url": "neuromancer-guide.html"
+        },
+        {
+          "label": "Apple TV版『ニューロマンサー』ドラマ最新情報",
+          "note": "関連記事で紹介",
+          "url": "neuromancer-apple-tv-drama.html"
+        }
+      ]
+    },
   },
   {
     id: "the-handmaids-tale",
@@ -317,6 +467,56 @@ const books = [
 
     relatedBooks: ["1984年", "預言者の歌"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "娘と引き離された母は、監視のなかで出口を探す",
+      "awards": [
+        "アーサー・C・クラーク賞"
+      ],
+      "tags": [
+        "ディストピア",
+        "社会派",
+        "静かな恐怖"
+      ],
+      "synopsis": "女性の自由が奪われた近未来。侍女のオブフレッドは、子を産む役目を課されて暮らしている。生き別れた娘にもう一度会いたいと願う彼女は、監視のなかで脱出の機会を探る。",
+      "highlights": [
+        "オブフレッドの語りを通して、自由を奪う制度が日々の暮らしにどう入り込むかが見えてきます。娘と離れて暮らす一人の女性の視点が、ディストピアの設定に切実さを与えています。"
+      ],
+      "adaptations": [
+        {
+          "kind": "映画",
+          "title": "侍女の物語",
+          "year": "1990年",
+          "status": "日本では1991年公開",
+          "links": [
+            {
+              "label": "作品情報（映画.com）",
+              "url": "https://eiga.com/movie/45205/"
+            }
+          ]
+        },
+        {
+          "kind": "ドラマ",
+          "title": "ハンドメイズ・テイル／侍女の物語",
+          "year": "2017年〜",
+          "status": "Huluで配信中",
+          "links": [
+            {
+              "label": "Huluで観る",
+              "url": "https://www.hulu.jp/the-handmaids-tale"
+            }
+          ]
+        }
+      ],
+      "featuredIn": [
+        {
+          "label": "『ニューロマンサー』完全読書ガイド",
+          "note": "「次に読むなら」で紹介",
+          "url": "neuromancer-guide.html"
+        }
+      ]
+    },
   },
   {
     id: "nineteen-eighty-four",
@@ -348,7 +548,7 @@ const books = [
     readerReaction: "世代を超えて読まれる",
 
     adaptation: "映画化",
-    section: ["社会派・ディストピア", "名作・定番"],
+    section: ["社会派・ディストピア", "名作・定番", "映像化原作"],
 
     summary: "監視と管理が行き届いた全体主義国家。ディストピア小説の原点にして到達点。",
     recommendedFor: "ディストピアの源流を一度は読んでおきたい人に。",
@@ -365,6 +565,50 @@ const books = [
 
     relatedBooks: ["侍女の物語"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "過去を書き換えるのが、彼の仕事だった",
+      "tags": [
+        "ディストピア",
+        "社会派",
+        "古典"
+      ],
+      "synopsis": "党が人々の暮らしを監視する全体主義国家。真理省に勤めるウィンストン・スミスの仕事は、過去の記録を党の都合に合わせて書き換えることだった。ジュリアと恋に落ちた彼は、やがて反政府活動に惹かれていく。",
+      "highlights": [
+        "ディストピア小説の原点にして到達点といえる一冊です。のちの社会派ディストピアを読むうえでも、一度は手に取っておきたくなります。"
+      ],
+      "adaptations": [
+        {
+          "kind": "映画",
+          "title": "1984（マイケル・ラドフォード監督）",
+          "year": "1984年",
+          "links": [
+            {
+              "label": "映像化の歴史（BFI）",
+              "url": "https://www.bfi.org.uk/features/nineteen-eighty-four-adaptations"
+            }
+          ]
+        },
+        {
+          "kind": "映画",
+          "title": "1984",
+          "year": "1956年"
+        },
+        {
+          "kind": "テレビドラマ",
+          "title": "Nineteen Eighty-Four（BBC）",
+          "year": "1954年"
+        }
+      ],
+      "featuredIn": [
+        {
+          "label": "『ニューロマンサー』完全読書ガイド",
+          "note": "「次に読むなら」で紹介",
+          "url": "neuromancer-guide.html"
+        }
+      ]
+    },
   },
   {
     id: "millennium-1",
@@ -375,12 +619,12 @@ const books = [
     country: "スウェーデン",
 
     publisherJa: "早川書房",
-    translator: "",
-    publicationDateJa: "",
+    translator: "ヘレンハルメ美穂・岩澤雅利",
+    publicationDateJa: "2011年",
     formatJa: "文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784151792519",
     coverJa: "",
     coverOriginal: "assets/covers/millennium-1-original.jpg",
     coverAlt: "『ミレニアム1 ドラゴン・タトゥーの女』書影",
@@ -419,6 +663,62 @@ const books = [
 
     relatedBooks: ["その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（シリーズ第7部『ミレニアム7 鉤爪に捕らわれた女』文庫版を掲載）", url: "translated-fiction-2026.html#b-millennium-7" }],
+    labelJa: "ハヤカワ・ミステリ文庫",
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "北欧ミステリを世界に広めた一冊",
+      "awards": [
+        "2006年 ガラスの鍵賞"
+      ],
+      "tags": [
+        "北欧ミステリ",
+        "重厚",
+        "謎解き"
+      ],
+      "synopsis": "名誉毀損裁判に敗れたジャーナリストのミカエルは、大企業グループの元会長から、40年前に一族の島で姿を消した少女ハリエットの行方を調べてほしいと依頼を受けた。やがて調査に、天才ハッカーのリスベット・サランデルが加わる。",
+      "highlights": [
+        "閉ざされた一族の過去をたどる謎解きに、経済ジャーナリズムと社会派のテーマが重なり、上下巻の長さを一気に読ませます。リスベットという強烈な主人公の存在感も、シリーズが読み継がれる理由のひとつです。"
+      ],
+      "featuredIn": [
+        {
+          "label": "北欧ミステリ傑作30選",
+          "note": "初めて読むなら、この5作品",
+          "url": "nordic-mystery-best-30.html#n-millennium-1"
+        },
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "シリーズ第7部『ミレニアム7 鉤爪に捕らわれた女』文庫版を掲載",
+          "url": "translated-fiction-2026.html#b-millennium-7"
+        }
+      ],
+      "adaptations": [
+        {
+          "kind": "映画",
+          "title": "ミレニアム ドラゴン・タトゥーの女（スウェーデン版）",
+          "year": "2009年",
+          "status": "日本では2010年公開",
+          "links": [
+            {
+              "label": "作品情報（映画.com）",
+              "url": "https://eiga.com/movie/54920/"
+            }
+          ]
+        },
+        {
+          "kind": "映画",
+          "title": "ドラゴン・タトゥーの女（デヴィッド・フィンチャー監督）",
+          "year": "2011年",
+          "status": "日本では2012年公開",
+          "links": [
+            {
+              "label": "作品情報（映画.com）",
+              "url": "https://eiga.com/movie/56065/"
+            }
+          ]
+        }
+      ]
+    },
   },
   {
     id: "alex",
@@ -445,7 +745,7 @@ const books = [
     genre: ["犯罪小説", "心理スリラー", "ミステリー"],
     mood: ["どんでん返し", "緊迫", "イッキ読み"],
     badges: ["日本語版あり", "受賞作", "このミス海外編", "文春ミステリーベスト10"],
-    awards: ["英国ダガー賞"],
+    awards: ["CWAインターナショナル・ダガー賞"],
     japanRecognition: ["このミス海外編 1位", "文春ミステリーベスト10"],
     readerReaction: "国内でも各賞を席巻",
 
@@ -467,6 +767,30 @@ const books = [
 
     relatedBooks: ["ハウスメイド", "羊たちの沈黙"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "連れ去られた女を、警察は見つけられるか",
+      "awards": [
+        "2013年 CWAインターナショナル・ダガー賞（共同受賞）"
+      ],
+      "tags": [
+        "フレンチ・サスペンス",
+        "どんでん返し",
+        "緊迫"
+      ],
+      "synopsis": "アレックスという女性が何者かに連れ去られ、監禁される。死を目前にした彼女の行方を、警察が追い始める。",
+      "highlights": [
+        "読み進めるうちに物語の構図がまるごとひっくり返る、フレンチ・サスペンスの代表作です。予想を裏切られる構成のミステリーが好きな人に向いています。"
+      ],
+      "adaptationNotes": [
+        {
+          "note": "2014年、Elberon Entertainment（ジェームズ・B・ハリス）が映画化権を取得。現在の進行は未確認",
+          "source": "Livres Hebdo（2014年1月23日）",
+          "url": "https://www.livreshebdo.fr/article/les-droits-dun-roman-de-pierre-lemaitre-acquis-pour-le-cinema"
+        }
+      ]
+    },
   },
   {
     id: "silence-of-the-lambs",
@@ -515,6 +839,34 @@ const books = [
 
     relatedBooks: ["その女アレックス"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "FBI訓練生と、獄中の天才精神科医",
+      "tags": [
+        "心理戦",
+        "緊迫",
+        "クライムスリラー"
+      ],
+      "synopsis": "連続殺人事件の捜査に加わったFBI訓練生クラリス・スターリングは、犯人像を探るため、拘禁中の精神科医ハンニバル・レクターに会いに行く。助言を求めるクラリスに、かつて患者たちを殺害したレクターは鋭い問いを返してくる。",
+      "highlights": [
+        "連続殺人の捜査と並んで読ませるのが、クラリスとレクターの会話です。一つの手がかりを得ようとするたびに、クラリス自身も相手に探られる。その緊張が二人のやり取りを支えています。"
+      ],
+      "adaptations": [
+        {
+          "kind": "映画",
+          "title": "羊たちの沈黙",
+          "year": "1991年",
+          "status": "Netflixで配信中",
+          "links": [
+            {
+              "label": "Netflixで観る",
+              "url": "https://www.netflix.com/jp/title/14546747"
+            }
+          ]
+        }
+      ]
+    },
   },
 
   /* ---- 管理人おすすめ（追加） ---- */
@@ -522,13 +874,13 @@ const books = [
     id: "stone-circle",
     titleJa: "ストーンサークルの殺人",
     titleOriginal: "",
-    author: "",
+    author: "M・W・クレイヴン",
     country: "イギリス",
 
     publisherJa: "早川書房",
-    translator: "",
-    publicationDateJa: "",
-    formatJa: "",
+    translator: "東野さやか",
+    publicationDateJa: "2020年",
+    formatJa: "文庫",
     translationStatus: "translated",
 
     coverJa: "",
@@ -541,7 +893,7 @@ const books = [
     genre: ["犯罪小説", "ミステリー", "サスペンス"],
     mood: ["不穏", "ページターナー", "英国ミステリー"],
     badges: ["管理人おすすめ", "日本語版あり", "受賞作"],
-    awards: ["英国推理作家協会賞 ゴールド・ダガー賞"],
+    awards: ["CWAゴールド・ダガー賞"],
     japanRecognition: [],
     readerReaction: "",
 
@@ -570,6 +922,50 @@ const books = [
 
     relatedBooks: ["殺人者の顔", "ミレニアム1 ドラゴン・タトゥーの女", "その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（シリーズ最新刊『ブラッディダイスの殺人』を掲載）", url: "translated-fiction-2026.html#b-the-final-vow" }],
+    labelJa: "ハヤカワ・ミステリ文庫",
+    isbnJa: "9784151842511",
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "焼かれた遺体に刻まれていた、刑事の名前",
+      "awards": [
+        "2019年 CWAゴールド・ダガー賞"
+      ],
+      "tags": [
+        "英国ミステリ",
+        "警察小説",
+        "バディ"
+      ],
+      "synopsis": "英国北西部カンブリア州。古代の環状列石で、焼かれた男性の遺体が相次いで見つかる。停職処分を受けていた部長刑事ワシントン・ポーは、遺体の一つに自分の名前が刻まれていたことで、捜査に呼び戻される。組むことになったのは、人付き合いが苦手な天才分析官ティリー・ブラッドショーだった。犯人はなぜ、ポーを事件に引き込もうとしたのか。",
+      "highlights": [
+        "英国の荒涼とした風景、猟奇的な連続殺人、そして型破りな刑事と天才分析官のコンビ。重苦しい事件を扱いながらも、ポーとティリーの掛け合いが絶妙で、二人の関係そのものが読み進める楽しみになっています。",
+        "謎解き、警察小説、バディものの面白さが一冊に詰まった作品。〈ワシントン・ポー〉シリーズの第1作で、現代の英国ミステリをこれから読み始めたい人にもおすすめです。"
+      ],
+      "featuredIn": [
+        {
+          "label": "CWAダガー賞受賞作30選",
+          "note": "2019年の受賞作として紹介",
+          "url": "cwa-gold-dagger.html#c-puppet-show"
+        },
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "シリーズ最新刊『ブラッディダイスの殺人』を掲載",
+          "url": "translated-fiction-2026.html#b-the-final-vow"
+        },
+        {
+          "label": "【2026年】海外小説おすすめ10選",
+          "note": "シリーズ第7作『ブラッディダイスの殺人』を第2位で紹介",
+          "url": "best-translated-fiction-2026.html#rank2"
+        }
+      ],
+      "adaptationNotes": [
+        {
+          "note": "2018年、原著 The Puppet Show のテレビ化権をStudio Lambertが取得。現在の進行は未確認",
+          "source": "The Bookseller（2018年）",
+          "url": "https://thebookseller.com/news/cravens-puppet-show-snapped-tv-734161"
+        }
+      ]
+    },
   },
   {
     id: "faceless-killers",
@@ -579,9 +975,9 @@ const books = [
     country: "スウェーデン",
 
     publisherJa: "東京創元社",
-    translator: "",
-    publicationDateJa: "",
-    formatJa: "",
+    translator: "柳沢由実子",
+    publicationDateJa: "2001年",
+    formatJa: "文庫",
     translationStatus: "translated",
 
     coverJa: "",
@@ -594,7 +990,7 @@ const books = [
     genre: ["犯罪小説", "ミステリー", "北欧ミステリー"],
     mood: ["重厚", "硬派", "北欧ノワール"],
     badges: ["管理人おすすめ", "日本語版あり", "受賞作", "映像化原作", "名作"],
-    awards: ["CWAゴールドダガー受賞シリーズ", "スウェーデン推理小説アカデミー最優秀賞"],
+    awards: ["ガラスの鍵賞"],
     japanRecognition: [],
     readerReaction: "",
 
@@ -649,6 +1045,51 @@ const books = [
 
     relatedBooks: ["ストーンサークルの殺人", "ミレニアム1 ドラゴン・タトゥーの女", "その女アレックス"],
     links: [],
+    labelJa: "創元推理文庫",
+    isbnJa: "9784488209025",
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "北欧警察小説の流れはここから",
+      "awards": [
+        "1992年 ガラスの鍵賞"
+      ],
+      "tags": [
+        "北欧ミステリ",
+        "警察小説",
+        "重厚"
+      ],
+      "synopsis": "雪の予感がする冬の早朝、スウェーデン南部の農村で老夫婦が襲われた。夫は殺され、妻は「外国の」という言葉を残して息を引き取る。捜査を担うのは、イースタ署の刑事クルト・ヴァランダー。",
+      "highlights": [
+        "捜査は地道で、事件の行方とともに外国人排斥へ傾く世論や、家族とのすれ違いに悩むヴァランダー自身の姿が描かれます。派手さよりも、社会と個人の疲れが重なる重みで読ませる作品です。巻を追うごとに変わっていくヴァランダーの人生も追いたくなる、北欧警察小説の基本形。",
+        "シリーズでは、『目くらましの道』が2001年のCWAゴールド・ダガー賞を受賞しています。"
+      ],
+      "featuredIn": [
+        {
+          "label": "北欧ミステリ傑作30選",
+          "note": "初めて読むなら、この5作品",
+          "url": "nordic-mystery-best-30.html#n-faceless-killers"
+        }
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "Wallander: Mördare utan ansikte（スウェーデン・SVT）",
+          "year": "1995年"
+        },
+        {
+          "kind": "ドラマ",
+          "title": "Wallander シーズン2 第1話「Faceless Killers」（英国・BBC）",
+          "year": "2010年",
+          "links": [
+            {
+              "label": "エピソード情報（PBS）",
+              "url": "https://www.pbs.org/wgbh/masterpiece/shows/wallander/episodes/s2-e1"
+            }
+          ]
+        }
+      ]
+    },
   },
 
   /* ---- 今週の追加（2026-06-22） ---- */
@@ -684,7 +1125,7 @@ const books = [
     adaptation: "",
     section: ["管理人おすすめ", "受賞作", "サスペンス・犯罪小説", "新着・注目の翻訳本"],
 
-    summary: "14歳で凶悪事件を自白し施設で育った男が、23年後に釈放され帰郷した矢先、父親が死体で発見される。同郷の女性警察官が捜査を進めるうち、過去の別の事件が浮かび上がる、北欧の警察小説。",
+    summary: "14歳で凶悪事件を自白した男が、23年後に釈放されて帰郷した矢先、父親が死体で発見される。同郷の女性警察官の捜査から、過去の別の事件が浮かび上がる北欧の警察小説。",
     recommendedFor: "閉鎖的な地方を舞台にした北欧ミステリーや、骨太な警察小説が好きな人に。",
 
     curatorPick: true,
@@ -705,6 +1146,38 @@ const books = [
 
     relatedBooks: ["殺人者の顔", "ミレニアム1 ドラゴン・タトゥーの女"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "23年ぶりの帰郷と、父の死",
+      "awards": [
+        "スウェーデン推理作家アカデミー最優秀長篇賞",
+        "2021年 ガラスの鍵賞"
+      ],
+      "tags": [
+        "北欧ミステリ",
+        "警察小説",
+        "重厚"
+      ],
+      "synopsis": "14歳で凶悪事件を自白し、施設で育った男がいる。23年後に釈放されて故郷へ戻った矢先、父親が死体で発見された。同郷の女性警察官が捜査を進めるうちに、過去の別の事件が浮かび上がってくる。",
+      "highlights": [
+        "閉鎖的な地方を舞台に、過去と現在の事件が重なっていく北欧の警察小説です。骨太な犯罪小説が好きな人に向いています。"
+      ],
+      "adaptationNotes": [
+        {
+          "note": "2021年、原著 Rotvälta などの米国でのテレビ化の可能性が報じられた（指示書の記載）",
+          "source": "スウェーデン公共ラジオ（記事URL未確認）",
+          "url": ""
+        }
+      ],
+      "featuredIn": [
+        {
+          "label": "北欧ミステリ傑作30選",
+          "note": "ガラスの鍵賞の歴代受賞作一覧（2021年の受賞作）",
+          "url": "nordic-mystery-best-30.html#gk2020s"
+        }
+      ]
+    },
   },
   {
     id: "mabataki-sura-yurusanai",
@@ -731,7 +1204,7 @@ const books = [
     genre: ["犯罪小説", "ミステリー", "サスペンス"],
     mood: ["英国ミステリー", "バディ", "ページターナー"],
     badges: ["日本語版あり", "受賞作", "話題の新刊"],
-    awards: ["英国推理作家協会賞（CWA）最優秀新人賞", "シークストン・オールドペキュリア犯罪小説賞"],
+    awards: ["CWAジョン・クリーシー・ダガー賞", "シークストン・オールドペキュリア犯罪小説賞"],
     japanRecognition: [],
     readerReaction: "刊行前から注目を集めた話題作",
 
@@ -753,6 +1226,31 @@ const books = [
 
     relatedBooks: ["その女アレックス", "ストーンサークルの殺人"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "休職明けの警視正と、AI捜査官",
+      "awards": [
+        "2024年 CWAジョン・クリーシー・ダガー賞（最優秀新人賞）",
+        "シークストン・オールドペキュリア犯罪小説賞"
+      ],
+      "tags": [
+        "英国ミステリ",
+        "警察小説",
+        "バディ"
+      ],
+      "synopsis": "姿を消した青年の行方を追うことになった、休職明けの警視正キャット。捜査の相棒に選ばれたのは、ロックという名のAI捜査官だった。",
+      "highlights": [
+        "人間とAIのコンビが失踪事件の真相に迫る、新しい英国警察小説です。「ミステリが読みたい！2027年版」海外篇で第13位に選ばれました（東京創元社の発表より）。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "2026年3月の注目作",
+          "url": "translated-fiction-2026.html#b-in-the-blink-of-an-eye"
+        }
+      ]
+    },
   },
 
   {
@@ -771,23 +1269,23 @@ const books = [
     isbnJa: "9784120056529",
 
     coverJa: "",
-    coverJaUrl: "https://www.chuko.co.jp/book/005652.jpg",
+    coverJaUrl: "https://www.chuko.co.jp/z-general/book-covers/005652.jpg",
     coverOriginal: "",
     coverOriginalUrl: "",
     coverAlt: "『台湾漫遊鉄道のふたり』書影",
-    purchaseUrl: "https://www.chuko.co.jp/tanko/2023/04/005652.html",
+    purchaseUrl: "https://www.chuko.co.jp/product/005652/",
 
     genre: ["翻訳文学", "社会派文学"],
     mood: ["叙情的", "食と旅", "文芸"],
     badges: ["日本語版あり", "受賞作"],
-    awards: ["国際ブッカー賞", "全米図書賞（翻訳部門）", "日本翻訳大賞"],
+    awards: ["国際ブッカー賞（英訳版）", "全米図書賞 翻訳部門（英訳版）", "日本翻訳大賞"],
     japanRecognition: [],
     readerReaction: "国際的な受賞で世界的に注目",
 
     adaptation: "",
     section: ["日本で読まれている海外小説", "受賞作", "新着・注目の翻訳本"],
 
-    summary: "1938年、日本統治下の台湾。縦貫鉄道で各地を巡る日本人作家と、通訳を務める台湾人女性。食と旅を通して、二人の間に静かで深い絆が育っていく。国際ブッカー賞・全米図書賞に輝いた話題作。",
+    summary: "1938年、日本統治下の台湾。縦貫鉄道で各地を巡る日本人作家と、通訳を務める台湾人女性の間に、食と旅を通して静かな絆が育っていく。",
     recommendedFor: "食や旅の描写が好きな人、静かに沁みる翻訳文学・受賞作を読みたい人に。",
 
     curatorPick: false,
@@ -802,6 +1300,39 @@ const books = [
 
     relatedBooks: [],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "1938年、台湾縦貫鉄道で食をめぐる二人旅",
+      "awards": [
+        "2026年 国際ブッカー賞（英訳版）",
+        "2024年 全米図書賞 翻訳部門（英訳版）",
+        "日本翻訳大賞"
+      ],
+      "tags": [
+        "翻訳文学",
+        "食と旅",
+        "叙情的"
+      ],
+      "synopsis": "1938年、日本統治下の台湾。日本人作家と、通訳を務める台湾人女性が、縦貫鉄道で各地を巡る。食と旅を重ねるうちに、二人の間には静かで深い絆が育っていく。",
+      "highlights": [
+        "土地ごとの料理と旅の描写を通して、二人の関係と時代の影が静かに浮かび上がる翻訳文学です。食や旅の物語が好きな人にも手に取ってほしい一冊。"
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "日台共同制作（台湾・世界軟性製作と日本側パートナー）",
+          "status": "開発中",
+          "dev": true,
+          "links": [
+            {
+              "label": "報道（Taipei Times／中央通信社）",
+              "url": "https://www.taipeitimes.com/News/taiwan/archives/2026/05/23/2003857831"
+            }
+          ]
+        }
+      ]
+    },
   },
   {
     id: "sokoku-naki-monotachi-e",
@@ -835,7 +1366,7 @@ const books = [
     adaptation: "",
     section: ["受賞作", "新着・注目の翻訳本", "サスペンス・犯罪小説"],
 
-    summary: "1937年、ヨーロッパの青少年エアレースのさなか、飛行機を使った不審な墜落死が起きる。唯一の女性パイロットが真相を追う、『コードネーム・ヴェリティ』の著者による爽快な歴史ミステリ。",
+    summary: "1937年、ヨーロッパの青少年エアレースのさなかに、飛行機の不審な墜落死が起きる。唯一の女性パイロットが真相を追う、『コードネーム・ヴェリティ』の著者による歴史ミステリ。",
     recommendedFor: "歴史ミステリや、空と冒険を舞台にした謎解きが好きな人に。",
 
     curatorPick: false,
@@ -850,6 +1381,23 @@ const books = [
 
     relatedBooks: ["瞬きすら許さない", "ストーンサークルの殺人"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "空のレースで起きた、不審な墜落死",
+      "awards": [
+        "国際スリラー作家協会賞（YA部門）"
+      ],
+      "tags": [
+        "歴史ミステリ",
+        "空と冒険",
+        "爽快"
+      ],
+      "synopsis": "1937年、ヨーロッパの青少年エアレースのさなかに、飛行機の不審な墜落死が起きる。唯一の女性パイロットが、その真相を追っていく。",
+      "highlights": [
+        "『コードネーム・ヴェリティ』の著者による、爽快な歴史ミステリです。空と冒険を舞台にした謎解きが好きな人に向いています。"
+      ]
+    },
   },
   {
     id: "anna-o",
@@ -875,15 +1423,15 @@ const books = [
 
     genre: ["心理スリラー", "サスペンス", "ミステリー"],
     mood: ["不穏", "どんでん返し", "イッキ読み"],
-    badges: ["日本語版あり", "映像化原作", "話題の新刊"],
+    badges: ["日本語版あり", "話題の新刊"],
     awards: [],
     japanRecognition: ["翻訳ミステリーで話題"],
     readerReaction: "ドラマ化で再注目",
 
-    adaptation: "ドラマ化",
-    section: ["映像化原作", "新着・注目の翻訳本", "サスペンス・犯罪小説", "日本で読まれている海外小説"],
+    adaptation: "映像化企画が進行中（Warner Bros. Television／Netflix）",
+    section: ["新着・注目の翻訳本", "サスペンス・犯罪小説", "日本で読まれている海外小説"],
 
-    summary: "友人殺害の容疑をかけられたまま4年間眠り続ける女性アンナ。眠りと犯罪の専門家が、彼女を目覚めさせる任務に挑む。ドラマ化も話題の英国発・心理スリラー。",
+    summary: "友人殺害の容疑をかけられたまま4年間眠り続ける女性アンナ。眠りと犯罪の専門家が、彼女を目覚めさせる任務に挑む。英国発の心理スリラー。",
     recommendedFor: "『ハウスメイド』のようなイッキ読み系の心理スリラーが好きな人に。",
 
     curatorPick: false,
@@ -898,6 +1446,34 @@ const books = [
 
     relatedBooks: ["ハウスメイド", "その女アレックス"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "4年間眠り続ける、殺人の容疑者",
+      "tags": [
+        "心理スリラー",
+        "どんでん返し",
+        "不穏"
+      ],
+      "synopsis": "友人殺害の容疑をかけられたまま、アンナは4年間眠り続けている。眠りと犯罪の専門家が、彼女を目覚めさせる任務に挑む。",
+      "highlights": [
+        "容疑者が眠り続けているため、事件の真相を知るには、まず本人を目覚めさせなければならない。捜査の前提そのものに謎がある、眠りを題材にした心理スリラーです。"
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "Netflix向け（Warner Bros. Television／Berlanti Productions）",
+          "status": "開発中",
+          "dev": true,
+          "links": [
+            {
+              "label": "公式発表（著者のエージェンシー）",
+              "url": "https://www.madeleinemilburn.co.uk/news/film-tv/tv-adaptation-of-matthew-blakes-anna-o-to-be-developed-for-netflix/"
+            }
+          ]
+        }
+      ]
+    },
   },
 
   {
@@ -932,7 +1508,7 @@ const books = [
     adaptation: "",
     section: ["管理人おすすめ", "受賞作", "新着・注目の翻訳本", "サスペンス・犯罪小説"],
 
-    summary: "殺し屋、歌手、作家、軍人の妻——互いに無関係な乗客を乗せた飛行機が巨大乱気流に遭遇する。そこから始まる不可解な出来事。ゴンクール賞に輝いた、知的で不穏な話題作。",
+    summary: "殺し屋、歌手、作家、軍人の妻。互いに無関係な乗客を乗せた飛行機が巨大な乱気流に遭遇したことから、不可解な出来事が始まる。",
     recommendedFor: "仕掛けのある知的なサスペンス・受賞作の文学を読みたい人に。",
 
     curatorPick: true,
@@ -953,6 +1529,37 @@ const books = [
 
     relatedBooks: ["三体", "侍女の物語"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "乱気流のあとに始まる、不可解な出来事",
+      "awards": [
+        "ゴンクール賞"
+      ],
+      "tags": [
+        "仕掛け",
+        "知的",
+        "不穏"
+      ],
+      "synopsis": "殺し屋、歌手、作家、軍人の妻。互いに無関係な乗客を乗せた飛行機が、巨大な乱気流に遭遇する。そこから、不可解な出来事が始まる。",
+      "highlights": [
+        "知的な仕掛けと不穏さをあわせ持つ、ゴンクール賞受賞の話題作です。仕掛けのあるサスペンスを、文学として味わいたい人に向いています。"
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "仏Scenario42（全8話の予定、アントナン・ボードリーが企画）",
+          "status": "開発中",
+          "dev": true,
+          "links": [
+            {
+              "label": "企画ページ（Scenario42）",
+              "url": "https://www.scenario42.fr/en-developpement/l-anomalie/"
+            }
+          ]
+        }
+      ]
+    },
   },
   {
     id: "kokuya-no-hai",
@@ -1005,6 +1612,20 @@ const books = [
 
     relatedBooks: ["祖国なき者たちへ", "瞬きすら許さない"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "北極圏の極秘基地、記憶を失った生存者",
+      "tags": [
+        "北極圏",
+        "陰謀",
+        "謎解き"
+      ],
+      "synopsis": "1967年、北極圏の極秘基地で火災が起きる。唯一の生存者は顔に重傷を負い、記憶を失っていた。精神科医が、その真相に迫っていく。",
+      "highlights": [
+        "閉ざされた極限状況の謎と、陰謀が渦巻く北極ミステリです。閉じた舞台での謎解きが好きな人に向いています。"
+      ]
+    },
   },
 
   {
@@ -1039,7 +1660,7 @@ const books = [
     adaptation: "",
     section: ["新着・注目の翻訳本", "受賞作", "サスペンス・犯罪小説"],
 
-    summary: "1986年、スウェーデン首相暗殺の夜、寒村で女性が殺された。それは長い連続殺人の始まりだった。二世代の刑事と、帰郷した作家が封印された罪に迫る、北欧の重厚な警察小説。",
+    summary: "1986年、スウェーデン首相暗殺の夜に、寒村で女性が殺された。二世代の刑事と帰郷した作家が、長い年月をまたぐ連続殺人の封印された罪に迫る。",
     recommendedFor: "『殺人者の顔』のような、社会の影を描く骨太な北欧ミステリーが好きな人に。",
 
     curatorPick: false,
@@ -1054,6 +1675,52 @@ const books = [
 
     relatedBooks: ["殺人者の顔", "ミレニアム1 ドラゴン・タトゥーの女"],
     links: [{ label: "特集：2026年の海外小説おすすめ10選（第1位で紹介）", url: "best-translated-fiction-2026.html" }],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "首相暗殺の夜に始まった、三十年越しの罪",
+      "awards": [
+        {
+          "label": "ニューヨーク・タイムズ 年間ベスト・ミステリー",
+          "kind": "選出",
+          "cardLabel": "NYT年間ベスト・ミステリー選出"
+        }
+      ],
+      "tags": [
+        "北欧ミステリ",
+        "警察小説",
+        "重厚"
+      ],
+      "synopsis": "1986年の冬、スウェーデン首相が暗殺された夜に、北部の寒村でひとりの女性が殺される。暗殺事件の余波で捜査は十分に行われず、犯人は第二、第三の事件を重ねていく。最初の被害者を救えなかった刑事スヴェンは単身で追い続け、その執念は警官になった息子ヴィダルへと受け継がれる。そして現在、作家の「私」が村に帰郷し、かつてスヴェンの相棒だった老女エヴィと出会う。",
+      "highlights": [
+        "二世代の刑事と、帰郷した作家。三つの視点と三十年以上の時間が重なり合い、国じゅうを揺るがした事件の陰で見過ごされた犯罪が、少しずつ輪郭を現していきます。",
+        "派手な展開に頼らず、社会の翳りと人の業をじっくりと描く。硬質で美しい文体なのに、先が気になって止まりません。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説おすすめ10選",
+          "note": "第1位で紹介",
+          "url": "best-translated-fiction-2026.html#rank1"
+        },
+        {
+          "label": "北欧ミステリ傑作30選",
+          "note": "傑作25選で紹介",
+          "url": "nordic-mystery-best-30.html#n-ansatsu-no-fuyu"
+        },
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "2026年5月の注目作",
+          "url": "translated-fiction-2026.html#b-ansatsu-no-fuyu"
+        }
+      ],
+      "adaptationNotes": [
+        {
+          "note": "原著 Blaze Me a Sun と続編の映画・テレビ化権を、A+E StudiosとRange Media Partnersが取得",
+          "source": "Deadline（2023年1月）",
+          "url": "https://deadline.com/2023/01/a-and-e-studios-range-media-acquire-christoffer-carlsson-novel-blaze-me-a-sun-1235221382/"
+        }
+      ]
+    },
   },
   {
     id: "hai-no-o",
@@ -1080,14 +1747,14 @@ const books = [
     genre: ["犯罪小説", "サスペンス"],
     mood: ["ノワール", "バイオレンス", "ページターナー"],
     badges: ["日本語版あり", "受賞作", "話題の新刊"],
-    awards: ["英国推理作家協会賞（CWA）最優秀スリラー賞"],
+    awards: ["CWAイアン・フレミング・スティール・ダガー賞"],
     japanRecognition: ["『このミス』1位作家の最新作"],
     readerReaction: "刊行前から話題",
 
     adaptation: "",
     section: ["新着・注目の翻訳本", "受賞作", "サスペンス・犯罪小説"],
 
-    summary: "投資会社を成功に導いた男が、父の事故をきっかけに故郷へ帰る。弟が抱えたギャングとのトラブルから、彼は暴力の支配する裏社会へと引きずり込まれていく。『このミス』1位作家によるクライム・ノワール。",
+    summary: "父の事故をきっかけに故郷へ戻った男が、弟の抱えたギャングとのトラブルから、暴力の支配する裏社会へ引きずり込まれていく。『このミス』1位作家によるクライム・ノワール。",
     recommendedFor: "『その女アレックス』のような、緊迫感と暴力の渦巻くクライム小説が好きな人に。",
 
     curatorPick: false,
@@ -1102,6 +1769,47 @@ const books = [
 
     relatedBooks: ["その女アレックス", "ストーンサークルの殺人"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "父の事故で帰郷した男を、弟のトラブルが待っていた",
+      "awards": [
+        {
+          "label": "2026年 CWAイアン・フレミング・スティール・ダガー賞（最優秀スリラー賞）",
+          "cardLabel": "2026年 CWAスティール・ダガー賞"
+        }
+      ],
+      "tags": [
+        "クライム・ノワール",
+        "バイオレンス",
+        "ページターナー"
+      ],
+      "synopsis": "投資会社を成功に導いた男が、父の事故をきっかけに故郷へ戻る。弟が抱えていたギャングとのトラブルから、彼は暴力の支配する裏社会へと引きずり込まれていく。",
+      "highlights": [
+        "アメリカ南部ヴァージニアを舞台に、家族と家業を守ろうとする男を描く南部ノワールです。「ミステリが読みたい！2027年版」海外篇で第4位に選ばれました。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "2026年6月の刊行作",
+          "url": "translated-fiction-2026.html#b-king-of-ashes"
+        }
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "米FX向け（20th Television・Amblin・Higher Ground、エルギン・ジェームズが開発）",
+          "status": "開発中",
+          "dev": true,
+          "links": [
+            {
+              "label": "制作情報（Deadline）",
+              "url": "https://deadline.com/2026/10/elgin-james-king-of-ashes-tv-series-fx-1237170325/"
+            }
+          ]
+        }
+      ]
+    },
   },
   {
     id: "titan-noir",
@@ -1135,7 +1843,7 @@ const books = [
     adaptation: "",
     section: ["新着・注目の翻訳本", "サスペンス・犯罪小説", "社会派・ディストピア"],
 
-    summary: "特別な処置で若返り、巨大化した富裕層「タイタン」。壮年にしか見えない90代の巨人の死をきっかけに、探偵サウンダーは技術を独占する一族の闇へ踏み込む。近未来を舞台にした傑作SFノワール。",
+    summary: "特別な処置で若返り、巨大化した富裕層「タイタン」。九十代の巨人の死をきっかけに、探偵サウンダーは技術を独占する一族の闇へ踏み込む。",
     recommendedFor: "近未来ディストピアとハードボイルド探偵小説の両方が好きな人に。",
 
     curatorPick: false,
@@ -1150,6 +1858,20 @@ const books = [
 
     relatedBooks: ["三体", "1984年"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "若さを買える街で、九十代の巨人が死んだ",
+      "tags": [
+        "SFノワール",
+        "近未来",
+        "ハードボイルド"
+      ],
+      "synopsis": "特別な処置で若返り、巨大化した富裕層「タイタン」。壮年にしか見えない90代の巨人が死んだことをきっかけに、探偵サウンダーは技術を独占する一族の闇へ踏み込んでいく。",
+      "highlights": [
+        "若返りの技術を独占する富裕層が、文字どおり巨大な存在として街に君臨する。そんな世界で探偵が一人の死を調べていくうちに、技術を握る一族の権力が見えてきます。ひとつの事件から社会の仕組みまでたどれるSFノワールです。"
+      ]
+    },
   },
   {
     id: "marble-hall",
@@ -1175,15 +1897,15 @@ const books = [
 
     genre: ["ミステリー", "サスペンス"],
     mood: ["本格ミステリ", "作中作", "英国ミステリー"],
-    badges: ["日本語版あり", "話題の新刊", "このミス海外編"],
+    badges: ["日本語版あり", "話題の新刊", "このミス海外編", "映像化原作"],
     awards: [],
     japanRecognition: ["このミステリーがすごい！2026 海外編 上位"],
     readerReaction: "国内でも高評価",
 
-    adaptation: "",
-    section: ["新着・注目の翻訳本", "サスペンス・犯罪小説", "日本で読まれている海外小説"],
+    adaptation: "ドラマ化（2026年、米PBS・英BBCで放送）",
+    section: ["新着・注目の翻訳本", "サスペンス・犯罪小説", "日本で読まれている海外小説", "映像化原作"],
 
-    summary: "『カササギ殺人事件』『ヨルガオ殺人事件』に続く、編集者スーザン・ライランドと名探偵アティカス・ピュントのシリーズ完結編。作中作と現実の事件が二重に絡み合う本格ミステリ。",
+    summary: "編集者スーザン・ライランドと名探偵アティカス・ピュントのシリーズ完結編。作中作と現実の事件が、二重に絡み合う本格ミステリ。",
     recommendedFor: "凝った構成の本格ミステリ、英国ミステリーの読みごたえを求める人に。",
 
     curatorPick: false,
@@ -1198,6 +1920,42 @@ const books = [
 
     relatedBooks: ["ストーンサークルの殺人", "その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（同じ著者の新刊『命取りのエピソード』を掲載）", url: "translated-fiction-2026.html#b-a-deadly-episode" }],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "名探偵の原稿を読む編集者が、現実の事件を追う",
+      "tags": [
+        "本格ミステリ",
+        "作中作",
+        "英国ミステリ"
+      ],
+      "synopsis": "編集者スーザン・ライランドが手にするのは、名探偵アティカス・ピュントが登場する新たな原稿。原稿の中で進む殺人事件と、スーザンが現実に直面する事件が、読み進めるうちに絡み合っていく。",
+      "highlights": [
+        "ピュントが活躍する作中作と、編集者スーザンが追う現実の事件。二つの謎を行き来しながら、原稿のどこに手がかりがあるかを考えるのが、このシリーズの楽しさです。『カササギ殺人事件』『ヨルガオ殺人事件』に続く完結編。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "同じ著者の新刊『命取りのエピソード』を掲載",
+          "url": "translated-fiction-2026.html#b-a-deadly-episode"
+        }
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "Marble Hall Murders",
+          "year": "2026年",
+          "status": "海外で放送済み（2026年9月、米PBS・英BBC）",
+          "links": [
+            {
+              "label": "番組情報（PBS）",
+              "url": "https://www.pbs.org/wgbh/masterpiece/shows/marble-hall-murders/"
+            }
+          ]
+        }
+      ],
+      "adaptationCard": "ドラマ化｜海外放送済み"
+    },
   },
   {
     id: "alperton-angels",
@@ -1231,7 +1989,7 @@ const books = [
     adaptation: "",
     section: ["新着・注目の翻訳本", "サスペンス・犯罪小説"],
 
-    summary: "18年前、ロンドンで起きたカルト教団《アルパートンの天使》の凄惨な事件。犯罪ノンフィクション作家の取材記録という形式で、隠された真相が少しずつあぶり出されていく、実験的なミステリー。",
+    summary: "18年前、ロンドンで起きたカルト教団《アルパートンの天使》の凄惨な事件。犯罪ノンフィクション作家の取材記録から、隠された真相が少しずつあぶり出されていく。",
     recommendedFor: "書簡・記録形式など、凝った構成のミステリーが好きな人に。",
 
     curatorPick: false,
@@ -1246,6 +2004,27 @@ const books = [
 
     relatedBooks: ["その女アレックス", "マーブル館殺人事件"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "取材記録から浮かび上がる、カルト事件の真相",
+      "tags": [
+        "取材録形式",
+        "カルト",
+        "不穏"
+      ],
+      "synopsis": "18年前、ロンドンでカルト教団《アルパートンの天使》による凄惨な事件が起きた。犯罪ノンフィクション作家の取材記録を通して、隠された真相が少しずつあぶり出されていく。",
+      "highlights": [
+        "犯罪ノンフィクション作家が集めた記録を、読者も一緒に読み解いていくミステリーです。記録を突き合わせながら、誰の話をどこまで信じられるかを考える面白さがあります。"
+      ],
+      "adaptationNotes": [
+        {
+          "note": "2023年、Birdie Pictures（StudioCanal＝CANAL+グループが出資）が映像化権のオプションを取得",
+          "source": "Deadline（2023年3月）",
+          "url": "https://deadline.com/2023/03/studiocanal-stake-the-last-kingdom-producer-phil-temple-birdie-pictures-1235275638/"
+        }
+      ]
+    },
   },
   {
     id: "yoake-madeni-dareka-ga",
@@ -1279,7 +2058,7 @@ const books = [
     adaptation: "",
     section: ["新着・注目の翻訳本", "サスペンス・犯罪小説"],
 
-    summary: "人里離れた場所でキャンピングカーに閉じ込められた6人。狙撃者は「誰かが秘密を抱えている。命が惜しければ明かせ」と迫る。夜明けまでの極限の一夜を描く、緊迫の密室サスペンス。",
+    summary: "人里離れた場所で、キャンピングカーに閉じ込められた6人。「誰かが秘密を抱えている。命が惜しければ明かせ」と、狙撃者が迫る。",
     recommendedFor: "『ハウスメイド』のような、一気読み必至の密室・心理スリラーが好きな人に。",
 
     curatorPick: false,
@@ -1294,6 +2073,20 @@ const books = [
 
     relatedBooks: ["ハウスメイド", "瞬きすら許さない"],
     links: [],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "catch": "閉じ込められた6人と、狙撃者の要求",
+      "tags": [
+        "密室",
+        "緊迫",
+        "イッキ読み"
+      ],
+      "synopsis": "人里離れた場所で、キャンピングカーに6人が閉じ込められる。狙撃者は「誰かが秘密を抱えている。命が惜しければ明かせ」と迫る。",
+      "highlights": [
+        "同じ車内にいる六人のうち、誰が何を隠しているのか。外にいる狙撃者の脅威に加え、車内で互いを疑い始める緊張が、夜明けまで続きます。"
+      ]
+    },
   },
 ];
 
@@ -1537,27 +2330,58 @@ function mainTitle(book) {
 const TOP_CATALOG_STEP = 9; // TOPカタログの初期表示件数＝「もっと作品を見る」1回で追加する件数
 const state = { query: "", genre: "all", activeSection: "all", topCount: TOP_CATALOG_STEP };
 
+/* 作品カード（一覧・TOP・カテゴリ共通。2026-12 作品詳細ページに合わせて整理）
+   書影 → 刊行年月（今年刊行の作品だけ）→ 作品名 → 著者 → 受賞・選出・映像化 → 手がかりタグ（最大3）→ 紹介 → 詳しく見る
+   受賞・選出・映像化・タグは作品詳細と同じ book.detail から取る（awards[].cardLabel / adaptationCard で一覧用の短い表記）。
+   旧バッジ（badges）・section・genre はカードに出さないが、絞り込み・カテゴリ判定・検索に使うので作品データには残す */
+const CARD_AWARDS_MAX = 2;
+const CARD_TAGS_MAX = 3;
+
+function cardHonors(book) {
+  const d = book.detail || {};
+  const out = (d.awards || []).slice(0, CARD_AWARDS_MAX).map((a) => {
+    if (typeof a === "string") return a;
+    if (a.cardLabel) return a.cardLabel;
+    const kind = a.kind || "受賞";
+    return kind.startsWith("受賞") ? a.label : `${a.label}${kind}`;
+  });
+  let ad = d.adaptationCard || "";
+  if (!ad && d.adaptations && d.adaptations.length) {
+    const done = d.adaptations.filter((r) => !r.dev);
+    if (done.length) {
+      const film = done.some((r) => r.kind === "映画"), drama = done.some((r) => /ドラマ/.test(r.kind));
+      ad = film && drama ? "映画・ドラマ化" : film ? "映画化" : "ドラマ化";
+    } else {
+      ad = "映像化企画中";
+    }
+  }
+  if (ad) out.push(ad);
+  return out;
+}
+
+/* 今年刊行の作品だけ「2026年5月刊」を出す（確認済みの日本語版刊行年月から） */
+function cardPubLabel(book) {
+  const m = String(book.publicationDateJa || "").match(/^(\d{4})年(\d{1,2})月/);
+  if (!m) return "";
+  return Number(m[1]) === new Date().getFullYear() ? `${m[1]}年${m[2]}月刊` : "";
+}
+
 function cardHtml(book) {
   const title = mainTitle(book);
-  const sub = subLine(book);
-  const genreLine = book.genre.join("・");
-  const badges = displayBadges(book).map(badgeHtml).join("");
-  const brief = briefPublisher(book);
-
-  const statusChip = book.translationStatus === "translated"
-    ? `<span class="chip chip--ja">日本語版あり</span>`
-    : `<span class="chip chip--wait">翻訳待ち</span>`;
-
+  const d = book.detail || {};
+  const honors = cardHonors(book).map((h) => `<li>${escapeHtml(h)}</li>`).join("");
+  const tags = (d.tags || []).slice(0, CARD_TAGS_MAX).map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+  const pub = cardPubLabel(book);
   return `
-  <a class="card" href="${bookUrl(book.id)}">
+  <a class="card card--v2" href="${bookUrl(book.id)}">
     ${coverHtml(book, "cover--card")}
     <div class="card__body">
-      <div class="card__badges">${badges}</div>
-      <h3 class="card__title">${title}</h3>
-      <p class="card__sub">${sub}</p>
-      ${brief ? `<p class="card__pub">${brief}</p>` : ""}
-      <p class="card__genre">${genreLine}　${statusChip}</p>
-      <p class="card__summary">${book.summary}</p>
+      ${pub ? `<p class="card__date">${pub}</p>` : ""}
+      <h3 class="card__title">${escapeHtml(title)}</h3>
+      <p class="card__author">${escapeHtml(book.author || "")}</p>
+      ${honors ? `<ul class="card__honors">${honors}</ul>` : ""}
+      ${tags ? `<ul class="card__tags">${tags}</ul>` : ""}
+      <p class="card__summary">${escapeHtml(book.summary || "")}</p>
       <span class="card__more">詳しく見る →</span>
     </div>
   </a>`;
@@ -1816,6 +2640,22 @@ function setMetaDescription(text) {
 
 /* 作品ごとの meta description を生成（80〜120字目安・事実のみ） */
 function buildDescription(book, title) {
+  // 新デザインのページは、表示している内容（受賞歴・キャッチ・各セクション）に合わせた説明文
+  if (typeof DETAIL_V2_IDS !== "undefined" && DETAIL_V2_IDS.includes(book.id) && book.detail) {
+    const d = book.detail;
+    const by = [book.author, book.translator ? `${book.translator} 訳` : ""].filter(Boolean).join("／");
+    const parts = [];
+    if (d.awards && d.awards.length) {
+      const a = d.awards[0], label = (typeof a === "string" ? a : a.label).replace(/\s+/g, ""), kind = typeof a === "string" ? "受賞" : (a.kind || "受賞");
+      const co = label.match(/^(.*)（共同受賞）$/);
+      parts.push(co ? `${co[1]}共同受賞作。` : kind.startsWith("受賞") ? `${label}受賞作${kind.slice(2)}。` : kind.endsWith("受賞") ? `${label}${kind}作。` : `${label}に${kind}。`);
+    }
+    if (d.catch) parts.push(`${d.catch}。`);
+    const ac = splitAdminComment(book);
+    const secs = ["あらすじ", "読みどころ", "登場人物", "読後メモ", "書誌情報"]
+      .filter((x, i) => [d.synopsis, d.highlights && d.highlights.length, ac.characters.length, ac.memo.length, true][i]);
+    return `『${title}』（${by}）の${secs.join("・")}。${parts.join("")}`;
+  }
   const author = book.author ? `${book.author}による` : "";
   const award = (book.awards && book.awards.length) ? `${book.awards[0]}受賞作` : "作品";
   return `『${title}』の作品情報、登場人物リスト、管理人メモを紹介。${author}${award}を、日本語で読むための海外小説ガイド。`;
@@ -1978,8 +2818,156 @@ function renderDetail() {
   initCovers(root);
 }
 
+/* =========================================================
+   作品詳細ページ（新デザイン・2026-12 試作）
+   書影・作品名 → キャッチ → あらすじ → 読みどころ → 映像化 → 登場人物 → 読後メモ
+   → 書誌情報 → この本を紹介した特集 → 次に読むなら
+   DETAIL_V2_IDS に入れた作品だけ新デザインで出す（他の作品は従来の detailHtml のまま）。
+   原稿は book.detail（catch / awards / tags / synopsis / highlights / adaptations / featuredIn）。
+   adaptationNotes は表示しない管理用（映像化権の取得など。公開・製作進行を確認できたら adaptations へ移す）。
+   登場人物・読後メモは既存の adminComment（【登場人物…】【…メモ】の見出しで区切った原稿）から取り出す。
+   どの項目も、原稿がない場合はセクションごと出さない。
+   ========================================================= */
+const DETAIL_V2_IDS = STATIC_BOOK_IDS; // 全作品（2026-12-02 展開）
+
+/* 国・地域名 → 国旗の絵文字（ISO 3166-1 の2文字コードから組み立てる）。一覧にない国は国旗なしで国名だけ */
+const COUNTRY_CODES = {
+  "アイルランド": "IE", "アメリカ": "US", "イギリス": "GB", "カナダ": "CA", "スウェーデン": "SE", "フランス": "FR",
+  "中国": "CN", "台湾": "TW", "韓国": "KR", "ドイツ": "DE", "イタリア": "IT", "スペイン": "ES", "ポルトガル": "PT",
+  "オランダ": "NL", "ベルギー": "BE", "スイス": "CH", "オーストリア": "AT", "ポーランド": "PL", "チェコ": "CZ",
+  "ノルウェー": "NO", "デンマーク": "DK", "フィンランド": "FI", "アイスランド": "IS", "ロシア": "RU", "イスラエル": "IL",
+  "オーストラリア": "AU", "ニュージーランド": "NZ", "メキシコ": "MX", "アルゼンチン": "AR", "チリ": "CL", "ブラジル": "BR",
+  "コロンビア": "CO", "インド": "IN", "南アフリカ": "ZA", "ナイジェリア": "NG",
+};
+function countryFlag(country) {
+  const code = COUNTRY_CODES[country];
+  return code ? String.fromCodePoint(...[...code].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)) : "";
+}
+
+/* adminComment を「登場人物」と「読後メモ」に分ける */
+function splitAdminComment(book) {
+  const out = { characters: [], memo: [] };
+  if (!book.hasAdminComment || !book.adminComment) return out;
+  let mode = "memo";
+  String(book.adminComment).split(/\n\s*\n/).forEach((blk) => {
+    const block = blk.trim();
+    if (!block) return;
+    const head = block.match(/^【(.+?)】$/);
+    if (head) { mode = head[1].indexOf("登場人物") >= 0 ? "chars" : "memo"; return; }
+    if (mode === "chars") {
+      const nl = block.indexOf("\n");
+      const first = (nl >= 0 ? block.slice(0, nl) : block).trim();
+      if (/[：:]$/.test(first)) {
+        out.characters.push({ name: first.replace(/[：:]\s*$/, "").trim(), desc: (nl >= 0 ? block.slice(nl + 1) : "").trim() });
+        return;
+      }
+    }
+    out.memo.push(block);
+  });
+  return out;
+}
+
+function detailHtmlV2(book) {
+  const d = book.detail || {};
+  const title = mainTitle(book);
+  const paras = (v) => (Array.isArray(v) ? v : (v ? [v] : []))
+    .map((t) => `<p>${escapeHtml(t).replace(/\n/g, "<br>")}</p>`).join("");
+  const section = (id, head, inner) => inner
+    ? `<section class="bd2-sec" aria-labelledby="bd2-${id}"><h2 class="bd2-h2" id="bd2-${id}">${head}</h2>${inner}</section>`
+    : "";
+  const { characters, memo } = splitAdminComment(book);
+  const url = productUrl(book);
+
+  // 入手先（外部リンク）：作品情報エリアの読み味タグの直下に出す
+  const extLinks = [];
+  if (url) extLinks.push(`<a class="bd2-ext" href="${url}" target="_blank" rel="noopener">出版社の紹介ページ ↗</a>`);
+  (book.links || []).filter((l) => /^https?:/.test(l.url)).forEach((l) =>
+    extLinks.push(`<a class="bd2-ext" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label || l.url)} ↗</a>`));
+
+  // 書影・作品名
+  // 受賞歴：文字列なら「受賞」、{ label, kind } なら kind（例：「選出」）を添える
+  const awards = (d.awards || []).map((a) => {
+    const label = typeof a === "string" ? a : a.label, kind = typeof a === "string" ? "受賞" : (a.kind || "受賞");
+    return `<li><span class="bd2-awards__kind">${escapeHtml(kind)}</span>${escapeHtml(label)}</li>`;
+  }).join("");
+  const tags = (d.tags || []).map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+  const original = (book.titleOriginal && book.titleOriginal !== title) ? `<p class="bd2-original" lang="en">${escapeHtml(book.titleOriginal)}</p>` : "";
+  const hero = `
+    <div class="bd2-hero">
+      <div class="bd2-head">
+        <h1 class="bd2-title">${escapeHtml(title)}</h1>
+        ${original}
+        <p class="bd2-author">${escapeHtml(book.author || "")}${book.country ? `<span class="bd2-country">${countryFlag(book.country) ? `<span class="bd2-flag" aria-hidden="true">${countryFlag(book.country)}</span>` : ""}${escapeHtml(book.country)}</span>` : ""}</p>
+        ${awards ? `<ul class="bd2-awards" aria-label="受賞・選出">${awards}</ul>` : ""}
+        ${tags ? `<ul class="bd2-tags" aria-label="ジャンル・読み味">${tags}</ul>` : ""}
+        ${extLinks.length ? `<p class="bd2-publink">${extLinks.join("")}</p>` : ""}
+      </div>
+      <div class="bd2-cover">${coverHtml(book, "cover--bd2", url)}</div>
+    </div>`;
+
+  // 映像化（公開済み・開発中。版ごとに1行。視聴できる国内の公式ページは「Netflixで観る」など、できることをリンク文言にする）
+  const adaptRows = (d.adaptations || []).map((a) => {
+    const meta = [a.kind, a.year, a.dev ? "" : a.status].filter(Boolean)  // 開発中はラベルで示す.map(escapeHtml).join("<span class=\"bd2-adapt__sep\" aria-hidden=\"true\">・</span>");
+    const links = (a.links || []).filter((l) => l.url).map((l) =>
+      `<a class="bd2-ext" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`).join("");
+    return `<li${a.dev ? ' class="is-dev"' : ""}>${a.dev ? '<span class="bd2-adapt__dev">映像化企画中</span>' : ""}<span class="bd2-adapt__title">${escapeHtml(a.title)}</span>` +
+      (meta ? `<span class="bd2-adapt__meta">${meta}</span>` : "") + (links ? `<span class="bd2-adapt__links">${links}</span>` : "") + `</li>`;
+  }).join("");
+
+  // 登場人物
+  const chars = characters.length
+    ? `<dl class="bd2-chars">${characters.map((c) => `<div><dt>${escapeHtml(c.name)}</dt><dd>${escapeHtml(c.desc).replace(/\n/g, "<br>")}</dd></div>`).join("")}</dl>`
+    : "";
+
+  // 書誌情報（確認済みの項目だけ）
+  const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "");
+  const dm = String(book.publicationDateJa || "").match(/^(.*?)（(.+)）$/);
+  const pubDate = dm ? dm[1] : (book.publicationDateJa || "");
+  const label = book.labelJa || (dm ? dm[2] : "");
+  const pub = book.translationStatus === "translated" && book.publisherJa
+    ? escapeHtml(book.publisherJa) + (label ? `（${escapeHtml(label)}）` : "") : "";
+  const biblioRows = [
+    row("原題", book.titleOriginal ? `<span lang="en">${escapeHtml(book.titleOriginal)}</span>` : ""),
+    row("著者", escapeHtml(book.author || "")),
+    row("訳者", escapeHtml(book.translator || "")),
+    row("出版社", pub),
+    row("刊行", escapeHtml(pubDate)),
+    row("形態", escapeHtml(book.formatJa || "")),
+    row("ISBN", escapeHtml(book.isbnJa || "")),
+  ].join("");
+  const biblio = biblioRows ? `<dl class="bd2-biblio">${biblioRows}</dl>` : "";
+
+  // この本を紹介した特集（実際に掲載している記事だけ）
+  const featured = (d.featuredIn || []).map((f) =>
+    `<li><a href="${f.url}"><span class="bd2-feat__title">${escapeHtml(f.label)}</span>${f.note ? `<span class="bd2-feat__note">${escapeHtml(f.note)}</span>` : ""}<span class="bd2-arrow" aria-hidden="true">→</span></a></li>`).join("");
+
+  // 次に読むなら（既存の関連作品）
+  const next = (book.relatedBooks || []).map((t) => {
+    const rb = books.find((b) => b.titleJa === t || b.titleOriginal === t);
+    if (rb) return `<li><a href="${bookUrl(rb.id)}"><span class="bd2-next__title">${escapeHtml(mainTitle(rb))}</span><span class="bd2-next__author">${escapeHtml(rb.author || "")}</span><span class="bd2-arrow" aria-hidden="true">→</span></a></li>`;
+    return `<li><span class="bd2-next__title">${escapeHtml(t)}</span></li>`;
+  }).join("");
+
+  return `
+    <div class="bd2">
+      <p class="d-back"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
+      ${hero}
+      ${d.catch ? `<p class="bd2-catch">${escapeHtml(d.catch).replace(/、/g, "、<wbr>")}</p>` : ""}
+      ${section("synopsis", "あらすじ", paras(d.synopsis))}
+      ${section("highlights", "読みどころ", paras(d.highlights))}
+      ${section("adaptations", "映像化", adaptRows ? `<ul class="bd2-adapt">${adaptRows}</ul>` : "")}
+      ${section("characters", "登場人物", chars)}
+      ${section("memo", "読後メモ", paras(memo))}
+      ${section("biblio", "書誌情報", biblio)}
+      ${section("featured", "この本を紹介した特集", featured ? `<ul class="bd2-feat">${featured}</ul>` : "")}
+      ${section("next", "次に読むなら", next ? `<ul class="bd2-next">${next}</ul>` : "")}
+      <p class="d-back d-back--bottom"><a class="back-link" href="books.html">← 作品一覧に戻る</a></p>
+    </div>`;
+}
+
 /* 詳細ページ本文のHTML（静的HTML生成でも使う） */
 function detailHtml(book) {
+  if (DETAIL_V2_IDS.includes(book.id)) return detailHtmlV2(book);
   const title = mainTitle(book);
   const badges = displayBadges(book).map(badgeHtml).join("");
   const genreLine = book.genre.join("・");
