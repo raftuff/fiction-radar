@@ -135,6 +135,10 @@
     .art-wrap { max-width: 800px; margin: 0 auto; padding: 24px 20px 48px; }
     .art-content { max-width: 760px; margin: 0 auto; }
     .art-content p { font-size: 17px; line-height: 1.95; margin: 0 0 1.15em; }
+    /* 行幅：本文は全角40字（17px×40＝680px）で折り返す。囲み・カード類も同じ右端にそろえる（他の記事の max-inline-size: 40ic と同じ） */
+    .art-content > * { max-width: 680px; }
+    .art-content p, .art-content li { text-align: start; }
+    .art-hero__lead { max-inline-size: 40ic; }
     .art-back { margin: 0 0 16px; }
 
     .art-hero {
@@ -147,9 +151,6 @@
     .art-hero__sub { font-size: .98rem; color: var(--ink-soft); margin: 0 0 16px; line-height:1.6; }
     .art-hero__meta { font-size: .78rem; color: #8a8378; margin: -8px 0 14px; }
     .art-hero__lead { font-size: 1.02rem; color: var(--ink); line-height: 1.85; margin: 0 0 18px; }
-    .art-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .art-tags { gap: 4px 16px; }
-    .art-tag { font-size: .8rem; font-weight: 700; padding: 0; background: none; border: 0; color: var(--ink-soft); }
 
     .art-lead { font-size: .96rem; color:#4a4338; line-height:1.9; background:#fffdf8; border:1px solid var(--line); border-left:4px solid var(--accent-3); border-radius:10px; padding:14px 16px; margin:0 0 26px; }
 
@@ -390,12 +391,6 @@
         <img class="article-hero__image" style="--hero-pos: 50% 70%;" src="assets/images/feature-neuromancer-hero.webp" alt="未来都市と読書する人物を描いたFICTION RADARのイラスト" width="545" height="488" fetchpriority="high" />
       </figure>
       <p class="art-hero__lead">『ニューロマンサー』は、サイバーパンクを代表するSF小説です。独特の用語や世界観を、初めて読む人にも分かるように解説します。読了後は、各部の展開や結末の意味を振り返れます。</p>
-      <div class="art-tags">
-        <span class="art-tag art-tag--spoiler">ネタバレあり</span>
-        <span class="art-tag">SF初心者向け</span>
-        <span class="art-tag art-tag--pick">FICTION RADARおすすめ</span>
-        <span class="art-tag">完全読書ガイド</span>
-      </div>
     </header>
 
     <div class="art-content">
