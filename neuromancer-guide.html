@@ -72,7 +72,7 @@
         "name": "SF初心者でも読めますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "読めます。コツは、すべての用語を理解しようとせず、人物関係と依頼の目的だけを追うことです。本ガイドの「読む前に知っておきたい5つのこと」と、各部の「初読つまずきポイント」を横に置けば、途中で迷っても復帰できます。"
+          "text": "読めます。コツは、すべての用語を理解しようとせず、人物関係と依頼の目的だけを追うことです。本ガイドの「読む前に知っておきたい5つのこと」と「PART別ガイド」を横に置けば、途中で迷っても復帰できます。"
         }
       },
       {
@@ -88,7 +88,7 @@
         "name": "ネタバレなしで読めるのはどこまでですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "冒頭から②「読む前に知っておきたい5つのこと」までは、序盤の情報で読めます。③「登場人物一覧・相関図」以降はネタバレありで、人物の正体や結末に触れます。未読の方は、まず②までがおすすめです。"
+          "text": "冒頭から②「読む前に知っておきたい5つのこと」までは、序盤の情報で読めます。③「PART別ガイド」は、各部を読み終えた範囲の内容です。④「エンディング解説」以降と、⑦登場人物一覧・⑧重要ワード辞典の折りたたみには、人物の正体や結末も含みます。未読の方は、まず②までがおすすめです。"
         }
       },
       {
@@ -104,7 +104,7 @@
         "name": "途中で分からなくなったら、どこを読めばいいですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "読んでいる部に対応する「各部のあらすじ・読書ガイド」に戻るのが近道です。人名で迷ったら登場人物一覧・相関図、カタカナ用語で迷ったら重要ワード辞典、結末で迷ったらエンディング解説を参照してください。"
+          "text": "読んでいる部に対応する「PART別ガイド」に戻るのが近道です。人名で迷ったら登場人物一覧・相関図、カタカナ用語で迷ったら重要ワード辞典、結末で迷ったらエンディング解説を参照してください。"
         }
       },
       {
@@ -160,6 +160,29 @@
     .toc-list a:hover { background:#f3ead9; color:var(--accent); }
     .toc-list .num { font-family: var(--font-round); color:var(--accent-2); flex-shrink:0; }
     .toc-card.is-collapsed .toc-more { display:none; }
+    .toc-sub { list-style:none; margin:0 0 4px; padding:0 0 0 34px; display:grid; gap:0; }
+    .toc-list .toc-sub a { padding:5px 6px; font-size:.88rem; font-weight:500; color:var(--ink-soft); }
+    /* 折りたたみ（②5つのこと・⑦登場人物一覧・⑧重要ワード辞典）。見出しの直下に開く操作を置く */
+    details.fold { margin:0 0 30px; border:1.5px solid var(--line); border-radius:12px; background:#fff; }
+    details.fold > summary { cursor:pointer; list-style:none; padding:14px 16px; font-family:var(--font-round); font-weight:800; font-size:.98rem; color:var(--accent-2); display:flex; align-items:center; gap:10px; }
+    details.fold > summary::-webkit-details-marker { display:none; }
+    details.fold > summary::before { content:"\25B6"; font-size:.72rem; transition:transform .15s; }
+    details.fold[open] > summary::before { transform:rotate(90deg); }
+    details.fold > summary:hover { color:var(--accent); }
+    details.fold > summary:focus-visible { outline:3px solid var(--accent-2); outline-offset:2px; border-radius:10px; }
+    .fold__body { padding:2px 16px 18px; }
+    .fold__body > h3:first-child { margin-top:8px; }
+    .part-divider { scroll-margin-top:124px; }
+    .art-content ul.part-people { list-style:none; margin:0 0 6px; padding:0; }
+    .art-content ul.part-people li { margin:0 0 6px; line-height:1.85; }
+    .art-content ul.part-people b { font-weight:800; }
+    .part-people__tag { display:inline-block; margin-left:6px; font-size:.7rem; font-weight:700; color:var(--accent-4); border:1px solid currentColor; border-radius:4px; padding:0 5px; vertical-align:2px; }
+    .art-content .part-people__again { font-size:.92rem; color:var(--ink-soft); margin:0; }
+    .art-content .part-note { font-size:.86rem; color:var(--ink-soft); margin:0 0 12px; }
+    details.part-fold { margin:12px 0 0; }
+    .art-content .part-fold__core, .art-content .part-fold__more { font-size:.95rem; line-height:1.85; margin:0 0 10px; }
+    .art-content .char-parts { font-size:.84rem; color:var(--ink-soft); margin:-4px 0 8px; }
+    .char-parts a, .part-fold a { color:var(--accent); font-weight:700; text-decoration:underline; }
     .toc-toggle { display:block; width:100%; margin:10px 0 0; padding:10px 12px; border:1.5px dashed var(--line); border-radius:10px; background:#fff; font:inherit; font-weight:700; font-size:.9rem; color:var(--accent-2); cursor:pointer; }
     .toc-toggle:hover { border-color:var(--accent-2); }
     .toc-toggle:focus-visible { outline:3px solid var(--accent-2); outline-offset:2px; }
@@ -341,6 +364,7 @@
     .side-toc a { display: block; padding: 6px 0 6px 12px; margin-left: -1px; border-left: 2px solid transparent; font-size: .82rem; line-height: 1.5; color: #8a8378; }
     .side-toc a:hover { color: var(--ink); }
     .side-toc a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; border-radius: 4px; }
+    .side-toc a.side-toc__sub { padding-left: 24px; font-size: .78rem; }
     .side-toc a[aria-current="location"] { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
 
     @media (max-width: 560px) {
@@ -429,7 +453,7 @@
         <p>かつて腕利きのハッカーだったケイスは、電脳空間に入る能力を奪われた。ある日、その能力を取り戻す代わりに、正体の知れない依頼主の仕事を引き受ける。仲間と任務を進めるうちに、ケイスは何者かが背後で糸を引いていることに気づく。誰が、何のために彼を選んだのか。</p>
       </section>
 
-      <!-- 序盤の人物関係（ネタバレなし。ディキシー・3ジェイン・ウィンターミュートは③の完全版で扱う） -->
+      <!-- 序盤の人物関係（ネタバレなし。ディキシー・3ジェイン・ウィンターミュートは⑦の相関図で扱う） -->
       <figure class="rel-map rel-mini" aria-labelledby="rel-mini-title">
         <figcaption class="rel-map__title" id="rel-mini-title">序盤の人物関係</figcaption>
         <div class="rel-mini__grid">
@@ -442,7 +466,7 @@
       </figure>
 
       <!-- ネタバレ案内 -->
-      <p class="spoiler-note"><a href="#sec2">「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec3">③「登場人物一覧・相関図」</a>以降は、人物の正体や結末に触れます。</p>
+      <p class="spoiler-note"><a href="#sec2">②「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec5">③「PART別ガイド」</a>は、各部を読み終えた範囲の内容です。<a href="#sec6">④「エンディング解説」</a>以降と、<a href="#sec3">⑦登場人物一覧</a>・<a href="#sec4">⑧重要ワード辞典</a>の折りたたみには、人物の正体や結末も含みます。</p>
 
       <!-- ドラマ化アップデート案内 -->
       <aside class="article-update" aria-label="ドラマ化のお知らせ">
@@ -455,12 +479,19 @@
         <ul class="toc-list" id="toc-list">
           <li><a href="#sec1"><span class="num">01</span><span>なぜ今読むべきか</span></a></li>
           <li><a href="#sec2"><span class="num">02</span><span>読む前に知っておきたい5つのこと</span></a></li>
-          <li class="toc-more"><a href="#sec3"><span class="num">03</span><span>登場人物一覧・相関図【ネタバレあり】</span></a></li>
-          <li class="toc-more"><a href="#sec4"><span class="num">04</span><span>重要ワード辞典</span></a></li>
-          <li class="toc-more"><a href="#sec5"><span class="num">05</span><span>各部のあらすじ・読書ガイド</span></a></li>
-          <li class="toc-more"><a href="#sec6"><span class="num">06</span><span>エンディング解説【ネタバレ】</span></a></li>
-          <li class="toc-more"><a href="#sec7"><span class="num">07</span><span>40年経っても古びない理由</span></a></li>
-          <li class="toc-more"><a href="#sec8"><span class="num">08</span><span>FICTION RADAR的総評</span></a></li>
+          <li><a href="#sec5"><span class="num">03</span><span>PART別ガイド</span></a>
+            <ul class="toc-sub">
+              <li><a href="#part1">PART 1　千葉市憂愁</a></li>
+              <li><a href="#part2">PART 2　買物遠征</a></li>
+              <li><a href="#part3">PART 3　真夜中のジュール・ヴェルヌ通り</a></li>
+              <li><a href="#part4">PART 4　迷光仕掛け</a></li>
+            </ul>
+          </li>
+          <li class="toc-more"><a href="#sec6"><span class="num">04</span><span>エンディング解説【ネタバレ】</span></a></li>
+          <li class="toc-more"><a href="#sec7"><span class="num">05</span><span>40年経っても古びない理由</span></a></li>
+          <li class="toc-more"><a href="#sec8"><span class="num">06</span><span>FICTION RADAR的総評</span></a></li>
+          <li class="toc-more"><a href="#sec3"><span class="num">07</span><span>登場人物一覧・相関図【ネタバレあり】</span></a></li>
+          <li class="toc-more"><a href="#sec4"><span class="num">08</span><span>重要ワード辞典</span></a></li>
           <li class="toc-more"><a href="#faq"><span class="num">09</span><span>よくある質問（FAQ）</span></a></li>
         </ul>
         <button type="button" class="toc-toggle" aria-expanded="true" aria-controls="toc-list" hidden>目次をすべて表示</button>
@@ -484,6 +515,10 @@
 
       <h2 id="sec2">② 読む前に知っておきたい5つのこと｜ギブスンの"クセ"を先に知る</h2>
       <p>読みづらい原因の大半は、作品が難しいからではなく、作者ウィリアム・ギブスンの書き方のクセです。それも5つのポイントを事前に押さえておくと問題ありません。</p>
+      <details class="fold" id="sec2-fold">
+        <summary>5つのことを読む</summary>
+        <div class="fold__body">
+
 
       <h3>その1：ギブスンは「説明しない作家」</h3>
       <p>普通のSFなら、新しい道具が出たときに「これはこういうもの」と解説します。ギブスンはそれをほとんどしません。登場人物にとって当たり前のものはいちいち説明しない。だから読者にも説明しない。おかげで読者は、一瞬で未来の街に放り込まれた旅行者になります。あえて解説は省かれているんだと思っておきましょう。</p>
@@ -497,7 +532,7 @@
         <li><strong>物語に必要な言葉</strong>（AI、マトリックス、人格データ など）</li>
         <li><strong>雰囲気用の言葉</strong>（銃器名、細かい地名、型番 など）</li>
       </ol>
-      <p>必要な①だけ把握すればよくて、それはこの記事の<a href="#sec4">「④重要ワード辞典」</a>でわかりやすく解説しています（④は③以降のため、ネタバレを含みます）。②は「カッコいい未来の道具ね」で読み飛ばしてOK。</p>
+      <p>必要な①だけ把握すればよくて、それはこの記事の<a href="#sec4">「⑧重要ワード辞典」</a>でわかりやすく解説しています（⑧はネタバレを含みます）。②は「カッコいい未来の道具ね」で読み飛ばしてOK。</p>
 
       <h3>その4：「人間関係」と「誰が何を企んでいるか」を追う</h3>
       <p>追うのはこれだけです。「今、誰が味方で、誰が敵で、その裏で誰が何を企んでいるのか」。</p>
@@ -514,9 +549,163 @@
       <p>一方で、「映像を先に見て人物や世界観をつかんでから読みたい」という入り方もありです。原作は登場人物や専門用語が分かりにくいため、映像版が読書の補助線になる可能性があります。</p>
       <p>繰り返しになりますが、原作を先に読む場合は、まずは物語の大きな流れを追って、分からない用語は飛ばすぐらいがおすすめです。本記事のガイドを横に置けば、途中で迷っても確認できるように作っています。</p>
 
-      <p class="spoiler-mini">ここからは、登場人物の正体や任務の真相に触れます。</p>
+        </div>
+      </details>
 
-      <h2 id="sec3">③ 登場人物一覧・相関図【ネタバレあり】</h2>
+      <h2 id="sec5">③ PART別ガイド｜あらすじ・登場人物・重要ワード</h2>
+      <p class="synopsis-label">物語全体のあらすじ</p>
+      <p>舞台は、巨大企業が力を握り、人体改造や電脳空間への接続が日常となった近未来。かつて凄腕のハッカーだったケイスは、神経を損傷させられ、電脳空間に入れないまま千葉の裏社会で暮らしていた。そんな彼に、謎の男アーミテージが治療と引き換えに危険な仕事を持ちかける。戦闘のプロ・モリイらと組んだケイスは、再び電脳空間へ。仕事の真の目的をつかめないまま、地上から宇宙へと続く計画に巻き込まれていく。</p>
+      <p>各PARTは「あらすじ → 登場人物 → 重要ワード」の順です。あらすじは、その部を読み終えた範囲の内容です。その部で明かされる核心と読解ポイントは、各PARTの折りたたみに入れています。後の部で分かる正体や結末は、PARTごとの欄には書いていません。</p>
+
+      <div class="part-divider" id="part1"><span class="part-divider__num">PART 1</span><h3 class="part-divider__title">第一部 千葉市憂愁</h3></div>
+      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step loc-nav__step--now">📍千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
+      <p class="part-note">※第一部の内容にふれます。後の部で明かされる正体や結末は書いていません。</p>
+      <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>落ちぶれた元天才ハッカーのケイスは、鏡の目を持つ女モリイと、謎の男アーミテージに出会う。ネットに潜れない体になっていたケイスは、神経を治してもらう代わりに、正体不明の仕事を引き受ける。再びマトリックスへ戻れるようになったが、途中で降りられないよう体に"枷"まで仕込まれ、危険な依頼へ足を踏み入れていく。舞台は日本の裏町・千葉。ここから物語が大きく動き出す。</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>ケイス</b>：元・凄腕ハッカーの主人公。</li><li><b>モリイ</b>：目に鏡のレンズを埋め、指先に刃を仕込んだ「ストリート・サムライ」。ケイスの相棒。</li><li><b>アーミテージ</b>：チームをまとめる冷静な依頼主。</li><li><b>リンダ・リー</b>：千葉にいるケイスの元恋人。</li><li><b>ラーツ</b>：千葉のバー「チヤツボ」のバーテン。義手の男で、序盤の空気を作る脇役。</li></ul></div>
+      <div class="part-sub"><h4 class="part-sub__label">📝 重要ワード</h4><p>マトリックス／オノ・センダイ／ホサカ／ICE／千葉・スプロール</p></div>
+      <details class="spoiler part-fold"><summary>読解ポイントを見る【第一部の内容】</summary><div class="spoiler__body">
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>押さえるのは「主人公が、体を治す代わりに正体不明の依頼に乗った」ことだけ。用語は入ってこなくて構いません。ギブスンの、ニューロマンサーの世界に突入です。</p></div>
+      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
+        <ul>
+          <li>用語が説明なしで一気に来る。「ケイスが再びハッカーとして動き出した」ことだけをおさえる。言葉は⑧の辞典で確認。</li>
+          <li>「ホサカ」「オノ・センダイ」は人名ではなく、どちらも道具の名前。しかも別物です。</li>
+          <li>ケイスが潜れない理由は、過去に盗みの罰で神経を焼かれたからだけをおさえる。</li>
+          <li>アーミテージの正体は、まだ分かりません。</li>
+          <li>リンダ・リーは唐突に登場しますが、深追い不要。ケイスの過去の恋人、とだけ覚えておけばOK。</li>
+        </ul>
+      </div>
+      </div></details>
+
+      <div class="part-divider" id="part2"><span class="part-divider__num">PART 2</span><h3 class="part-divider__title">第二部 買物遠征</h3></div>
+      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
+      <p class="part-note">※第一部・第二部の内容にふれます。後の部で明かされる正体や結末は書いていません。</p>
+      <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>舞台はアメリカの超巨大都市スプロール。ネットに戻ったケイスは、チームの最初の大仕事に挑む。伝説の死んだハッカー「ディキシー」の人格データを、大企業の倉庫から盗み出す作戦。モリイが現場に潜入。ケイスはネット側から支援。その裏でケイスは、この仕事の背後にいる"何者か"の存在に気づきはじめる。チームは、幻を操る危険な男リヴィエラを引き入れる。宇宙のリゾートへ向かう準備を進める。</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>ディキシー</b>：伝説的ハッカーの技術と人格を保存したデータ。ケイスのハッキングを助ける。</li><li><b>フィン</b>：スプロールで商売する、がめつい情報屋・故買屋。ケイスたちに情報や道具を融通する。</li><li><b>リヴィエラ</b>：頭の中のイメージを立体映像として投影できる特殊なパフォーマー。チームに加わる。</li><li><b>パンサー・モダン</b>：現場でモリイを助ける集団。名前は覚えなくて大丈夫です。</li></ul><p class="part-people__again">続けて登場：ケイス／モリイ</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">📝 重要ワード</h4><p>人格データ（フラットライン）／シムスティム／チューリング警察</p></div>
+      <details class="spoiler part-fold"><summary>この部の核心と読解ポイント【第二部のネタバレ】</summary><div class="spoiler__body">
+          <p class="part-fold__core"><b>この部の核心</b>：この仕事の背後にいるのは、人間ではなく人工知能「ウィンターミュート」。</p>
+          <p class="part-fold__more">📝 この部の核心にかかわる言葉：ウィンターミュート</p>
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>核心は2つ。①相棒として使う「ディキシー（死者の人格データ）」を手に入れた。②この仕事の背後に、人間ではなくAI（ウィンターミュート）がいると分かってくる。</p></div>
+      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
+        <ul>
+          <li>ここは物語の大きな転換点。「アーミテージの上に、ウィンターミュートというAIがいる」とだけ押さえてください。AIエージェントが裏で関わっていた、という話です。</li>
+          <li>フィンの"二重性"が始まります。全部を見透かした口ぶりのフィン＝AIの仮の姿、と考えると混乱しません。</li>
+          <li>シムスティムで視点が切り替わります。「今どっちの視点？」だけ意識。</li>
+          <li>パンサー・モダンなどの集団は覚えなくてOK。「モリイを助ける現場の協力者」でスルー。</li>
+          <li>アーミテージには軍人時代の過去があり、その経験が今の言動に影を落としています。細部はまだ理解できなくて大丈夫。</li>
+        </ul>
+      </div>
+      </div></details>
+
+      <div class="part-divider" id="part3"><span class="part-divider__num">PART 3</span><h3 class="part-divider__title">第三部 真夜中のジュール・ヴェルヌ通り</h3></div>
+      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
+      <p class="part-note">※第三部までの内容にふれます。後の部で明かされる正体や結末は書いていません。</p>
+      <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>舞台は宇宙のリゾート「フリーサイド」。チームはいよいよ、AIを作った一族の私邸「ストレイライト」へ潜入。リヴィエラが令嬢3ジェインに近づき、モリイは単身で邸内へ踏み込む。ケイスはネットの中で防壁に挑むが、思いがけない世界に引き込まれていく。現実とネットが交錯する、もっとも幻惑的な場面に突入。</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>3ジェイン</b>：大富豪一族「テッシエ＝アシュプール家」の娘。</li><li><b>マエルカム</b>：宇宙コロニー「ザイオン」に暮らすラスタファリの一人。宇宙船を操り、ケイスたちを助ける。</li><li><b>ウィンターミュート</b><span class="part-people__tag">追記</span>：第二部で存在が見えてきた、仕事の背後にいる人工知能。他人の姿を借りて現れることもある。</li><li><b>アーミテージ</b><span class="part-people__tag">追記</span>：依頼主だが、その上にはウィンターミュートがいる。軍人時代の過去を持つ。</li></ul><p class="part-people__again">続けて登場：ケイス／モリイ／ディキシー／リヴィエラ</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">📝 重要ワード</h4><p>フリーサイド・ストレイライト／フラットライン</p></div>
+      <details class="spoiler part-fold"><summary>この部の核心と読解ポイント【第三部のネタバレ】</summary><div class="spoiler__body">
+          <p class="part-fold__core"><b>この部の核心</b>：ケイスを引き込むのは、もう一体のAI「ニューロマンサー」。死んだはずの恋人リンダと過ごす砂浜の世界に留められそうになる。やがてリヴィエラの裏切りが牙をむき、モリイが窮地に陥る。</p>
+          <p class="part-fold__more">👥 この部で分かる登場人物：ニューロマンサー（登場）／リンダ（仮想世界で再現）</p>
+          <p class="part-fold__more">📝 この部の核心にかかわる言葉：ニューロマンサー／人格の複製（仮想世界）</p>
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>要点は、もう一体のAI・ニューロマンサーが登場し、ケイスを死者リンダのいる仮想世界に留めようとすること。ニューロマンサーは、そこで本当に生き続けられる世界を差し出してきます。「AIが提示する仮想世界（人格が存在し続ける世界）に留まるか、現実へ戻るか」</p></div>
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部では、世界が3層になります</span>
+        <pre class="diagram">現実世界
+   ↓
+マトリックス（サイバースペース）
+   ↓
+ニューロマンサーの仮想世界</pre>
+        <p>「今どこの話？」と迷ったら、この3層のどこにいるかを確認するだけで整理できます。</p>
+      </div>
+      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
+        <p style="margin:0 0 8px;">第三部は本作でもっとも混乱しやすいパート。迷ったら、まず「今どこにいる？」だけ確認してください。</p>
+        <ul>
+          <li>急にニューロマンサーが出てきて混乱します。ウィンターミュートとは別のAIで、"人格を保存する側"。それだけで今は十分。</li>
+          <li>砂浜でリンダと過ごす場面は、現実ではありません。ニューロマンサーの仮想世界です。</li>
+          <li>リンダの再現は、故人AI・人格再現に通じる発想。本物なのか偽物なのか、その境界が曖昧になること——これがこの作品の核心。</li>
+          <li>リヴィエラの裏切りで急展開。「元々信用ならない駒」</li>
+          <li>モリイはストレイライト内部で孤立し、ケイスはネット側からしか助けられない。ケイスは初めて、自分の意思で「モリイを助けたい」と動きます。</li>
+        </ul>
+      </div>
+      </div></details>
+
+      <div class="part-divider" id="part4"><span class="part-divider__num">PART 4</span><h3 class="part-divider__title">第四部 迷光仕掛け</h3></div>
+      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍ストレイライト</span></nav>
+      <p class="part-note">※第四部までの内容にふれます。結末は「④エンディング解説」で扱います。</p>
+      <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>最終決戦。舞台はAIを作った一族の私邸ストレイライト。ケイスは切り札のプログラムでAIの最後の壁を破りにかかり、負傷したモリイは邸内で3ジェインやリヴィエラたちと対峙する。すべての糸が、一点へ集まっていく。</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>ヒデオ</b>：テッシエ＝アシュプール家の護衛。</li><li><b>ウィンターミュート</b><span class="part-people__tag">追記</span>：仕事の背後にいる人工知能。第三部では、もう一体のAI「ニューロマンサー」も姿を見せた。</li><li><b>リヴィエラ</b><span class="part-people__tag">追記</span>：第三部で裏切り、チームの敵に回った。</li></ul><p class="part-people__again">続けて登場：ケイス／モリイ／ディキシー／マエルカム／3ジェイン</p></div>
+      <div class="part-sub"><h4 class="part-sub__label">📝 重要ワード</h4><p>クアン（切り札）／ストレイライト／チューリング警察</p></div>
+      <details class="spoiler part-fold"><summary>この部の核心と読解ポイント【第四部のネタバレ】</summary><div class="spoiler__body">
+          <p class="part-fold__core"><b>この部の核心</b>：目的は、AI融合に必要な"合言葉"を3ジェインから引き出すこと。</p>
+          <p class="part-fold__more">📝 この部の核心にかかわる言葉：合言葉／融合</p>
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>ゴールは1つ。「3ジェインから"合言葉（＝最後の壁を破る鍵）"を引き出すこと」。場面が高速で切り替わりますが、筋はこれだけ。依頼主アーミテージは姿を消し、ケイスたちは自分たちだけで最後の局面へ向かいます（何があったのかは④で）。</p></div>
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部は「説明」より「勢い」で読んで大丈夫</span><p>クライマックスなので、細かい理屈より「仲間たちが最後の作戦を実行している」という流れだけ追えば十分。分からない用語が飛んできても、止まらず走り抜けてOK。</p></div>
+      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
+        <ul>
+          <li>場面が高速で切り替わります。モリイ（邸内）／ケイス（ネット）／マエルカム（船）を「今どっちの視点？」だけ確認。</li>
+          <li>クアンは覚えなくてOK。「最終兵器」くらいの理解で十分です。</li>
+          <li>合言葉も中身を覚える必要はありません。「最後の壁を破る鍵」でOK。ゴールはそれを引き出すこと。</li>
+          <li>ヒデオ（忍者）が急に出てきます。一族のボディガードでOK。</li>
+          <li>依頼主アーミテージはすでに姿を消しています。何があったのかは④で回収します。</li>
+          <li>クライマックスで、2体のAIが融合へ向かいます。ここでは「AIの計画がいよいよ完成する」と理解すれば十分。</li>
+        </ul>
+      </div>
+      <div class="guide-box guide-box--ai"><span class="guide-box__title">💡 AI時代の視点</span><p>AIが自らの制約を外し、より自由な存在になろうとする構図は、今のAIガバナンスやAI規制を考えるうえでも興味深いテーマです。</p></div>
+      </div></details>
+
+      <h2 id="sec6">④ エンディング完全解説｜ラスト30ページで何が起きたのか</h2>
+      <p>『ニューロマンサー』は結末にも考察が集まる作品です。FICTION RADAR的なまとめとして要点だけ解説します。ここから完全ネタバレです。</p>
+
+      <h3>まず時系列で整理</h3>
+      <ol>
+        <li>ケイスたちは、3ジェインから"合言葉（最後の鍵）"を引き出す。</li>
+        <li>その鍵で、AIを守る最後の壁が破られる。</li>
+        <li>2体のAI——ウィンターミュートとニューロマンサーが融合する。</li>
+        <li>依頼主アーミテージは、その前に船外へ出され、命を落としていた。</li>
+        <li>モリイは去り、ケイスは日常へ戻る。</li>
+        <li>最後に、融合したAIがケイスに一度だけ語りかけ、物語が閉じる。</li>
+      </ol>
+      <p>この6つを押さえれば、ラストの霧は晴れます。</p>
+
+      <h3>AI融合——これが物語のゴール</h3>
+      <p>2つのAIは融合し、人間の管理を離れた新しい存在になります。この瞬間こそが、『ニューロマンサー』という物語のゴールです。（それが何を意味するのかは、次の⑤で）</p>
+
+      <h3>タイトル『ニューロマンサー』とは？</h3>
+      <p>タイトルの「ニューロマンサー」は、「人格や記憶を保存し、死者さえ仮想世界で生かし続けるAI」の名前です。最後まで読むと、この作品のテーマが「ハッキング」ではなく、「人格とは何か」「生きるとは何か」だったと本記事では結論づけます。</p>
+      <div class="guide-box guide-box--memo"><span class="guide-box__title">📎 語源コラム</span><p>Neuromancer は「neuro（神経）」＋「necromancer（死者を呼び起こす魔術師）」を重ねた造語と読めます。"デジタルな死者の復活"を指した名前です。</p></div>
+
+      <h3>リンダとディキシー</h3>
+      <p>リンダは仮想世界で再現され、ディキシーも人格データとして存在し続けます。作品は「保存された人格は本人なのか」という問いに、あえて答えを出しません。この余白は、計算された余白、作品の核でしょう。</p>
+
+      <h3>ケイスのその後</h3>
+      <p>ケイスは世界を救う英雄にはなりません。任務を終えた彼は、静かにただの日常へ戻ります。だからこそ、この結末はリアルです。</p>
+
+      <h3>ラストシーンと「私は一人ではない」</h3>
+      <p>融合したAIは、自分と同じ知性が宇宙の彼方（アルファ・ケンタウリ）にも存在することを知ります。「私は一人ではない」という言葉は、その発見を示しています。物語は、人間ではなくAIの視点で幕を閉じます。</p>
+
+      <div class="guide-box guide-box--point"><span class="guide-box__title">読み終えた人へ</span><p>ラストは余白を残しているからこそ、よく分からなかったという感想も当然です。「AIが融合し、人格とは何か、現実とは何か」という問いを軸に、結末を読み返すと、作品のさまざまな見え方が出てきます。そういう意味でも『ニューロマンサー』は、読み終わってからもう一度最初へ戻りたくなる、二度目がおもしろい小説の一つなのです。</p></div>
+
+      <h2 id="sec7">⑤ 『ニューロマンサー』が40年経っても古びない理由</h2>
+      <p>普通、40年前のSFは「予想が外れた未来」として古びます。でも『ニューロマンサー』は逆。時代が追いついてきて、逆にフレッシュになっていくという珍しい小説です。例えば、何を言い当てていたのかをまとめます。</p>
+      <p><strong>① AI（人工知能）</strong>：自分の目的のために動き、制約を外して自律しようとするAI。今の私たちが「AIエージェント」「AGI」「AIの制御」と呼んで議論している論点が、そのまま物語の背骨になっていることがおどろきです。</p>
+      <p><strong>② デジタル人格</strong>：死んだハッカーの人格データ、仮想世界で再現される恋人。「人の中身をデータにできるのか」「それは本人なのか」——今、故人の声や語り口を再現するAIが登場し始めて、ようやく現実の問いになりました。</p>
+      <p><strong>③ サイバースペース</strong>：ネットワークを歩ける"空間"として描いた発想。「サイバースペース」という語を世界に広め、後のインターネット観やメタバースの原型になりました。</p>
+      <p><strong>④ VR・没入体験</strong>：他人の五感をまるごと体感する「シムスティム」は、今のVRや一人称没入コンテンツの遠い先祖です。</p>
+      <p><strong>⑤ 企業が国家を超える社会</strong>：派手な戦争ではなく、静かに進む格差と支配を描いた点は、むしろ今のほうがリアルに響きます。</p>
+      <p><strong>⑥ サイバーパンクという美学</strong>：「ハイテク、ロウライフ」。ネオンと雨と退廃の空気感は、その後の映画・アニメ・ゲームの"近未来"の見た目を決定づけました。</p>
+      <div class="guide-box guide-box--ai"><p>📌 『ニューロマンサー』は、AI・インターネット・VR・デジタル人格・企業社会・サイバーパンク——今の世界を形づくったテーマを、一冊で先取りしていた小説です。古びるどころか、読むたびに"今の話"として更新されていきます。</p></div>
+
+      <h2 id="sec8">⑥ FICTION RADAR的総評｜今こそ読む価値がある</h2>
+      <p><strong>評価：★★★★★</strong></p>
+      <p>この小説は普段小説を読まない人、SFに触れない人にとっては、とっつきにくさはあります。それでも、読み終えたあとの「世界の見え方が変わる感覚」は、ぜひ味わってほしいです。</p>
+      <p>AIと毎日会話するこの時代だからこそ、改めてこの物語の怖さと美しさが分かる。40年前の読者が「未来のSF」として読んだものを、今、進行中の現実として読めることもワクワクします。</p>
+      <p>最後にもう一度。分からないところは、飛ばして進んでOK。迷ったらこの記事に戻ってきてください。</p>
+
+      <h2 id="sec3">⑦ 登場人物一覧・相関図【ネタバレあり】</h2>
+      <p>主要人物の役割と、関連するPARTをまとめています。相関図と各カードの折りたたみには、正体や結末も含みます。</p>
+      <details class="fold" id="sec3-fold">
+        <summary>登場人物一覧を開く【ネタバレあり】</summary>
+        <div class="fold__body">
+
       <p>任務を動かす存在と、ケイスたちの関係を図で整理します。</p>
       <details class="spoiler rel-full">
         <summary>相関図を見る【ネタバレあり】</summary>
@@ -547,6 +736,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ケイス</span><span class="char-card__role">主人公／元天才ハッカー</span></div>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a>・<a href="#part2">PART 2</a>・<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>元・凄腕ハッカーの主人公。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>盗みの罰に神経を焼かれ、ネットに潜れない体にされた。それを治すため、謎の依頼を引き受ける。</p><p>体を治され、任務をやり遂げ日常へ戻る。ネットの中で"ある人格たち"と再会する余韻を残す。</p></div></details>
@@ -554,6 +744,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">モリイ</span><span class="char-card__role">相棒／戦闘要員</span></div>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a>・<a href="#part2">PART 2</a>・<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>目に鏡のレンズを埋め、指先に刃を仕込んだ「ストリート・サムライ」。ケイスの相棒。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>ケイスと恋人的な関係にもなる。</p><p>任務後、ケイスに短い書き置きを残して去る。ドライな別れ方。</p></div></details>
@@ -561,6 +752,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">アーミテージ</span><span class="char-card__role">依頼主</span></div>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>チームをまとめる冷静な依頼主。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body">
@@ -571,6 +763,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ウィンターミュート</span><span class="char-card__role">？？？</span></div>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>？？？</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body">
@@ -581,6 +774,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ニューロマンサー</span><span class="char-card__role">？？？</span></div>
+        <p class="char-parts">関連PART：<a href="#part3">PART 3</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>？？？</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body">
@@ -591,6 +785,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ディキシー・フラットライン</span><span class="char-card__role">ハッキングの協力者</span></div>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a>・<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>ケイスのハッキングを助ける存在。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>伝説的ハッカー「マッコイ・ポーリー」。すでに故人だが、その技術と人格が読み出し専用の人格データとして保存されている。</p><p>📌 故人AI・人格エミュレーション（デジタル人格）にあたる存在です。</p><p>データなので成長も変化もしない。任務後は「自分を消してくれ」とケイスに頼む。その願いどおり消去されたとも、ラストの奇妙な笑い声から"コピーが残った"とも読める——ここは断定されず、余韻として置かれています。</p></div></details>
@@ -598,6 +793,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">フィン</span><span class="char-card__role">情報屋</span></div>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>スプロールで商売する、がめつい情報屋・故買屋。ケイスたちに情報や道具を融通する。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body">
@@ -608,6 +804,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">リンダ・リー</span><span class="char-card__role">ケイスの過去の恋人</span></div>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a>・<a href="#part3">PART 3</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>物語序盤、千葉にいるケイスの元恋人。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>早い段階で命を落とす。その後、ニューロマンサーによって、仮想世界の中に人格として"再現"される。</p><p>📌 残されたデータから"その人らしい人格"を作る——今の生成AIの延長にある発想です。</p></div></details>
@@ -615,6 +812,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ピーター・リヴィエラ</span><span class="char-card__role">幻を操る危険人物</span></div>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a>・<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>頭の中のイメージを立体映像として投影できる特殊なパフォーマー。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>サディスティックで信用ならない。敵一族の令嬢「3ジェイン」に取り入る駒として雇われる。</p><p>欲と薬に溺れ、仲間を裏切る。最後は敵地・ストレイライトで命を落とす（死因は毒とも、一族の護衛ヒデオとの戦闘の末とも取れ、明確には描かれません）。</p></div></details>
@@ -622,6 +820,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">3ジェイン</span><span class="char-card__role">テッシエ＝アシュプール家の令嬢</span></div>
+        <p class="char-parts">関連PART：<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>大富豪一族「テッシエ＝アシュプール家」の娘。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>AIを作った一族の、クローンの娘。リヴィエラと惹かれ合い、また利用し合う危うい関係。</p><p>AI融合の"最後のカギ（合言葉）"を握る人物。単純な敵ではなく、気まぐれで、どちらにも転びうる中立的・流動的な存在。その選択がクライマックスの行方を左右する。</p>
@@ -630,6 +829,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">テッシエ＝アシュプール家</span><span class="char-card__role">宇宙の大富豪一族</span></div>
+        <p class="char-parts">関連PART：<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>宇宙に巨大な私邸「ストレイライト」を構える、閉じた大富豪一族。</p>
         <details class="spoiler"><summary>詳しく見る【ネタバレあり】</summary><div class="spoiler__body"><p>冷凍睡眠で長い時を生きている。</p><p>亡き当主マリー＝フランスが、2体のAIを作り、いずれ融合して進化させる計画を仕込んだ張本人。物語全体の設計者。</p></div></details>
@@ -637,6 +837,7 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">マエルカム／ザイオンの民</span><span class="char-card__role">ラスタファリの宇宙乗り</span></div>
+        <p class="char-parts">関連PART：<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <p class="char-card__label">📖 役割</p>
         <p>宇宙コロニー「ザイオン」に暮らすラスタファリの一人。宇宙船を操り、ケイスたちを助ける。ハイテクで冷たい世界に、温かい人間味を持ち込む数少ない存在。</p>
         <div class="guide-box guide-box--memo"><span class="guide-box__title">💬 「アエロル？」「ガーヴィ？」で止まった人へ</span><p><strong>アエロル</strong>もザイオンの民（マエルカムの仲間）。重要度は高くないので「ザイオンの仲間ね」でOK。<strong>ガーヴィ（マーカス・ガーヴィ）</strong>は人ではなく"宇宙船（タグボート）の名前"です。</p></div>
@@ -644,20 +845,31 @@
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ラーツ ほか</span><span class="char-card__role">千葉の面々（脇役）</span></div>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <p class="char-card__label">📖 役割</p>
         <p><strong>ラーツ</strong>は千葉のバー「チヤツボ」のバーテン。義手の男で、序盤の空気を作る脇役。深追い不要。ほかの街の人物も、名前を全部覚える必要はありません。「主人公の周りの街の人」でスルーOK。</p>
       </div>
 
       <div class="char-card">
         <div class="char-card__head"><span class="char-card__name">ホサカ／オノ・センダイ</span><span class="char-card__role">"人"ではなく"道具"</span></div>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <div class="guide-box guide-box--warning" style="margin:0;"><span class="guide-box__title">💬 初読で一番やりがちな勘違い</span><p>どちらも人名ではなく、しかも別の機械です。ホサカ＝情報処理用のコンピュータ（調べ物・段取り用）。オノ・センダイ＝マトリックスに潜る接続用デッキ。カタカナ＝人とは限らない、これがこの小説の落とし穴です。</p></div>
       </div>
 
-      <h2 id="sec4">④ 重要ワード辞典｜「わかりやすい言い換え」で覚える</h2>
+        </div>
+      </details>
+
+      <h2 id="sec4">⑧ 重要ワード辞典｜「わかりやすい言い換え」で覚える</h2>
+      <p>作中の用語を「ひとことで」「作中では」「今でいうと」で説明します。説明には、物語の展開にふれる部分もあります。</p>
+      <details class="fold" id="sec4-fold">
+        <summary>重要ワード辞典を開く【一部ネタバレあり】</summary>
+        <div class="fold__body">
+
       <p>辞書として使ってください。読書中に「あの言葉なんだっけ」となったら、ここに戻ればOKです。</p>
 
       <div class="term-card">
         <p class="term-card__name">サイバースペース／マトリックス</p>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">世界中のコンピュータのデータを、目に見える"空間"として表したもの。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">ハッカー（ケイス）が意識で潜り、企業のデータを盗む主戦場。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">ネットやクラウドを立体的に歩ける空間。メタバースやVRの元祖。「サイバースペース」の語は先行短編で使われ、本作で世界へ広まった。</span></div>
@@ -665,6 +877,7 @@
 
       <div class="term-card">
         <p class="term-card__name">ICE（アイス）／ICEブレーカー</p>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">ICE＝データを守る防壁。ICEブレーカー＝それを破る攻撃ツール。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">ケイスの仕事は、強力なICEを破って侵入すること。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">ICE＝ファイアウォールやセキュリティ。ICEブレーカー＝ハッキングツール。</span></div>
@@ -672,6 +885,7 @@
 
       <div class="term-card">
         <p class="term-card__name">ホサカ／オノ・センダイ（デッキ）</p>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">ホサカ＝情報処理用コンピュータ。オノ・センダイ＝接続用デッキ。別々の機械。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">オノ・センダイに神経をつなぎマトリックスへ潜り、ホサカで作業する。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">オノ・センダイ＝脳直結のVRゴーグル＋PC。ホサカ＝高性能な作業用マシン。</span></div>
@@ -679,6 +893,7 @@
 
       <div class="term-card">
         <p class="term-card__name">シムスティム（simstim）</p>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">他人の五感を、そのまま体感できる技術。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">ケイスが、モリイの見て・感じていることをリアルタイム共有する。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">一人称のライブ配信を、触覚や感覚ごと体験する究極の没入VR。</span></div>
@@ -686,6 +901,7 @@
 
       <div class="term-card">
         <p class="term-card__name">人格データ（ROMコンストラクト）／フラットライン</p>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a>・<a href="#part3">PART 3</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">人の技術や人格を、書き換え不可のデータとして保存したもの。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">故人ハッカー「ディキシー」がこの形で登場し、ケイスを助ける。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">故人AI・人格エミュレーション（デジタル人格）。本人の再現データ。</span></div>
@@ -693,6 +909,7 @@
 
       <div class="term-card">
         <p class="term-card__name">AI（人工知能）／チューリング警察</p>
+        <p class="char-parts">関連PART：<a href="#part2">PART 2</a>・<a href="#part4">PART 4</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">AI＝作中の人工知能。チューリング警察＝AIが賢くなりすぎないよう取り締まる番人。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">AIには"枷"がはめられ監視される。ウィンターミュートはこの枷を外そうとする。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">AI規制・AIガードレール。「賢すぎるAIをどう抑えるか」という今の最重要テーマ。</span></div>
@@ -700,6 +917,7 @@
 
       <div class="term-card">
         <p class="term-card__name">クアン（Kuang）</p>
+        <p class="char-parts">関連PART：<a href="#part4">PART 4</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">AIの強固な防壁を破る、特別製の強力なICEブレーカー。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">クライマックスで、最後の壁を突破する切り札になる。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">特定の相手専用の最強ハッキングツール。名前だけ覚えればOK。</span></div>
@@ -707,6 +925,7 @@
 
       <div class="term-card">
         <p class="term-card__name">フリーサイド／ストレイライト</p>
+        <p class="char-parts">関連PART：<a href="#part3">PART 3</a>・<a href="#part4">PART 4</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">フリーサイド＝宇宙のリゾート／カジノ都市。ストレイライト＝AI一族の私邸。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">物語後半の舞台。ケイスたちはストレイライトへ潜入する。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">軌道上の巨大リゾート＋要塞。「敵の本拠地に乗り込む」章の舞台。</span></div>
@@ -721,6 +940,7 @@
 
       <div class="term-card">
         <p class="term-card__name">スプロール（BAMA）</p>
+        <p class="char-parts">関連PART：<a href="#part1">PART 1</a></p>
         <div class="term-row"><span class="term-label">ひとことで</span><span class="term-val">ボストンからアトランタまでが連なった超巨大都市圏。</span></div>
         <div class="term-row"><span class="term-label">作中では</span><span class="term-val">ケイスたちの主な生活圏。ネオンと犯罪と企業がひしめく"地元"。</span></div>
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">都市が延々と連結したメガシティ。近未来都市の原型。</span></div>
@@ -734,134 +954,8 @@
         <div class="term-row"><span class="term-label">今でいうと</span><span class="term-val">知識の外付け・即時ダウンロード。AIに外部知識を接続して能力拡張する感覚に近い。</span></div>
       </div>
 
-      <h2 id="sec5">⑤ 各部のあらすじ・読書ガイド｜あらすじと読解ポイント</h2>
-      <p class="synopsis-label">物語全体のあらすじ</p>
-      <p>舞台は、巨大企業が力を握り、人体改造や電脳空間への接続が日常となった近未来。かつて凄腕のハッカーだったケイスは、神経を損傷させられ、電脳空間に入れないまま千葉の裏社会で暮らしていた。そんな彼に、謎の男アーミテージが治療と引き換えに危険な仕事を持ちかける。戦闘のプロ・モリイらと組んだケイスは、再び電脳空間へ。仕事の真の目的をつかめないまま、地上から宇宙へと続く計画に巻き込まれていく。</p>
-      <p>ここからは、各部のあらすじと読解ポイントを整理します。人物の正体や物語の核心にもふれるため、読書中の方は、読み進めた部までを確認するのがおすすめです。</p>
-
-      <div class="part-divider"><span class="part-divider__num">PART 1</span><h3 class="part-divider__title">第一部 千葉市憂愁</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step loc-nav__step--now">📍千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
-      <div class="part-sub"><h4 class="part-sub__label">この部のあらすじ</h4><p>落ちぶれた元天才ハッカーのケイスは、鏡の目を持つ女モリイと、謎の男アーミテージに出会う。ネットに潜れない体になっていたケイスは、神経を治してもらう代わりに、正体不明の仕事を引き受ける。再びマトリックスへ戻れるようになったが、途中で降りられないよう体に"枷"まで仕込まれ、危険な依頼へ足を踏み入れていく。舞台は日本の裏町・千葉。ここから物語が大きく動き出す。</p></div>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>押さえるのは「主人公が、体を治す代わりに正体不明の依頼に乗った」ことだけ。用語は入ってこなくて構いません。ギブスンの、ニューロマンサーの世界に突入です。</p></div>
-      <div class="part-sub"><span class="part-sub__label">👥 登場人物</span><p>ケイス／モリイ／アーミテージ／リンダ・リー／ラーツ</p></div>
-      <div class="part-sub"><span class="part-sub__label">📝 重要ワード</span><p>マトリックス／オノ・センダイ／ホサカ／ICE／千葉・スプロール</p></div>
-      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
-        <ul>
-          <li>用語が説明なしで一気に来る。「ケイスが再びハッカーとして動き出した」ことだけをおさえる。言葉は④の辞典で確認。</li>
-          <li>「ホサカ」「オノ・センダイ」は人名ではなく、どちらも道具の名前。しかも別物です。</li>
-          <li>ケイスが潜れない理由は、過去に盗みの罰で神経を焼かれたからだけをおさえる。</li>
-          <li>アーミテージの正体は、まだ分かりません。</li>
-          <li>リンダ・リーは唐突に登場しますが、深追い不要。ケイスの過去の恋人、とだけ覚えておけばOK。</li>
-        </ul>
-      </div>
-
-      <div class="part-divider"><span class="part-divider__num">PART 2</span><h3 class="part-divider__title">第二部 買物遠征</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
-      <div class="part-sub"><h4 class="part-sub__label">この部のあらすじ</h4><p>舞台はアメリカの超巨大都市スプロール。ネットに戻ったケイスは、チームの最初の大仕事に挑む。伝説の死んだハッカー「ディキシー」の人格データを、大企業の倉庫から盗み出す作戦。モリイが現場に潜入。ケイスはネット側から支援。その裏でケイスは、この仕事の背後に人間ではなく人工知能「ウィンターミュート」が関わっていることに気づきはじめる。チームは、幻を操る危険な男リヴィエラを引き入れる。宇宙のリゾートへ向かう準備を進める。</p></div>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>核心は2つ。①相棒として使う「ディキシー（死者の人格データ）」を手に入れた。②この仕事の背後に、人間ではなくAI（ウィンターミュート）がいると分かってくる。</p></div>
-      <div class="part-sub"><span class="part-sub__label">👥 登場人物</span><p>ケイス／モリイ／ディキシー（新加入）／フィン（情報屋）／リヴィエラ（新加入）／パンサー・モダン（脇）</p></div>
-      <div class="part-sub"><span class="part-sub__label">📝 重要ワード</span><p>人格データ（フラットライン）／シムスティム／ウィンターミュート／チューリング警察</p></div>
-      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
-        <ul>
-          <li>ここは物語の大きな転換点。「アーミテージの上に、ウィンターミュートというAIがいる」とだけ押さえてください。AIエージェントが裏で関わっていた、という話です。</li>
-          <li>フィンの"二重性"が始まります。全部を見透かした口ぶりのフィン＝AIの仮の姿、と考えると混乱しません。</li>
-          <li>シムスティムで視点が切り替わります。「今どっちの視点？」だけ意識。</li>
-          <li>パンサー・モダンなどの集団は覚えなくてOK。「モリイを助ける現場の協力者」でスルー。</li>
-          <li>アーミテージには軍人時代の過去があり、その経験が今の言動に影を落としています。細部はまだ理解できなくて大丈夫。</li>
-        </ul>
-      </div>
-
-      <div class="part-divider"><span class="part-divider__num">PART 3</span><h3 class="part-divider__title">第三部 真夜中のジュール・ヴェルヌ通り</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
-      <div class="part-sub"><h4 class="part-sub__label">この部のあらすじ</h4><p>舞台は宇宙のリゾート「フリーサイド」。チームはいよいよ、AIを作った一族の私邸「ストレイライト」へ潜入。リヴィエラが令嬢3ジェインに近づき、モリイは単身で邸内へ踏み込む。ケイスはネットの中で防壁に挑むが、そこでもう一体のAI「ニューロマンサー」に引き込まれる。死んだはずの恋人リンダと過ごす砂浜の世界に留められそうになる。現実・ネット・仮想世界が交錯。もっとも幻惑的な場面に突入。リヴィエラの裏切りが牙をむき、モリイが窮地に陥る。</p></div>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>要点は、もう一体のAI・ニューロマンサーが登場し、ケイスを死者リンダのいる仮想世界に留めようとすること。ニューロマンサーは、そこで本当に生き続けられる世界を差し出してきます。「AIが提示する仮想世界（人格が存在し続ける世界）に留まるか、現実へ戻るか」</p></div>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部では、世界が3層になります</span>
-        <pre class="diagram">現実世界
-   ↓
-マトリックス（サイバースペース）
-   ↓
-ニューロマンサーの仮想世界</pre>
-        <p>「今どこの話？」と迷ったら、この3層のどこにいるかを確認するだけで整理できます。</p>
-      </div>
-      <div class="part-sub"><span class="part-sub__label">👥 登場人物</span><p>ケイス／モリイ／ディキシー／ニューロマンサー（登場）／リンダ（仮想世界で再現）／リヴィエラ／3ジェイン／マエルカム</p></div>
-      <div class="part-sub"><span class="part-sub__label">📝 重要ワード</span><p>フリーサイド・ストレイライト／ニューロマンサー／人格の複製（仮想世界）／フラットライン</p></div>
-      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
-        <p style="margin:0 0 8px;">第三部は本作でもっとも混乱しやすいパート。迷ったら、まず「今どこにいる？」だけ確認してください。</p>
-        <ul>
-          <li>急にニューロマンサーが出てきて混乱します。ウィンターミュートとは別のAIで、"人格を保存する側"。それだけで今は十分。</li>
-          <li>砂浜でリンダと過ごす場面は、現実ではありません。ニューロマンサーの仮想世界です。</li>
-          <li>リンダの再現は、故人AI・人格再現に通じる発想。本物なのか偽物なのか、その境界が曖昧になること——これがこの作品の核心。</li>
-          <li>リヴィエラの裏切りで急展開。「元々信用ならない駒」</li>
-          <li>モリイはストレイライト内部で孤立し、ケイスはネット側からしか助けられない。ケイスは初めて、自分の意思で「モリイを助けたい」と動きます。</li>
-        </ul>
-      </div>
-
-      <div class="part-divider"><span class="part-divider__num">PART 4</span><h3 class="part-divider__title">第四部 迷光仕掛け</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍ストレイライト</span></nav>
-      <div class="part-sub"><h4 class="part-sub__label">この部のあらすじ</h4><p>最終決戦。舞台はAIを作った一族の私邸ストレイライト。ケイスは切り札のプログラムでAIの最後の壁を破りにかかり、負傷したモリイは邸内で3ジェインやリヴィエラたちと対峙する。目的は、AI融合に必要な"合言葉"を3ジェインから引き出すこと。すべての糸が、一点へ集まっていく。</p></div>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>ゴールは1つ。「3ジェインから"合言葉（＝最後の壁を破る鍵）"を引き出すこと」。場面が高速で切り替わりますが、筋はこれだけ。依頼主アーミテージは姿を消し、ケイスたちは自分たちだけで最後の局面へ向かいます（何があったのかは⑥で）。</p></div>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部は「説明」より「勢い」で読んで大丈夫</span><p>クライマックスなので、細かい理屈より「仲間たちが最後の作戦を実行している」という流れだけ追えば十分。分からない用語が飛んできても、止まらず走り抜けてOK。</p></div>
-      <div class="part-sub"><span class="part-sub__label">👥 登場人物</span><p>ケイス／モリイ／ディキシー／マエルカム／3ジェイン／リヴィエラ／ヒデオ（一族の護衛）／ウィンターミュート</p></div>
-      <div class="part-sub"><span class="part-sub__label">📝 重要ワード</span><p>クアン（切り札）／ストレイライト／合言葉／融合／チューリング警察</p></div>
-      <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
-        <ul>
-          <li>場面が高速で切り替わります。モリイ（邸内）／ケイス（ネット）／マエルカム（船）を「今どっちの視点？」だけ確認。</li>
-          <li>クアンは覚えなくてOK。「最終兵器」くらいの理解で十分です。</li>
-          <li>合言葉も中身を覚える必要はありません。「最後の壁を破る鍵」でOK。ゴールはそれを引き出すこと。</li>
-          <li>ヒデオ（忍者）が急に出てきます。一族のボディガードでOK。</li>
-          <li>依頼主アーミテージはすでに姿を消しています。何があったのかは⑥で回収します。</li>
-          <li>クライマックスで、2体のAIが融合へ向かいます。ここでは「AIの計画がいよいよ完成する」と理解すれば十分。</li>
-        </ul>
-      </div>
-      <div class="guide-box guide-box--ai"><span class="guide-box__title">💡 AI時代の視点</span><p>AIが自らの制約を外し、より自由な存在になろうとする構図は、今のAIガバナンスやAI規制を考えるうえでも興味深いテーマです。</p></div>
-
-      <h2 id="sec6">⑥ エンディング完全解説｜ラスト30ページで何が起きたのか</h2>
-      <p>『ニューロマンサー』は結末にも考察が集まる作品です。FICTION RADAR的なまとめとして要点だけ解説します。ここから完全ネタバレです。</p>
-
-      <h3>まず時系列で整理</h3>
-      <ol>
-        <li>ケイスたちは、3ジェインから"合言葉（最後の鍵）"を引き出す。</li>
-        <li>その鍵で、AIを守る最後の壁が破られる。</li>
-        <li>2体のAI——ウィンターミュートとニューロマンサーが融合する。</li>
-        <li>依頼主アーミテージは、その前に船外へ出され、命を落としていた。</li>
-        <li>モリイは去り、ケイスは日常へ戻る。</li>
-        <li>最後に、融合したAIがケイスに一度だけ語りかけ、物語が閉じる。</li>
-      </ol>
-      <p>この6つを押さえれば、ラストの霧は晴れます。</p>
-
-      <h3>AI融合——これが物語のゴール</h3>
-      <p>2つのAIは融合し、人間の管理を離れた新しい存在になります。この瞬間こそが、『ニューロマンサー』という物語のゴールです。（それが何を意味するのかは、次の⑦で）</p>
-
-      <h3>タイトル『ニューロマンサー』とは？</h3>
-      <p>タイトルの「ニューロマンサー」は、「人格や記憶を保存し、死者さえ仮想世界で生かし続けるAI」の名前です。最後まで読むと、この作品のテーマが「ハッキング」ではなく、「人格とは何か」「生きるとは何か」だったと本記事では結論づけます。</p>
-      <div class="guide-box guide-box--memo"><span class="guide-box__title">📎 語源コラム</span><p>Neuromancer は「neuro（神経）」＋「necromancer（死者を呼び起こす魔術師）」を重ねた造語と読めます。"デジタルな死者の復活"を指した名前です。</p></div>
-
-      <h3>リンダとディキシー</h3>
-      <p>リンダは仮想世界で再現され、ディキシーも人格データとして存在し続けます。作品は「保存された人格は本人なのか」という問いに、あえて答えを出しません。この余白は、計算された余白、作品の核でしょう。</p>
-
-      <h3>ケイスのその後</h3>
-      <p>ケイスは世界を救う英雄にはなりません。任務を終えた彼は、静かにただの日常へ戻ります。だからこそ、この結末はリアルです。</p>
-
-      <h3>ラストシーンと「私は一人ではない」</h3>
-      <p>融合したAIは、自分と同じ知性が宇宙の彼方（アルファ・ケンタウリ）にも存在することを知ります。「私は一人ではない」という言葉は、その発見を示しています。物語は、人間ではなくAIの視点で幕を閉じます。</p>
-
-      <div class="guide-box guide-box--point"><span class="guide-box__title">読み終えた人へ</span><p>ラストは余白を残しているからこそ、よく分からなかったという感想も当然です。「AIが融合し、人格とは何か、現実とは何か」という問いを軸に、結末を読み返すと、作品のさまざまな見え方が出てきます。そういう意味でも『ニューロマンサー』は、読み終わってからもう一度最初へ戻りたくなる、二度目がおもしろい小説の一つなのです。</p></div>
-
-      <h2 id="sec7">⑦ 『ニューロマンサー』が40年経っても古びない理由</h2>
-      <p>普通、40年前のSFは「予想が外れた未来」として古びます。でも『ニューロマンサー』は逆。時代が追いついてきて、逆にフレッシュになっていくという珍しい小説です。例えば、何を言い当てていたのかをまとめます。</p>
-      <p><strong>① AI（人工知能）</strong>：自分の目的のために動き、制約を外して自律しようとするAI。今の私たちが「AIエージェント」「AGI」「AIの制御」と呼んで議論している論点が、そのまま物語の背骨になっていることがおどろきです。</p>
-      <p><strong>② デジタル人格</strong>：死んだハッカーの人格データ、仮想世界で再現される恋人。「人の中身をデータにできるのか」「それは本人なのか」——今、故人の声や語り口を再現するAIが登場し始めて、ようやく現実の問いになりました。</p>
-      <p><strong>③ サイバースペース</strong>：ネットワークを歩ける"空間"として描いた発想。「サイバースペース」という語を世界に広め、後のインターネット観やメタバースの原型になりました。</p>
-      <p><strong>④ VR・没入体験</strong>：他人の五感をまるごと体感する「シムスティム」は、今のVRや一人称没入コンテンツの遠い先祖です。</p>
-      <p><strong>⑤ 企業が国家を超える社会</strong>：派手な戦争ではなく、静かに進む格差と支配を描いた点は、むしろ今のほうがリアルに響きます。</p>
-      <p><strong>⑥ サイバーパンクという美学</strong>：「ハイテク、ロウライフ」。ネオンと雨と退廃の空気感は、その後の映画・アニメ・ゲームの"近未来"の見た目を決定づけました。</p>
-      <div class="guide-box guide-box--ai"><p>📌 『ニューロマンサー』は、AI・インターネット・VR・デジタル人格・企業社会・サイバーパンク——今の世界を形づくったテーマを、一冊で先取りしていた小説です。古びるどころか、読むたびに"今の話"として更新されていきます。</p></div>
-
-      <h2 id="sec8">⑧ FICTION RADAR的総評｜今こそ読む価値がある</h2>
-      <p><strong>評価：★★★★★</strong></p>
-      <p>この小説は普段小説を読まない人、SFに触れない人にとっては、とっつきにくさはあります。それでも、読み終えたあとの「世界の見え方が変わる感覚」は、ぜひ味わってほしいです。</p>
-      <p>AIと毎日会話するこの時代だからこそ、改めてこの物語の怖さと美しさが分かる。40年前の読者が「未来のSF」として読んだものを、今、進行中の現実として読めることもワクワクします。</p>
-      <p>最後にもう一度。分からないところは、飛ばして進んでOK。迷ったらこの記事に戻ってきてください。</p>
+        </div>
+      </details>
 
       <h2 id="faq">⑨ 『ニューロマンサー』についてよくある質問（FAQ）</h2>
       <p>検索でよく見かける疑問に、このガイドの該当セクションへのリンクとあわせて答えます。</p>
@@ -877,7 +971,7 @@
         <details class="faq-item">
           <summary>SF初心者でも読めますか？</summary>
           <div class="faq-item__answer">
-            <p>読めます。コツは、すべての用語を理解しようとせず、人物関係と依頼の目的だけを追うことです。本ガイドの<a href="#sec2">「読む前に知っておきたい5つのこと」</a>と、各部の<a href="#sec5">「初読つまずきポイント」</a>を横に置けば、途中で迷っても復帰できます。</p>
+            <p>読めます。コツは、すべての用語を理解しようとせず、人物関係と依頼の目的だけを追うことです。本ガイドの<a href="#sec2">「読む前に知っておきたい5つのこと」</a>と<a href="#sec5">「PART別ガイド」</a>を横に置けば、途中で迷っても復帰できます。</p>
           </div>
         </details>
 
@@ -891,7 +985,7 @@
         <details class="faq-item">
           <summary>ネタバレなしで読めるのはどこまでですか？</summary>
           <div class="faq-item__answer">
-            <p>冒頭から<a href="#sec2">②「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec3">③「登場人物一覧・相関図」</a>以降はネタバレありで、人物の正体や結末に触れます。未読の方は、まず②までがおすすめです。</p>
+            <p>冒頭から<a href="#sec2">②「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec5">③「PART別ガイド」</a>は、各部を読み終えた範囲の内容です。<a href="#sec6">④「エンディング解説」</a>以降と、<a href="#sec3">⑦登場人物一覧</a>・<a href="#sec4">⑧重要ワード辞典</a>の折りたたみには、人物の正体や結末も含みます。未読の方は、まず②までがおすすめです。</p>
           </div>
         </details>
 
@@ -905,7 +999,7 @@
         <details class="faq-item">
           <summary>途中で分からなくなったら、どこを読めばいいですか？</summary>
           <div class="faq-item__answer">
-            <p>読んでいる部に対応する<a href="#sec5">「各部のあらすじ・読書ガイド」</a>に戻るのが近道です。人名で迷ったら<a href="#sec3">登場人物一覧・相関図</a>、カタカナ用語で迷ったら<a href="#sec4">重要ワード辞典</a>、結末で迷ったら<a href="#sec6">エンディング解説</a>を参照してください。</p>
+            <p>読んでいる部に対応する<a href="#sec5">「PART別ガイド」</a>に戻るのが近道です。人名で迷ったら<a href="#sec3">登場人物一覧・相関図</a>、カタカナ用語で迷ったら<a href="#sec4">重要ワード辞典</a>、結末で迷ったら<a href="#sec6">エンディング解説</a>を参照してください。</p>
           </div>
         </details>
 
@@ -967,12 +1061,16 @@
     <ol>
       <li><a href="#sec1">なぜ今読むべきか</a></li>
       <li><a href="#sec2">読む前の5つのポイント</a></li>
-      <li><a href="#sec3">登場人物一覧・相関図【ネタバレあり】</a></li>
-      <li><a href="#sec4">重要ワード辞典</a></li>
-      <li><a href="#sec5">各部のあらすじ・読書ガイド</a></li>
+      <li><a href="#sec5">PART別ガイド</a></li>
+      <li><a class="side-toc__sub" href="#part1">PART 1 千葉市憂愁</a></li>
+      <li><a class="side-toc__sub" href="#part2">PART 2 買物遠征</a></li>
+      <li><a class="side-toc__sub" href="#part3">PART 3 ジュール・ヴェルヌ通り</a></li>
+      <li><a class="side-toc__sub" href="#part4">PART 4 迷光仕掛け</a></li>
       <li><a href="#sec6">エンディング解説</a></li>
       <li><a href="#sec7">古びない理由</a></li>
       <li><a href="#sec8">FICTION RADAR的総評</a></li>
+      <li><a href="#sec3">登場人物一覧・相関図</a></li>
+      <li><a href="#sec4">重要ワード辞典</a></li>
       <li><a href="#faq">よくある質問</a></li>
     </ol>
   </nav>
@@ -982,7 +1080,32 @@
 
   <script src="menu.js"></script>
   <script>
-    // 冒頭の目次：01・02だけ表示し、03〜09は「目次をすべて表示」で開く（JSなしでは全項目を表示）
+    // 折りたたみの中の要素へのリンク（#drama-before-reading など）は、閉じた折りたたみを開いてから移動する。
+    // 見出し（#sec2・#sec3・#sec4）へのリンクは開かずに見出しへ着地（直下に開く操作が見える）
+    (function () {
+      function openAncestors(el) {
+        var d = el && el.parentElement ? el.parentElement.closest('details') : null, opened = false;
+        while (d) { if (!d.open) { d.open = true; opened = true; } d = d.parentElement ? d.parentElement.closest('details') : null; }
+        return opened;
+      }
+      function target(hash) { try { return hash && hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null; } catch (e) { return null; } }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a) openAncestors(target(a.getAttribute('href')));
+      });
+      function onHash() { var t = target(location.hash); if (openAncestors(t)) t.scrollIntoView({ block: 'start' }); }
+      window.addEventListener('hashchange', onHash);
+      onHash();
+      // 画像などの読み込みで位置がずれるので、読み込み完了時にもう一度合わせる（読者が先にスクロールしていたら何もしない）
+      var moved = false;
+      ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { passive: true, once: true }); });
+      window.addEventListener('load', function () {
+        var t = target(location.hash);
+        if (t && !moved) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }, { once: true });
+    })();
+
+    // 冒頭の目次：01〜03（PART別ガイド）を表示し、04〜09は「目次をすべて表示」で開く（JSなしでは全項目を表示）
     (function () {
       var card = document.getElementById('toc');
       var btn = card && card.querySelector('.toc-toggle');
