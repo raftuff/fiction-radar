@@ -1473,8 +1473,9 @@ html:has(.header--float) { scroll-padding-top: 72px; }
    ========================================================= */
 .bd2 { max-width: 920px; margin: 0 auto; }
 .bd2 .d-back { margin: 0 0 18px; }
-.bd2-hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "cover head"; gap: 36px; align-items: start; }
-.bd2-head { grid-area: head; padding-top: 6px; }
+.bd2-hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "cover titles" "cover head"; column-gap: 36px; row-gap: 0; align-items: start; }
+.bd2-titles { grid-area: titles; padding-top: 6px; }
+.bd2-head { grid-area: head; }
 .bd2-cover { grid-area: cover; }
 .bd2-title { font-family: var(--font-round); font-weight: 900; font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.3; margin: 0; color: var(--ink); }
 .bd2-original { margin: 6px 0 0; font-size: .95rem; color: var(--ink-soft); letter-spacing: .02em; }
@@ -1522,9 +1523,10 @@ html:has(.header--float) { scroll-padding-top: 72px; }
 .bd2-feat a:hover .bd2-arrow, .bd2-next a:hover .bd2-arrow { transform: translate(3px, -50%); }
 .bd2 .d-back--bottom { margin-top: 40px; }
 @media (prefers-reduced-motion: reduce) { .bd2-feat a, .bd2-next a { transition: none; } }
-/* SP：作品名・著者情報 → 書影（220px・中央）の順 */
+/* SP：作品名・欧文タイトル → 書影（220px・中央） → 著者・受賞・タグ・リンクの順 */
 @media (max-width: 700px) {
-  .bd2-hero { grid-template-columns: 1fr; grid-template-areas: "head" "cover"; gap: 22px; }
+  .bd2-hero { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "titles" "cover" "head"; gap: 22px; }
+  .bd2-author { margin-top: 0; }
   .bd2-cover { width: 220px; margin: 0 auto; }
   .bd2-catch { margin-top: 30px; }
   .bd2-sec p { font-size: 16px; }
