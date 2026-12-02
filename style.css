@@ -1467,3 +1467,93 @@ html:has(.header--float) { scroll-padding-top: 72px; }
 .footer__tag { font-family: var(--font-round); font-weight: 700; color: #d9cfbd; }
 .footer__desc { font-family: var(--font-body); font-weight: 400; font-size: .74rem; color: #a99e8c; margin-left: 10px; }
 @media (max-width: 600px) { .footer__desc { display: block; margin: 2px 0 0; } }
+
+/* =========================================================
+   作品詳細ページ・新デザイン（2026-12 試作）。.bd2 の中だけに効く
+   ========================================================= */
+.bd2 { max-width: 920px; margin: 0 auto; }
+.bd2 .d-back { margin: 0 0 18px; }
+.bd2-hero { display: grid; grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "cover head"; gap: 36px; align-items: start; }
+.bd2-head { grid-area: head; padding-top: 6px; }
+.bd2-cover { grid-area: cover; }
+.bd2-title { font-family: var(--font-round); font-weight: 900; font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.3; margin: 0; color: var(--ink); }
+.bd2-original { margin: 6px 0 0; font-size: .95rem; color: var(--ink-soft); letter-spacing: .02em; }
+.bd2-author { margin: 14px 0 0; font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.bd2-country { font-weight: 500; font-size: .88rem; color: var(--ink-soft); margin-left: 10px; padding-left: 10px; border-left: 1px solid var(--line); }
+.bd2-flag { margin-right: 5px; font-size: 1.05em; } /* 国旗は装飾（読み上げは国名だけ） */
+.bd2-awards, .bd2-tags { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.bd2-awards li { font-weight: 700; font-size: .88rem; color: #8a5a00; background: #fff5dc; border: 1px solid #f1d58f; border-radius: 6px; padding: 3px 10px; }
+.bd2-awards__kind { font-weight: 500; color: #a7853b; margin-right: 6px; padding-right: 6px; border-right: 1px solid #e3c98a; }
+.bd2-tags { margin-top: 10px; }
+.bd2-tags li { font-size: .8rem; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+/* 書影：元の縦横比のまま（枠で切り抜かない） */
+.bd2 .cover--bd2 { background: none; border-radius: 6px; box-shadow: 0 10px 26px rgba(60, 45, 30, .18); }
+.bd2 .cover--bd2 .cover__img { height: auto; object-fit: contain; border-radius: 6px; }
+.bd2 .cover--bd2:has(.cover__img.is-missing), .bd2 .cover--bd2:not(:has(.cover__img)) { aspect-ratio: 2 / 3; background: linear-gradient(135deg, #f3ead9, #e9ddc6); }
+.bd2 .cover-link { display: block; }
+/* キャッチ：作品名より一段小さい太字のリード文。あらすじの直上に左揃え */
+.bd2-catch { margin: 40px 0 0; font-family: var(--font-round); font-weight: 800; font-size: clamp(1.2rem, 2.2vw, 1.45rem); line-height: 1.5; color: #4a4540; word-break: keep-all; overflow-wrap: anywhere; } /* 読点の後（<wbr>）で改行 */
+/* セクション見出し：特集カードの「あらすじ」「読みどころ」と同じ緑のラベル。本文は次の行から */
+.bd2-sec { margin: 34px 0 0; }
+.bd2-catch + .bd2-sec { margin-top: 18px; }
+.bd2-h2 { display: table; margin: 0 0 10px; font-family: var(--font-round); font-weight: 800; font-size: .95rem; line-height: 1.6; color: var(--accent-2); border: 1.5px solid rgba(46, 163, 160, .45); border-radius: 6px; padding: 1px 10px; scroll-margin-top: 80px; }
+.bd2-sec p { max-inline-size: 40ic; font-size: 17px; line-height: 1.9; margin: 0 0 1em; }
+.bd2-chars { margin: 0; max-inline-size: 40ic; }
+.bd2-chars > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.bd2-chars > div:last-child { border-bottom: 1px solid var(--line); }
+.bd2-chars dt { font-weight: 700; font-size: 1rem; margin: 0 0 4px; }
+.bd2-chars dd { margin: 0; font-size: .95rem; line-height: 1.8; color: #4a4540; }
+.bd2-biblio { margin: 0; max-inline-size: 40ic; border-top: 1px solid var(--line); }
+.bd2-biblio > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.bd2-biblio dt { color: var(--ink-soft); font-weight: 700; }
+.bd2-biblio dd { margin: 0; }
+/* 入手先：読み味タグの直下に控えめなテキストリンク */
+.bd2-publink { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; font-size: .86rem; }
+.bd2-ext { color: var(--ink-soft); text-decoration: underline; text-decoration-color: rgba(107, 99, 88, .35); text-underline-offset: 3px; }
+.bd2-ext:hover { color: var(--accent-2); text-decoration-color: currentColor; }
+.bd2-feat, .bd2-next { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+.bd2-feat a, .bd2-next a, .bd2-next li > span { position: relative; display: flex; flex-direction: column; gap: 3px; height: 100%; padding: 14px 40px 14px 16px; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; color: var(--ink); transition: border-color .15s, transform .15s; }
+.bd2-feat a:hover, .bd2-next a:hover { border-color: var(--accent-2); transform: translateY(-2px); }
+.bd2-feat__title, .bd2-next__title { font-family: var(--font-round); font-weight: 800; font-size: 1rem; line-height: 1.45; }
+.bd2-feat__note, .bd2-next__author { font-size: .82rem; color: var(--ink-soft); }
+.bd2-next__title::before { content: "『"; } .bd2-next__title::after { content: "』"; }
+/* カードの右矢印（リンクの目印・装飾） */
+.bd2-arrow { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-family: var(--font-round); font-weight: 900; font-size: .95rem; color: var(--accent-2); transition: transform .15s; }
+.bd2-feat a:hover .bd2-arrow, .bd2-next a:hover .bd2-arrow { transform: translate(3px, -50%); }
+.bd2 .d-back--bottom { margin-top: 40px; }
+@media (prefers-reduced-motion: reduce) { .bd2-feat a, .bd2-next a { transition: none; } }
+/* SP：作品名・著者情報 → 書影（220px・中央）の順 */
+@media (max-width: 700px) {
+  .bd2-hero { grid-template-columns: 1fr; grid-template-areas: "head" "cover"; gap: 22px; }
+  .bd2-cover { width: 220px; margin: 0 auto; }
+  .bd2-catch { margin-top: 30px; }
+  .bd2-sec p { font-size: 16px; }
+  .bd2-feat, .bd2-next { grid-template-columns: 1fr; }
+}
+
+/* 作品詳細：映像化（版ごとに1行） */
+.bd2-adapt { list-style: none; margin: 0; padding: 0; max-inline-size: 40ic; border-top: 1px solid var(--line); }
+.bd2-adapt li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.bd2-adapt__title { font-weight: 700; font-size: 1rem; }
+.bd2-adapt__meta { font-size: .88rem; color: var(--ink-soft); }
+.bd2-adapt__sep { margin: 0 2px; color: #c9bfae; }
+.bd2-adapt__links { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .86rem; }
+.bd2-adapt__dev { font-size: .72rem; font-weight: 700; color: #8a6a1a; background: #fff5dc; border: 1px solid #f1d58f; border-radius: 4px; padding: 0 6px; }
+
+/* =========================================================
+   作品カード（2026-12 整理）。.card--v2 だけに効く
+   ========================================================= */
+.card--v2 .card__body { padding: 14px 16px 16px; }
+.card--v2 .card__date { margin: 0 0 4px; font-size: .76rem; font-weight: 700; color: var(--accent-2); }
+.card--v2 .card__title { margin: 0 0 2px; overflow-wrap: anywhere; word-break: normal; }
+.card--v2 .card__author { margin: 0 0 8px; font-size: .84rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+/* 受賞・選出・映像化：著者行の下に控えめに */
+.card--v2 .card__honors { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: .78rem; line-height: 1.5; color: #8a6a1a; }
+.card--v2 .card__honors li { padding-left: 1.1em; position: relative; overflow-wrap: anywhere; }
+.card--v2 .card__honors li::before { content: "◆"; position: absolute; left: 0; top: 0; font-size: .7em; line-height: 2.1; color: #e3c98a; }
+/* 作品を選ぶ手がかり：作品詳細の読み味タグと同じ薄い枠 */
+.card--v2 .card__tags { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 5px 6px; }
+.card--v2 .card__tags li { font-size: .74rem; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+.card--v2 .card__summary { font-size: .9rem; line-height: 1.75; margin: 0 0 12px; }
+/* 「詳しく見る」はカード下端で揃える */
+.card--v2 .card__more { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
