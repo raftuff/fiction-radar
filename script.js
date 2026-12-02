@@ -2983,9 +2983,11 @@ function detailHtmlV2(book) {
   const original = (book.titleOriginal && book.titleOriginal !== title) ? `<p class="bd2-original" lang="en">${escapeHtml(book.titleOriginal)}</p>` : "";
   const hero = `
     <div class="bd2-hero">
-      <div class="bd2-head">
+      <div class="bd2-titles">
         <h1 class="bd2-title">${escapeHtml(title)}</h1>
         ${original}
+      </div>
+      <div class="bd2-head">
         <p class="bd2-author">${escapeHtml(book.author || "")}${book.country ? `<span class="bd2-country">${countryFlag(book.country) ? `<span class="bd2-flag" aria-hidden="true">${countryFlag(book.country)}</span>` : ""}${escapeHtml(book.country)}</span>` : ""}</p>
         ${awards ? `<ul class="bd2-awards" aria-label="受賞・選出">${awards}</ul>` : ""}
         ${tags ? `<ul class="bd2-tags" aria-label="ジャンル・読み味">${tags}</ul>` : ""}
