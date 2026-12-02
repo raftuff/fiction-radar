@@ -142,9 +142,8 @@
     .art-back { margin: 0 0 16px; }
 
     .art-hero {
-      background: linear-gradient(150deg, #fff6ec 0%, #eef8f5 100%);
-      border: 1px solid var(--line); border-radius: 20px;
-      padding: 30px clamp(20px, 4vw, 36px) 26px; margin-bottom: 26px;
+      /* 枠・背景なし。左端を本文（.art-content）にそろえる */
+      max-width: 760px; margin: 0 auto 26px; padding: 8px 0 0;
     }
     .art-hero__eyebrow { font-family: var(--font-round); font-weight:700; font-size:.8rem; color:var(--accent-2); margin:0 0 10px; }
     .art-hero__title { font-family: var(--font-round); font-weight: 900; font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.3; margin: 0 0 10px; }
@@ -255,7 +254,6 @@
     .rel-mini .rel-node { padding:8px 6px; font-size:.9rem; white-space:nowrap; }
     .rel-mini__link { grid-column:2; display:flex; flex-direction:column; align-items:center; font-size:.76rem; font-weight:700; color:var(--ink-soft); line-height:1.3; }
     .rel-mini__molly { grid-column:3; }
-    .art-content .rel-mini__note { font-size:.84rem; color:var(--ink-soft); text-align:center; margin:14px 0 0; }
     details.rel-full { margin:0 0 22px; }
     details.rel-full .spoiler__body > .rel-map { margin:0; box-shadow:none; }
     /* 主要人物・AI関係図 */
@@ -441,7 +439,6 @@
           <div class="rel-mini__link"><span>任務を組む</span><span aria-hidden="true">⟷</span></div>
           <div class="rel-node rel-node--human rel-mini__molly">モリイ<small>相棒</small></div>
         </div>
-        <p class="rel-mini__note">物語の序盤で分かる関係をまとめています。</p>
       </figure>
 
       <!-- ネタバレ案内 -->
@@ -449,7 +446,6 @@
 
       <!-- ドラマ化アップデート案内 -->
       <aside class="article-update" aria-label="ドラマ化のお知らせ">
-        <span class="article-update__label">DRAMA UPDATE</span>
         <p>Apple TVで『ニューロマンサー』の実写ドラマ化が決定！</p>
         <a class="article-update__cta" href="neuromancer-apple-tv-drama.html">Apple TV版の配信日・キャスト・最新情報を見る →</a>
       </aside>
@@ -471,18 +467,17 @@
       </nav>
 
       <h2 id="sec1">① なぜ今『ニューロマンサー』を読むべきなのか</h2>
-      <p>『ニューロマンサー』は、生成AI全盛の今の時代とぴたりと合う小説です。</p>
-      <p>ただし、SF小説特有でもある独自の単語や言い回しなども多く、「誰が誰？」「今、何が起きてる？」となりがち。作家の特性もあって、本編では説明も少ないため、読者を未来へ放り込むように始まる作品です。</p>
+      <p>『ニューロマンサー』は、生成AI全盛の今の時代とぴたりと合う小説です。ただし、SF小説特有でもある独自の単語や言い回しなども多く、「誰が誰？」「今、何が起きてる？」となりがち。作家の特性もあって、本編では説明も少ないため、読者を未来へ放り込むように始まる作品です。</p>
 
       <h3>1984年の作品なのに、今の話！？</h3>
-      <p>発表は1984年。ネットもスマホもAIも無い時代の作品なのに、描かれるのは以下のテーマ。</p>
+      <p>『ニューロマンサー』の発表は1984年。ネットも無い時代なのに描かれるのは、</p>
       <ul>
-        <li>世界中のコンピュータがつながった情報空間（作中の「マトリックス」「サイバースペース」）</li>
+        <li>世界中のコンピュータがつながった情報空間</li>
         <li>高度な人工知能と、それを管理する社会</li>
         <li>死んだ人間の人格をデータとして保存する技術</li>
         <li>国家より巨大企業が力を持つ、格差社会</li>
       </ul>
-      <p>どれも、今のニュースで目にする言葉です。</p>
+      <p>など、今のニュースで目にするようなテーマです。</p>
 
       <h3>今読むと「未来SF」ではなく「現在進行形」</h3>
       <p>ChatGPTやClaudeと会話し、仕事を任せる時代です。この時代に改めて読むと、これは未来を予想したSFではなく、「すでに始まっている世界」を描いた物語に見えてきます。40年前の読者には未来のガジェットだったAIを、知っている話として読んでいる。答え合わせに近い感覚。AI時代の教養書としておもしろい一冊です。</p>
