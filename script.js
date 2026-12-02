@@ -481,7 +481,16 @@ const books = [
       ],
       "synopsis": "女性の自由が奪われた近未来。侍女のオブフレッドは、子を産む役目を課されて暮らしている。生き別れた娘にもう一度会いたいと願う彼女は、監視のなかで脱出の機会を探る。",
       "highlights": [
-        "オブフレッドの語りを通して、自由を奪う制度が日々の暮らしにどう入り込むかが見えてきます。娘と離れて暮らす一人の女性の視点が、ディストピアの設定に切実さを与えています。"
+        "オブフレッドの語りを通して、自由を奪う制度が日々の暮らしにどう入り込むかが見えてきます。娘と離れて暮らす一人の女性の視点が、ディストピアの設定に切実さを与えています。",
+        {
+          "text": "マーガレット・アトウッドは、実在の殺人事件を題材にした『またの名をグレイス』の著者でもあります。こちらも2017年にミニシリーズ化されています。ドラマ版『侍女の物語』からアトウッドを知った方には、次に観る一作としてもおすすめです。",
+          "links": [
+            {
+              "label": "Netflixで『またの名をグレイス』を見る",
+              "url": "https://www.netflix.com/jp/title/80119411"
+            }
+          ]
+        }
       ],
       "adaptations": [
         {
@@ -506,6 +515,10 @@ const books = [
               "label": "Huluで観る",
               "url": "https://www.hulu.jp/the-handmaids-tale"
             }
+          ],
+          "notes": [
+            "ドラマ版『ハンドメイズ・テイル／侍女の物語』は、2017年の第69回プライムタイム・エミー賞で、ドラマシリーズ作品賞、主演女優賞（エリザベス・モス）、助演女優賞（アン・ダウド）、監督賞、脚本賞などを受賞。2018年のゴールデングローブ賞でも、テレビシリーズのドラマ部門で作品賞と主演女優賞を受賞しました。ピーボディ賞、英国アカデミー賞テレビ部門の国際番組賞、全米監督組合賞のドラマシリーズ部門にも選ばれています。",
+            "とくにシーズン1が面白かったです。エリザベス・モスの表情や声を通して、言葉ひとつにも気をつけなければならない暮らしの緊張が伝わってきます。ドラマからこの世界に入るなら、まずシーズン1をおすすめします。"
           ]
         }
       ],
@@ -514,6 +527,13 @@ const books = [
           "label": "『ニューロマンサー』完全読書ガイド",
           "note": "「次に読むなら」で紹介",
           "url": "neuromancer-guide.html"
+        }
+      ],
+      "adaptationNotes": [
+        {
+          "note": "ドラマ版の受賞歴（第69回エミー賞：ドラマシリーズ作品賞・主演女優賞・助演女優賞・監督賞・脚本賞）の確認先",
+          "source": "Television Academy",
+          "url": "https://www.televisionacademy.com/news/awards-news/69th-emmy-winners-recap"
         }
       ]
     },
@@ -559,9 +579,13 @@ const books = [
     addedDate: "2026-04-10",
     isNew: false,
 
-    hasAdminComment: false,
-    adminCommentTitle: "管理人メモ",
-    adminComment: "",
+    hasAdminComment: true,
+    adminCommentTitle: "読後メモ",
+    adminComment: `【読後メモ】
+
+1949年刊行の古典ですが、新訳で読むと驚くほどすんなり入れました。文章に無駄がなく、過去の記録を書き換える仕事や、日常の隅々にまで入り込む監視といった設定が鮮烈です。主人公がどこまで自由に動けるのかが気になって、スリラーを読むようにページをめくりました。
+
+2017年、トランプ第1次政権の発足直後に、米国で売れ行きが急伸したのも分かる気がします。言葉や記録の扱いを変えるだけで、何が事実なのかまで揺らいでいく。その怖さには、今読むからこその現実味がありました。ディストピアの古典を一冊読みたい人にも、近未来のひりつくSFを楽しみたい人にも、まずすすめたい一冊です。`,
 
     relatedBooks: ["侍女の物語"],
     links: [],
@@ -1220,9 +1244,13 @@ const books = [
     addedDate: "2026-06-22",
     isNew: true,
 
-    hasAdminComment: false,
-    adminCommentTitle: "管理人メモ",
-    adminComment: "",
+    hasAdminComment: true,
+    adminCommentTitle: "読後メモ",
+    adminComment: `【読後メモ】
+
+ホログラムの姿で現れるAI捜査官ロックと、人間の警視正キャット。この二人のやり取りが面白くて、捜査の行方とあわせて次の展開がずっと気になりました。場面が目に浮かびやすく、文章にも自然なリズムがあって、ページをめくる手が止まりませんでした。
+
+印象に残ったのは、日常の言葉や態度ににじむ偏見や人種をめぐる問題、家族を亡くした人や、大切な人の行方が分からないまま待ち続ける人の喪失感です。そうした繊細な心理を、澱みのない文体で描いています。近い将来、こんな捜査が本当にありそうだと思えるリアリティにもわくわくしました。傑作です。`,
 
     relatedBooks: ["その女アレックス", "ストーンサークルの殺人"],
     links: [],
@@ -1669,9 +1697,13 @@ const books = [
     addedDate: "2026-07-08",
     isNew: true,
 
-    hasAdminComment: false,
-    adminCommentTitle: "管理人メモ",
-    adminComment: "",
+    hasAdminComment: true,
+    adminCommentTitle: "読後メモ",
+    adminComment: `【読後メモ】
+
+北欧ミステリの大傑作。事件の先が気になってページが進む一方で、文章の美しさに何度も足を止められました。重いものを描いているのに、一文一文は読みやすく、静かに深く沁みてきます。
+
+刑事たちの捜査を追う物語に、故郷へ戻った作家の「私」が入ってくる構成も新鮮でした。「私」が人の話を聞き、過去をたどることで、事件が終わったあともそこで生きてきた人たちの時間が見えてくる。読み終えてからも、じっくり身に沁みる一冊です。`,
 
     relatedBooks: ["殺人者の顔", "ミレニアム1 ドラゴン・タトゥーの女"],
     links: [{ label: "特集：2026年の海外小説おすすめ10選（第1位で紹介）", url: "best-translated-fiction-2026.html" }],
@@ -1763,9 +1795,13 @@ const books = [
     addedDate: "2026-07-08",
     isNew: true,
 
-    hasAdminComment: false,
-    adminCommentTitle: "管理人メモ",
-    adminComment: "",
+    hasAdminComment: true,
+    adminCommentTitle: "読後メモ",
+    adminComment: `【読後メモ】
+
+最初から最後までハラハラしっぱなしで、締めくくりまで素晴らしかったです。火葬場を営む父が事故に遭い、故郷に戻ったローマン。犯罪とは縁遠い世界で仕事をしてきた男が、弟のトラブルをきっかけに、暴力がものをいう世界に引きずり込まれていきます。
+
+面白いのは、ローマンが頭脳でギャングに対抗するうちに、彼自身の危うさが少しずつ表に出てくるところです。家族の間に積もった過去や、暴力が人を支配する怖さには、コスビーらしい重みがあります。そこに展開の速さと、場面の切り替わりの鮮やかさがあって、一気に読まされました。`,
 
     relatedBooks: ["その女アレックス", "ストーンサークルの殺人"],
     links: [],
@@ -2870,8 +2906,13 @@ function splitAdminComment(book) {
 function detailHtmlV2(book) {
   const d = book.detail || {};
   const title = mainTitle(book);
-  const paras = (v) => (Array.isArray(v) ? v : (v ? [v] : []))
-    .map((t) => `<p>${escapeHtml(t).replace(/\n/g, "<br>")}</p>`).join("");
+  // 段落は文字列、または { text, links: [{ label, url }] }（段落のあとに外部リンクを添える）
+  const extLink = (l) => `<a class="bd2-ext" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`;
+  const paras = (v) => (Array.isArray(v) ? v : (v ? [v] : [])).map((t) => {
+    const text = typeof t === "string" ? t : t.text;
+    const links = typeof t === "string" ? [] : (t.links || []).filter((l) => l.url);
+    return `<p>${escapeHtml(text).replace(/\n/g, "<br>")}</p>` + (links.length ? `<p class="bd2-plinks">${links.map(extLink).join("")}</p>` : "");
+  }).join("");
   const section = (id, head, inner) => inner
     ? `<section class="bd2-sec" aria-labelledby="bd2-${id}"><h2 class="bd2-h2" id="bd2-${id}">${head}</h2>${inner}</section>`
     : "";
@@ -2907,11 +2948,14 @@ function detailHtmlV2(book) {
 
   // 映像化（公開済み・開発中。版ごとに1行。視聴できる国内の公式ページは「Netflixで観る」など、できることをリンク文言にする）
   const adaptRows = (d.adaptations || []).map((a) => {
-    const meta = [a.kind, a.year, a.dev ? "" : a.status].filter(Boolean)  // 開発中はラベルで示す.map(escapeHtml).join("<span class=\"bd2-adapt__sep\" aria-hidden=\"true\">・</span>");
+    // 企画中（dev）の状況はラベル「映像化企画中」で示すので、補足には出さない
+    const meta = [a.kind, a.year, a.dev ? "" : a.status].filter(Boolean).map(escapeHtml).join("<span class=\"bd2-adapt__sep\" aria-hidden=\"true\">・</span>");
     const links = (a.links || []).filter((l) => l.url).map((l) =>
       `<a class="bd2-ext" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`).join("");
     return `<li${a.dev ? ' class="is-dev"' : ""}>${a.dev ? '<span class="bd2-adapt__dev">映像化企画中</span>' : ""}<span class="bd2-adapt__title">${escapeHtml(a.title)}</span>` +
-      (meta ? `<span class="bd2-adapt__meta">${meta}</span>` : "") + (links ? `<span class="bd2-adapt__links">${links}</span>` : "") + `</li>`;
+      (meta ? `<span class="bd2-adapt__meta">${meta}</span>` : "") +
+      ((a.notes || []).length ? `<div class="bd2-adapt__notes">${a.notes.map((n) => `<p>${escapeHtml(n)}</p>`).join("")}</div>` : "") +
+      (links ? `<span class="bd2-adapt__links">${links}</span>` : "") + `</li>`;
   }).join("");
 
   // 登場人物

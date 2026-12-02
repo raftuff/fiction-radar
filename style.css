@@ -1557,3 +1557,7 @@ html:has(.header--float) { scroll-padding-top: 72px; }
 .card--v2 .card__summary { font-size: .9rem; line-height: 1.75; margin: 0 0 12px; }
 /* 「詳しく見る」はカード下端で揃える */
 .card--v2 .card__more { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
+/* 作品詳細：映像化の行の補足文、読みどころの段落に添えるリンク */
+.bd2-adapt__notes { flex-basis: 100%; margin: 6px 0 2px; }
+.bd2-adapt__notes p { font-size: .9rem !important; line-height: 1.8 !important; color: #4a4540; margin: 0 0 .6em !important; }
+.bd2-plinks { margin: -.4em 0 1em !important; font-size: .88rem !important; }
