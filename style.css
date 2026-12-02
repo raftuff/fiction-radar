@@ -1561,3 +1561,9 @@ html:has(.header--float) { scroll-padding-top: 72px; }
 .bd2-adapt__notes { flex-basis: 100%; margin: 6px 0 2px; }
 .bd2-adapt__notes p { font-size: .9rem !important; line-height: 1.8 !important; color: #4a4540; margin: 0 0 .6em !important; }
 .bd2-plinks { margin: -.4em 0 1em !important; font-size: .88rem !important; }
+/* 作品詳細：日本語版刊行（版ごとに1行） */
+.bd2-ed { display: block; }
+.bd2-ed + .bd2-ed { margin-top: 4px; }
+.bd2-ed__fmt { display: inline-block; min-width: 4.5em; margin-right: 10px; font-weight: 700; color: var(--ink-soft); }
+.bd2-ed__note { color: var(--ink-soft); font-size: .88em; }
+.bd2-ed__cover { display: inline-block; margin-left: 6px; font-size: .74rem; font-weight: 700; color: var(--accent-2); border: 1px solid rgba(46, 163, 160, .45); border-radius: 4px; padding: 0 5px; vertical-align: 1px; }

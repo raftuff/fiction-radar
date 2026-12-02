@@ -126,6 +126,8 @@ const books = [
 
     relatedBooks: ["侍女の物語", "1984年"],
     links: [{ label: "特集：2026年の海外小説おすすめ10選（第5位で紹介）", url: "best-translated-fiction-2026.html" }],
+    originalYear: "2023年",
+    editionsJa: [{"format": "単行本", "date": "2026年5月", "note": "ハヤカワ・プラス", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用。DETAIL_V2_IDS に入っている作品だけで使う
     detail: {
@@ -167,7 +169,7 @@ const books = [
     country: "アメリカ",
 
     publisherJa: "早川書房",
-    translator: "",
+    translator: "高橋知子",
     publicationDateJa: "",
     formatJa: "文庫",
     translationStatus: "translated",
@@ -205,6 +207,8 @@ const books = [
 
     relatedBooks: ["その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（シリーズ第3作『ハウスメイド3 最後の秘密』を掲載）", url: "translated-fiction-2026.html#b-housemaid-3" }],
+    originalYear: "2022年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2025年8月", "note": "ハヤカワ・ミステリ文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -250,12 +254,12 @@ const books = [
     country: "アメリカ",
 
     publisherJa: "早川書房",
-    translator: "",
+    translator: "友廣純",
     publicationDateJa: "",
     formatJa: "文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784150415198",
     coverJa: "",
     coverOriginal: "assets/covers/where-the-crawdads-sing-original.jpg",
     coverAlt: "『ザリガニの鳴くところ』書影",
@@ -288,6 +292,8 @@ const books = [
 
     relatedBooks: [],
     links: [],
+    originalYear: "2018年",
+    editionsJa: [{"format": "単行本", "date": "2020年3月"}, {"format": "文庫", "date": "2023年12月", "note": "ハヤカワ文庫NV", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -326,18 +332,18 @@ const books = [
     country: "中国",
 
     publisherJa: "早川書房",
-    translator: "",
+    translator: "大森望・光吉さくら・ワン・チャイ（立原透耶 監修）",
     publicationDateJa: "",
     formatJa: "単行本／文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784150124342",
     coverJa: "",
     coverOriginal: "assets/covers/santi-original.jpg",
     coverAlt: "『三体』書影",
     coverJaUrl: "https://www.hayakawa-online.co.jp/img/goods/L/614488.jpg",
     coverOriginalUrl: "",
-    purchaseUrl: "https://www.hayakawa-online.co.jp/shop/g/g0000614488/",
+    purchaseUrl: "https://www.hayakawa-online.co.jp/shop/g/g0000012434/",
 
     genre: ["社会派文学", "ディストピア"],
     mood: ["スケール大", "硬派", "知的興奮"],
@@ -364,6 +370,8 @@ const books = [
 
     relatedBooks: ["1984年"],
     links: [],
+    originalYear: "2008年（初出 2006年、雑誌連載）",
+    editionsJa: [{"format": "単行本", "date": "2019年7月"}, {"format": "文庫", "date": "2024年2月", "note": "ハヤカワ文庫SF", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -429,12 +437,12 @@ const books = [
     country: "カナダ",
 
     publisherJa: "早川書房",
-    translator: "",
+    translator: "斎藤英治",
     publicationDateJa: "",
     formatJa: "文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784151200113",
     coverJa: "",
     coverOriginal: "assets/covers/the-handmaids-tale-original.jpg",
     coverAlt: "『侍女の物語』書影",
@@ -467,6 +475,8 @@ const books = [
 
     relatedBooks: ["1984年", "預言者の歌"],
     links: [],
+    originalYear: "1985年",
+    editionsJa: [{"format": "単行本", "date": "1990年3月", "note": "新潮社"}, {"format": "文庫", "date": "2001年10月", "note": "ハヤカワepi文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -547,12 +557,12 @@ const books = [
     country: "イギリス",
 
     publisherJa: "早川書房",
-    translator: "",
+    translator: "高橋和久（新訳版）",
     publicationDateJa: "",
     formatJa: "文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784151200533",
     coverJa: "",
     coverOriginal: "assets/covers/nineteen-eighty-four-original.jpg",
     coverAlt: "『1984年』書影",
@@ -589,6 +599,8 @@ const books = [
 
     relatedBooks: ["侍女の物語"],
     links: [],
+    originalYear: "1949年",
+    editionsJa: [{"format": "単行本", "date": "1950年", "note": "文藝春秋新社、吉田健一・龍口直太郎訳"}, {"format": "文庫（新訳版）", "date": "2009年7月", "note": "ハヤカワepi文庫、高橋和久訳", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -688,6 +700,8 @@ const books = [
     relatedBooks: ["その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（シリーズ第7部『ミレニアム7 鉤爪に捕らわれた女』文庫版を掲載）", url: "translated-fiction-2026.html#b-millennium-7" }],
     labelJa: "ハヤカワ・ミステリ文庫",
+    originalYear: "2005年",
+    editionsJa: [{"format": "単行本", "date": "2008年12月", "note": "上・下"}, {"format": "文庫", "date": "2011年9月", "note": "ハヤカワ・ミステリ文庫、上・下。書影は電子書籍の上・下合本版のもの", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -753,16 +767,16 @@ const books = [
     country: "フランス",
 
     publisherJa: "文藝春秋",
-    translator: "",
+    translator: "橘明美",
     publicationDateJa: "",
     formatJa: "文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784167901967",
     coverJa: "",
     coverOriginal: "assets/covers/alex-original.jpg",
     coverAlt: "『その女アレックス』書影",
-    coverJaUrl: "https://m.media-amazon.com/images/I/91lnBRpAXXL._SY522_.jpg",
+    coverJaUrl: "https://b-bunshun.ismcdn.jp/mwimgs/b/8/480/img_b8e26d5875c1166c97b21d755089d52310024531.jpg",
     coverOriginalUrl: "",
     purchaseUrl: "https://books.bunshun.jp/ud/book/num/9784167901967",
 
@@ -791,6 +805,8 @@ const books = [
 
     relatedBooks: ["ハウスメイド", "羊たちの沈黙"],
     links: [],
+    originalYear: "2011年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2014年9月", "note": "文春文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -825,12 +841,12 @@ const books = [
     country: "アメリカ",
 
     publisherJa: "新潮社",
-    translator: "",
+    translator: "高見浩（新訳版）",
     publicationDateJa: "",
     formatJa: "文庫",
     translationStatus: "translated",
 
-    isbnJa: "",
+    isbnJa: "9784102167083",
     coverJa: "",
     coverOriginal: "assets/covers/silence-of-the-lambs-original.jpg",
     coverAlt: "『羊たちの沈黙』書影",
@@ -863,6 +879,8 @@ const books = [
 
     relatedBooks: ["その女アレックス"],
     links: [],
+    originalYear: "1988年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "1989年9月", "note": "新潮文庫、菊池光訳"}, {"format": "文庫（新訳版）", "date": "2012年1月", "note": "新潮文庫、高見浩訳、上・下。書影は上巻", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -897,7 +915,7 @@ const books = [
   {
     id: "stone-circle",
     titleJa: "ストーンサークルの殺人",
-    titleOriginal: "",
+    titleOriginal: "The Puppet Show",
     author: "M・W・クレイヴン",
     country: "イギリス",
 
@@ -948,6 +966,8 @@ const books = [
     links: [{ label: "特集：2026年の海外小説カタログ（シリーズ最新刊『ブラッディダイスの殺人』を掲載）", url: "translated-fiction-2026.html#b-the-final-vow" }],
     labelJa: "ハヤカワ・ミステリ文庫",
     isbnJa: "9784151842511",
+    originalYear: "2018年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2020年9月", "note": "ハヤカワ・ミステリ文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -994,7 +1014,7 @@ const books = [
   {
     id: "faceless-killers",
     titleJa: "殺人者の顔",
-    titleOriginal: "",
+    titleOriginal: "Mördare utan ansikte",
     author: "ヘニング・マンケル",
     country: "スウェーデン",
 
@@ -1071,6 +1091,8 @@ const books = [
     links: [],
     labelJa: "創元推理文庫",
     isbnJa: "9784488209025",
+    originalYear: "1991年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2001年1月", "note": "創元推理文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1121,7 +1143,7 @@ const books = [
     id: "wasureta-towa-iwasenai",
     primarySection: "管理人おすすめ",
     titleJa: "忘れたとは言わせない",
-    titleOriginal: "",
+    titleOriginal: "Rotvälta",
     author: "トーヴェ・アルステルダール",
     country: "スウェーデン",
 
@@ -1170,6 +1192,8 @@ const books = [
 
     relatedBooks: ["殺人者の顔", "ミレニアム1 ドラゴン・タトゥーの女"],
     links: [],
+    originalYear: "2020年",
+    editionsJa: [{"format": "単行本", "date": "2022年8月"}, {"format": "文庫", "date": "2023年12月", "note": "角川文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1254,6 +1278,8 @@ const books = [
 
     relatedBooks: ["その女アレックス", "ストーンサークルの殺人"],
     links: [],
+    originalYear: "2023年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2026年3月", "note": "創元推理文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1328,6 +1354,8 @@ const books = [
 
     relatedBooks: [],
     links: [],
+    originalYear: "2020年",
+    editionsJa: [{"format": "単行本", "date": "2023年4月", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1409,6 +1437,8 @@ const books = [
 
     relatedBooks: ["瞬きすら許さない", "ストーンサークルの殺人"],
     links: [],
+    originalYear: "2023年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2026年4月", "note": "創元推理文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1474,6 +1504,8 @@ const books = [
 
     relatedBooks: ["ハウスメイド", "その女アレックス"],
     links: [],
+    originalYear: "2024年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2025年7月", "note": "新潮文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1515,7 +1547,7 @@ const books = [
     publisherJa: "早川書房",
     translator: "加藤かおり",
     publicationDateJa: "",
-    formatJa: "文庫",
+    formatJa: "単行本",
     translationStatus: "translated",
     isbnJa: "9784152100795",
 
@@ -1557,6 +1589,8 @@ const books = [
 
     relatedBooks: ["三体", "侍女の物語"],
     links: [],
+    originalYear: "2020年",
+    editionsJa: [{"format": "単行本", "date": "2022年2月", "cover": true}, {"format": "文庫", "date": "2024年12月", "note": "ハヤカワepi文庫、邦題『異常』"}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1593,7 +1627,7 @@ const books = [
     id: "kokuya-no-hai",
     primarySection: "サスペンス・犯罪小説",
     titleJa: "極夜の灰",
-    titleOriginal: "",
+    titleOriginal: "The Dark That Doesn't Sleep",
     author: "サイモン・モックラー",
     country: "イギリス",
 
@@ -1640,6 +1674,8 @@ const books = [
 
     relatedBooks: ["祖国なき者たちへ", "瞬きすら許さない"],
     links: [],
+    originalYear: "2023年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2024年8月", "note": "創元推理文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1660,7 +1696,7 @@ const books = [
     id: "ansatsu-no-fuyu",
     primarySection: "受賞作",
     titleJa: "暗殺の冬",
-    titleOriginal: "",
+    titleOriginal: "Brinn mig en sol",
     author: "クリストフェル・カールソン",
     country: "スウェーデン",
 
@@ -1707,6 +1743,8 @@ const books = [
 
     relatedBooks: ["殺人者の顔", "ミレニアム1 ドラゴン・タトゥーの女"],
     links: [{ label: "特集：2026年の海外小説おすすめ10選（第1位で紹介）", url: "best-translated-fiction-2026.html" }],
+    originalYear: "2021年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2026年5月", "note": "文春文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1805,6 +1843,8 @@ const books = [
 
     relatedBooks: ["その女アレックス", "ストーンサークルの殺人"],
     links: [],
+    originalYear: "2025年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2026年6月", "note": "ハーパーBOOKS", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1894,6 +1934,8 @@ const books = [
 
     relatedBooks: ["三体", "1984年"],
     links: [],
+    originalYear: "2023年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2024年12月", "note": "ハヤカワ文庫SF", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -1956,6 +1998,8 @@ const books = [
 
     relatedBooks: ["ストーンサークルの殺人", "その女アレックス"],
     links: [{ label: "特集：2026年の海外小説カタログ（同じ著者の新刊『命取りのエピソード』を掲載）", url: "translated-fiction-2026.html#b-a-deadly-episode" }],
+    originalYear: "2025年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2025年9月", "note": "創元推理文庫、上・下。書影は上巻", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -2040,6 +2084,8 @@ const books = [
 
     relatedBooks: ["その女アレックス", "マーブル館殺人事件"],
     links: [],
+    originalYear: "2023年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2024年11月", "note": "集英社文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -2066,7 +2112,7 @@ const books = [
     id: "yoake-madeni-dareka-ga",
     primarySection: "サスペンス・犯罪小説",
     titleJa: "夜明けまでに誰かが",
-    titleOriginal: "",
+    titleOriginal: "Five Survive",
     author: "ホリー・ジャクソン",
     country: "イギリス",
 
@@ -2109,6 +2155,8 @@ const books = [
 
     relatedBooks: ["ハウスメイド", "瞬きすら許さない"],
     links: [],
+    originalYear: "2022年",
+    editionsJa: [{"format": "文庫（日本語版初刊）", "date": "2025年7月", "note": "創元推理文庫", "cover": true}],
 
     // 作品詳細ページ（新デザイン）用
     detail: {
@@ -2970,14 +3018,20 @@ function detailHtmlV2(book) {
   const label = book.labelJa || (dm ? dm[2] : "");
   const pub = book.translationStatus === "translated" && book.publisherJa
     ? escapeHtml(book.publisherJa) + (label ? `（${escapeHtml(label)}）` : "") : "";
+  // 日本語版刊行：editionsJa があれば版ごとに1行（単行本／文庫／新訳版など）。掲載書影の版には「掲載書影」
+  const eds = (book.editionsJa || []).map((e) =>
+    `<span class="bd2-ed"><span class="bd2-ed__fmt">${escapeHtml(e.format)}</span>${escapeHtml(e.date || "")}` +
+    (e.note ? `<span class="bd2-ed__note">（${escapeHtml(e.note)}）</span>` : "") +
+    (e.cover ? `<span class="bd2-ed__cover">掲載書影</span>` : "") + `</span>`).join("");
   const biblioRows = [
     row("原題", book.titleOriginal ? `<span lang="en">${escapeHtml(book.titleOriginal)}</span>` : ""),
+    row("原著刊行年", escapeHtml(book.originalYear || "")),
     row("著者", escapeHtml(book.author || "")),
     row("訳者", escapeHtml(book.translator || "")),
-    row("出版社", pub),
-    row("刊行", escapeHtml(pubDate)),
-    row("形態", escapeHtml(book.formatJa || "")),
-    row("ISBN", escapeHtml(book.isbnJa || "")),
+    row("出版社", eds ? escapeHtml(book.publisherJa || "") : pub),
+    eds ? row("日本語版刊行", eds) : row("刊行", escapeHtml(pubDate)),
+    eds ? "" : row("形態", escapeHtml(book.formatJa || "")),
+    row("ISBN", book.isbnJa ? escapeHtml(book.isbnJa) + (eds ? `<span class="bd2-ed__note">（掲載書影の版）</span>` : "") : ""),
   ].join("");
   const biblio = biblioRows ? `<dl class="bd2-biblio">${biblioRows}</dl>` : "";
 
