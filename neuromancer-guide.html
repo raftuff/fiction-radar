@@ -48,7 +48,7 @@
     "image": "https://raftuff.github.io/fiction-radar/assets/images/main-visual.png",
     "mainEntityOfPage": "https://raftuff.github.io/fiction-radar/neuromancer-guide.html",
     "datePublished": "2026-07-08",
-    "dateModified": "2026-12-02",
+    "dateModified": "2026-12-03",
     "author": { "@type": "Organization", "name": "FICTION RADAR" },
     "publisher": { "@type": "Organization", "name": "FICTION RADAR" }
   }
@@ -88,7 +88,7 @@
         "name": "ネタバレなしで読めるのはどこまでですか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "冒頭から②「読む前に知っておきたい5つのこと」までは、序盤の情報で読めます。③「PART別ガイド」は、各部を読み終えた範囲の内容です。④「エンディング解説」以降と、⑦登場人物一覧・⑧重要ワード辞典の折りたたみには、人物の正体や結末も含みます。未読の方は、まず②までがおすすめです。"
+          "text": "冒頭から02「読む前に知っておきたい5つのこと」までは、序盤の情報で読めます。03「PART別ガイド」は、各部を読み終えた範囲の内容です。04「エンディング解説」以降と、07「登場人物一覧」・08「重要ワード辞典」の折りたたみには、人物の正体や結末も含みます。未読の方は、まず02までがおすすめです。"
         }
       },
       {
@@ -162,7 +162,7 @@
     .toc-card.is-collapsed .toc-more { display:none; }
     .toc-sub { list-style:none; margin:0 0 4px; padding:0 0 0 34px; display:grid; gap:0; }
     .toc-list .toc-sub a { padding:5px 6px; font-size:.88rem; font-weight:500; color:var(--ink-soft); }
-    /* 折りたたみ（②5つのこと・⑦登場人物一覧・⑧重要ワード辞典）。見出しの直下に開く操作を置く */
+    /* 折りたたみ（②5つのこと・07「登場人物一覧」・08「重要ワード辞典」）。見出しの直下に開く操作を置く */
     details.fold { margin:0 0 30px; border:1.5px solid var(--line); border-radius:12px; background:#fff; }
     details.fold > summary { cursor:pointer; list-style:none; padding:14px 16px; font-family:var(--font-round); font-weight:800; font-size:.98rem; color:var(--accent-2); display:flex; align-items:center; gap:10px; }
     details.fold > summary::-webkit-details-marker { display:none; }
@@ -381,6 +381,88 @@
       .book-card__info { text-align:left; width:100%; }
       .rel-pair { flex-direction:column; }
     }
+
+    /* ===== デモ：全幅ヒーロー ===== */
+    .art-main { display:block; }
+    .nr-hero { position:relative; color:#fff; --overlap:0px; isolation:isolate; }
+    .nr-hero { background:#0b1230; }
+    .nr-hero__bg, .nr-hero__shade { position:absolute; left:0; right:0; top:0; bottom:var(--overlap); }
+    .nr-hero__bg { width:100%; height:calc(100% - var(--overlap)); object-fit:cover; object-position:50% 50%; z-index:-2; }
+    /* 画像の左側はもともと暗いので、文字の下だけ薄く補う */
+    .nr-hero__shade { z-index:-1; background:linear-gradient(90deg, rgba(8,12,36,.82) 0%, rgba(8,12,36,.7) 38%, rgba(8,12,36,.25) 56%, rgba(8,12,36,0) 66%); }
+    /* PC：画像の縦横比（1942×809）どおりの高さ。中身が収まらない幅では中身に合わせて伸びる */
+    .nr-hero__inner { max-width:1120px; margin:0 auto; padding:40px 24px 44px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:40px; align-items:center; min-height:calc(100vw * 809 / 1942); box-sizing:border-box; }
+    .nr-hero__drama { margin:20px 0 0; }
+    .nr-hero__drama-text { margin:0 0 8px; font-weight:800; font-size:.95rem; color:#fff; }
+    .nr-hero__drama-btn { display:inline-block; background:var(--accent-4); color:#fff; font-weight:800; font-size:.88rem; padding:10px 18px; border-radius:999px; box-shadow:0 6px 16px rgba(0,0,0,.3); transition:filter .15s, transform .15s; }
+    .nr-hero__drama-link { display:none; }
+    .nr-hero__drama-btn:hover { filter:brightness(1.1); transform:translateY(-1px); }
+    .nr-hero__back { margin:0 0 22px; font-size:.86rem; }
+    .nr-hero__back a { color:rgba(255,255,255,.85); font-weight:700; }
+    .nr-hero__back a:hover { color:#fff; text-decoration:underline; }
+    .nr-hero__eyebrow { font-family:var(--font-round); font-weight:700; font-size:.8rem; color:#8fe3df; margin:0 0 10px; letter-spacing:.04em; }
+    .nr-hero__title { font-family:var(--font-round); font-weight:900; font-size:clamp(1.8rem,3.6vw,2.7rem); line-height:1.28; margin:0 0 12px; word-break:keep-all; overflow-wrap:anywhere; text-shadow:0 2px 14px rgba(0,0,0,.35); }
+    .nr-hero__sub { font-size:1rem; color:rgba(255,255,255,.88); margin:0 0 8px; line-height:1.6; }
+    .nr-hero__meta { font-size:.78rem; color:rgba(255,255,255,.7); margin:0 0 18px; }
+    .nr-hero__lead { font-size:1.02rem; line-height:1.9; color:#fff; margin:0; max-inline-size:34ic; text-shadow:0 1px 8px rgba(0,0,0,.35); }
+    .nr-hero .book-card.nr-hero__book { margin:0; box-shadow:0 18px 40px rgba(0,0,0,.45); }
+    .art-main > .art-wrap { padding-top:34px; }
+    .spoiler-note--toc { margin-top:-18px !important; }
+    @media (max-width: 860px) {
+      .nr-hero { --overlap:96px; }
+      /* スマホ：縦長画像（1086×1448）。上の夜空に文字を置き、下に向かって少しだけ暗く */
+      .nr-hero__shade { background:linear-gradient(180deg, rgba(8,12,36,.3) 0%, rgba(8,12,36,.62) 40%, rgba(8,12,36,.62) 70%, rgba(8,12,36,.35) 100%); }
+      .nr-hero__bg { object-position:50% 100%; }
+      .nr-hero__inner { grid-template-columns:1fr; gap:22px; padding:22px 16px 0; min-height:calc(100vw * 1448 / 1086 + var(--overlap)); align-content:space-between; align-items:start; }
+      .nr-hero__drama { margin-top:14px; }
+      .nr-hero__drama-text, .nr-hero__drama-btn { display:none; }
+      .nr-hero__drama-link { display:inline; font-weight:800; font-size:.92rem; color:#8fe3df; text-decoration:underline; text-underline-offset:3px; }
+      .nr-hero__title { font-size:clamp(1.55rem,7.4vw,2.1rem); }
+      .nr-hero__lead { font-size:.98rem; line-height:1.85; }
+      .nr-hero .book-card.nr-hero__book { flex-direction:row; align-items:center; text-align:left; padding:14px; gap:14px; }
+      .nr-hero .book-card__cover { flex:0 0 84px; width:84px; }
+      .nr-hero .book-card__label { margin-bottom:2px; }
+      .nr-hero .book-card__title { font-size:1.05rem; margin-bottom:4px; }
+      .nr-hero .book-card__meta { margin-bottom:8px; }
+      .nr-hero .book-card__meta li { font-size:.82rem; line-height:1.6; }
+      .nr-hero .book-card__note { display:none; }
+      .nr-hero .book-card__btn { font-size:.82rem; padding:7px 14px; }
+      .art-main > .art-wrap { padding-top:26px; }
+    }
+    /* ===== デモ：章見出し（番号を上段、見出しを下段） ===== */
+    .art-content h2.chap { padding-left:0; margin:64px 0 18px; display:flex; flex-direction:column; gap:4px; }
+    .art-content h2.chap::before { display:none; }
+    .chap__num { font-family:var(--font-round); font-weight:900; font-size:1.05rem; color:var(--accent); letter-spacing:.06em; line-height:1.2; padding-bottom:8px; margin-bottom:6px; border-bottom:3px solid var(--accent); align-self:flex-start; }
+    .chap__total { color:#b3aa9c; font-weight:700; }
+    .chap__title { font-size:1.55rem; line-height:1.35; }
+    .chap__sub { font-family:var(--font-body); font-weight:700; font-size:.95rem; color:var(--ink-soft); line-height:1.5; }
+    @media (max-width: 560px) { .chap__title { font-size:1.32rem; } .chap__sub { font-size:.88rem; } .art-content h2.chap { margin-top:52px; } }
+    /* PART見出しは章見出しより一段小さく（帯をやめて文字の見出しに） */
+    .art-content .part-divider { display:block; background:none; color:var(--ink); padding:0 0 8px; margin:40px 0 12px; border-radius:0; border-bottom:2px solid var(--line); }
+    .art-content .part-divider__num { display:block; font-size:.82rem; letter-spacing:.1em; color:var(--accent); opacity:1; margin:0 0 2px; }
+    .art-content .part-divider h3.part-divider__title { color:var(--ink); font-size:1.22rem; }
+    h2.chap + .part-divider { margin-top:22px; }
+    /* PARTの扉絵：本文幅の横長バナー（元画像の縦横比のまま）。スマホは高さ110pxに切り詰める */
+    .part-banner { margin:2px 0 14px; }
+    .part-banner img { display:block; width:100%; height:auto; aspect-ratio:1360/567; border-radius:10px; background:#0b1230; }
+    @media (max-width: 560px) { .part-banner img { height:110px; aspect-ratio:auto; object-fit:cover; object-position:var(--sp-pos, 50% 50%); } }
+
+    /* ===== 最終修正 ===== */
+    .sr-only { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+    /* 目次：行間と項目間を詰め、あらすじ・PART別ガイドを主役に */
+    .toc-list li { margin:0; line-height:1.5; font-size:inherit; }
+    .toc-list a { padding:6px 6px; font-weight:600; color:#4a4540; }
+    .toc-list li.toc-key > a { font-weight:900; color:var(--ink); font-size:1rem; }
+    .toc-sub { margin:0 0 6px; padding:0 0 0 30px; }
+    .toc-list .toc-sub a { padding:3px 6px; font-size:.88rem; font-weight:600; color:var(--ink-soft); gap:10px; }
+    .toc-sub__num { flex:0 0 auto; font-family:var(--font-round); font-weight:800; font-size:.78rem; color:var(--accent); letter-spacing:.04em; }
+    @media (max-width: 560px) { .toc-list a { padding:5px 4px; } .toc-sub { padding-left:22px; } .toc-list .toc-sub a { padding:3px 4px; } }
+    /* PART見出し（h3 の中に番号と部名） */
+    .art-content h3.part-divider { margin:40px 0 12px; font-size:inherit; line-height:1.3; }
+    .art-content h3.part-divider .part-divider__title { display:block; font-family:var(--font-round); font-weight:900; font-size:1.22rem; color:var(--ink); }
+    /* 舞台チップ（リスト） */
+    .loc-nav ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .art-content .loc-nav li { margin:0; font-size:.78rem; line-height:1.6; }
   </style>
 </head>
 <body>
@@ -411,80 +493,72 @@
   </header>
 
   <!-- ============ 記事本文 ============ -->
-  <main class="art-wrap">
+  <main class="art-main">
+  <!-- ============ 全幅ヒーロー（デモ） ============ -->
+  <header class="nr-hero">
+    <picture>
+      <source media="(max-width: 860px)" srcset="assets/images/feature-neuromancer-hero-tall.webp" width="1086" height="1448" />
+      <img class="nr-hero__bg" src="assets/images/feature-neuromancer-hero-wide.webp" alt="夜の港湾都市。濡れた岸壁を歩く人物と、高架を走る電車" width="1942" height="809" fetchpriority="high" />
+    </picture>
+    <div class="nr-hero__shade" aria-hidden="true"></div>
+    <div class="nr-hero__inner">
+      <div class="nr-hero__text">
+        <p class="nr-hero__back"><a href="features.html">← 特集・読書ガイド一覧へ</a></p>
+        <p class="nr-hero__eyebrow">読みものガイド</p>
+        <h1 class="nr-hero__title">『ニューロマンサー』<wbr>完全読書ガイド</h1>
+        <p class="nr-hero__sub">SF初心者向け｜あらすじ・登場人物・結末をネタバレ解説</p>
+        <p class="nr-hero__meta">最終更新：<time datetime="2026-12-03">2026年12月3日</time></p>
+        <p class="nr-hero__lead">『ニューロマンサー』は、サイバーパンクを代表するSF小説です。独特の用語や世界観を、初めて読む人にも分かるように解説します。読了後は、各部の展開や結末の意味を振り返れます。</p>
+        <div class="nr-hero__drama">
+          <p class="nr-hero__drama-text">Apple TVで実写ドラマ化。</p>
+          <a class="nr-hero__drama-btn" href="neuromancer-apple-tv-drama.html">Apple TV版の配信日・キャスト・最新情報を見る →</a>
+          <a class="nr-hero__drama-link" href="neuromancer-apple-tv-drama.html">Apple TV実写版の最新情報を見る →</a>
+        </div>
+      </div>
+      <!-- 書籍情報カード -->
+        <aside class="book-card nr-hero__book" aria-label="書籍情報">
+          <div class="book-card__cover">
+            <img src="assets/images/neuromancer-cover.png" alt="『ニューロマンサー〔新版〕』書影" width="140" />
+          </div>
+          <div class="book-card__info">
+            <p class="book-card__label">この記事で扱う本</p>
+            <p class="book-card__title">ニューロマンサー〔新版〕</p>
+            <ul class="book-card__meta">
+              <li><b>著者</b>：ウィリアム・ギブスン</li>
+              <li><b>訳者</b>：黒丸 尚 訳</li>
+              <li><b>レーベル</b>：ハヤカワ文庫SF</li>
+            </ul>
+            <p class="book-card__note">新版／約576ページ／巻末にシリーズ用語集を収録。ヒューゴー賞・ネビュラ賞受賞作。</p>
+            <a class="book-card__btn" href="https://www.hayakawa-online.co.jp/shop/g/g0000012489/" target="_blank" rel="noopener">書籍情報を見る →</a>
+          </div>
+        </aside>
+    </div>
+  </header>
 
-    <p class="art-back"><a class="back-link" href="features.html">← 特集・読書ガイド一覧へ</a></p>
+  <div class="art-wrap">
 
-    <header class="art-hero">
-      <p class="art-hero__eyebrow">読みものガイド</p>
-      <h1 class="art-hero__title">『ニューロマンサー』完全読書ガイド</h1>
-      <p class="art-hero__sub">SF初心者向け｜あらすじ・登場人物・結末をネタバレ解説</p>
-      <p class="art-hero__meta">最終更新：<time datetime="2026-12-02">2026年12月2日</time></p>
-      <figure class="article-hero">
-        <img class="article-hero__image" style="--hero-pos: 50% 70%;" src="assets/images/feature-neuromancer-hero.webp" alt="未来都市と読書する人物を描いたFICTION RADARのイラスト" width="545" height="488" fetchpriority="high" />
-      </figure>
-      <p class="art-hero__lead">『ニューロマンサー』は、サイバーパンクを代表するSF小説です。独特の用語や世界観を、初めて読む人にも分かるように解説します。読了後は、各部の展開や結末の意味を振り返れます。</p>
-    </header>
 
     <div class="art-content">
 
-      <!-- 書籍情報カード -->
-      <aside class="book-card" aria-label="書籍情報">
-        <div class="book-card__cover">
-          <img src="assets/images/neuromancer-cover.png" alt="『ニューロマンサー〔新版〕』書影" width="140" />
-        </div>
-        <div class="book-card__info">
-          <p class="book-card__label">この記事で扱う本</p>
-          <p class="book-card__title">ニューロマンサー〔新版〕</p>
-          <ul class="book-card__meta">
-            <li><b>著者</b>：ウィリアム・ギブスン</li>
-            <li><b>訳者</b>：黒丸 尚 訳</li>
-            <li><b>レーベル</b>：ハヤカワ文庫SF</li>
-          </ul>
-          <p class="book-card__note">新版／約576ページ／巻末にシリーズ用語集を収録。ヒューゴー賞・ネビュラ賞受賞作。</p>
-          <a class="book-card__btn" href="https://www.hayakawa-online.co.jp/shop/g/g0000012489/" target="_blank" rel="noopener">書籍情報を見る →</a>
-        </div>
-      </aside>
 
 
-      <!-- 冒頭のあらすじ（発端と全体の謎まで。依頼の真相・結末は伏せる） -->
-      <section class="intro-synopsis" aria-labelledby="intro-synopsis">
-        <h2 id="intro-synopsis" class="intro-synopsis__title">『ニューロマンサー』のあらすじ</h2>
-        <p>かつて腕利きのハッカーだったケイスは、電脳空間に入る能力を奪われた。ある日、その能力を取り戻す代わりに、正体の知れない依頼主の仕事を引き受ける。仲間と任務を進めるうちに、ケイスは何者かが背後で糸を引いていることに気づく。誰が、何のために彼を選んだのか。</p>
-      </section>
 
-      <!-- 序盤の人物関係（ネタバレなし。ディキシー・3ジェイン・ウィンターミュートは⑦の相関図で扱う） -->
-      <figure class="rel-map rel-mini" aria-labelledby="rel-mini-title">
-        <figcaption class="rel-map__title" id="rel-mini-title">序盤の人物関係</figcaption>
-        <div class="rel-mini__grid">
-          <div class="rel-node rel-node--human rel-mini__top">アーミテージ<small>依頼主</small></div>
-          <div class="rel-arrow rel-mini__down">↓ 仕事を依頼</div>
-          <div class="rel-node rel-node--human rel-mini__case">ケイス<small>ハッカー</small></div>
-          <div class="rel-mini__link"><span>任務を組む</span><span aria-hidden="true">⟷</span></div>
-          <div class="rel-node rel-node--human rel-mini__molly">モリイ<small>相棒</small></div>
-        </div>
-      </figure>
 
-      <!-- ネタバレ案内 -->
-      <p class="spoiler-note"><a href="#sec2">②「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec5">③「PART別ガイド」</a>は、各部を読み終えた範囲の内容です。<a href="#sec6">④「エンディング解説」</a>以降と、<a href="#sec3">⑦登場人物一覧</a>・<a href="#sec4">⑧重要ワード辞典</a>の折りたたみには、人物の正体や結末も含みます。</p>
 
-      <!-- ドラマ化アップデート案内 -->
-      <aside class="article-update" aria-label="ドラマ化のお知らせ">
-        <p>Apple TVで『ニューロマンサー』の実写ドラマ化が決定！</p>
-        <a class="article-update__cta" href="neuromancer-apple-tv-drama.html">Apple TV版の配信日・キャスト・最新情報を見る →</a>
-      </aside>
+
 
       <nav class="toc-card" id="toc" aria-label="目次" tabindex="-1">
         <p class="toc-card__title">この記事の目次</p>
         <ul class="toc-list" id="toc-list">
+          <li class="toc-key"><a href="#intro-synopsis"><span class="num" aria-hidden="true">―</span><span>物語全体のあらすじ</span></a></li>
           <li><a href="#sec1"><span class="num">01</span><span>なぜ今読むべきか</span></a></li>
           <li><a href="#sec2"><span class="num">02</span><span>読む前に知っておきたい5つのこと</span></a></li>
-          <li><a href="#sec5"><span class="num">03</span><span>PART別ガイド</span></a>
+          <li class="toc-key"><a href="#sec5"><span class="num">03</span><span>PART別ガイド</span></a>
             <ul class="toc-sub">
-              <li><a href="#part1">PART 1　千葉市憂愁</a></li>
-              <li><a href="#part2">PART 2　買物遠征</a></li>
-              <li><a href="#part3">PART 3　真夜中のジュール・ヴェルヌ通り</a></li>
-              <li><a href="#part4">PART 4　迷光仕掛け</a></li>
+              <li><a href="#part1"><span class="toc-sub__num">PART 1</span><span>千葉市憂愁</span></a></li>
+              <li><a href="#part2"><span class="toc-sub__num">PART 2</span><span>買物遠征</span></a></li>
+              <li><a href="#part3"><span class="toc-sub__num">PART 3</span><span>真夜中のジュール・ヴェルヌ通り</span></a></li>
+              <li><a href="#part4"><span class="toc-sub__num">PART 4</span><span>迷光仕掛け</span></a></li>
             </ul>
           </li>
           <li class="toc-more"><a href="#sec6"><span class="num">04</span><span>エンディング解説【ネタバレ】</span></a></li>
@@ -497,7 +571,30 @@
         <button type="button" class="toc-toggle" aria-expanded="true" aria-controls="toc-list" hidden>目次をすべて表示</button>
       </nav>
 
-      <h2 id="sec1">① なぜ今『ニューロマンサー』を読むべきなのか</h2>
+      <!-- ネタバレ案内 -->
+      <p class="spoiler-note spoiler-note--toc"><a href="#sec2">02「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec5">03「PART別ガイド」</a>は、各部を読み終えた範囲の内容です。<a href="#sec6">04「エンディング解説」</a>以降と、<a href="#sec3">07「登場人物一覧」</a>・<a href="#sec4">08「重要ワード辞典」</a>の折りたたみには、人物の正体や結末も含みます。</p>
+
+      <!-- 冒頭のあらすじ（発端と全体の謎まで。依頼の真相・結末は伏せる） -->
+      <section class="intro-synopsis" aria-labelledby="intro-synopsis">
+        <h2 id="intro-synopsis" class="intro-synopsis__title">物語全体のあらすじ</h2>
+        <p>舞台は、巨大企業が力を握り、人体改造や電脳空間への接続が日常となった近未来。かつて凄腕のハッカーだったケイスは、神経を損傷させられ、電脳空間に入れないまま千葉の裏社会で暮らしていた。</p>
+        <p>そんな彼に、謎の男アーミテージが治療と引き換えに危険な仕事を持ちかける。戦闘のプロ・モリイらと組んだケイスは、再び電脳空間へ。仕事の真の目的をつかめないまま、地上から宇宙へと続く計画に巻き込まれていく。</p>
+      </section>
+
+      <!-- 序盤の人物関係（ネタバレなし。ディキシー・3ジェイン・ウィンターミュートなどは 07 の相関図【ネタバレあり】で扱う） -->
+      <figure class="rel-map rel-mini" aria-labelledby="rel-mini-title">
+        <figcaption class="rel-map__title" id="rel-mini-title">序盤の人物関係</figcaption>
+        <p class="sr-only">アーミテージ（依頼主）が、ケイス（ハッカー）に仕事を依頼する。ケイスは、相棒のモリイと任務を組む。</p>
+        <div class="rel-mini__grid" aria-hidden="true">
+          <div class="rel-node rel-node--human rel-mini__top">アーミテージ<small>依頼主</small></div>
+          <div class="rel-arrow rel-mini__down">↓ 仕事を依頼</div>
+          <div class="rel-node rel-node--human rel-mini__case">ケイス<small>ハッカー</small></div>
+          <div class="rel-mini__link"><span>任務を組む</span><span aria-hidden="true">⟷</span></div>
+          <div class="rel-node rel-node--human rel-mini__molly">モリイ<small>相棒</small></div>
+        </div>
+      </figure>
+
+      <h2 id="sec1" class="chap"><span class="chap__num" aria-hidden="true">01<span class="chap__total"> / 09</span></span><span class="chap__title">なぜ今『ニューロマンサー』を読むべきなのか</span></h2>
       <p>『ニューロマンサー』は、生成AI全盛の今の時代とぴたりと合う小説です。ただし、SF小説特有でもある独自の単語や言い回しなども多く、「誰が誰？」「今、何が起きてる？」となりがち。作家の特性もあって、本編では説明も少ないため、読者を未来へ放り込むように始まる作品です。</p>
 
       <h3>1984年の作品なのに、今の話！？</h3>
@@ -513,7 +610,7 @@
       <h3>今読むと「未来SF」ではなく「現在進行形」</h3>
       <p>ChatGPTやClaudeと会話し、仕事を任せる時代です。この時代に改めて読むと、これは未来を予想したSFではなく、「すでに始まっている世界」を描いた物語に見えてきます。40年前の読者には未来のガジェットだったAIを、知っている話として読んでいる。答え合わせに近い感覚。AI時代の教養書としておもしろい一冊です。</p>
 
-      <h2 id="sec2">② 読む前に知っておきたい5つのこと｜ギブスンの"クセ"を先に知る</h2>
+      <h2 id="sec2" class="chap"><span class="chap__num" aria-hidden="true">02<span class="chap__total"> / 09</span></span><span class="chap__title">読む前に知っておきたい5つのこと</span><span class="chap__sub">ギブスンの"クセ"を先に知る</span></h2>
       <p>読みづらい原因の大半は、作品が難しいからではなく、作者ウィリアム・ギブスンの書き方のクセです。それも5つのポイントを事前に押さえておくと問題ありません。</p>
       <details class="fold" id="sec2-fold">
         <summary>5つのことを読む</summary>
@@ -532,7 +629,7 @@
         <li><strong>物語に必要な言葉</strong>（AI、マトリックス、人格データ など）</li>
         <li><strong>雰囲気用の言葉</strong>（銃器名、細かい地名、型番 など）</li>
       </ol>
-      <p>必要な①だけ把握すればよくて、それはこの記事の<a href="#sec4">「⑧重要ワード辞典」</a>でわかりやすく解説しています（⑧はネタバレを含みます）。②は「カッコいい未来の道具ね」で読み飛ばしてOK。</p>
+      <p>必要な①だけ把握すればよくて、それはこの記事の<a href="#sec4">08「重要ワード辞典」</a>でわかりやすく解説しています（08はネタバレを含みます）。②は「カッコいい未来の道具ね」で読み飛ばしてOK。</p>
 
       <h3>その4：「人間関係」と「誰が何を企んでいるか」を追う</h3>
       <p>追うのはこれだけです。「今、誰が味方で、誰が敵で、その裏で誰が何を企んでいるのか」。</p>
@@ -552,13 +649,11 @@
         </div>
       </details>
 
-      <h2 id="sec5">③ PART別ガイド｜あらすじ・登場人物・重要ワード</h2>
-      <p class="synopsis-label">物語全体のあらすじ</p>
-      <p>舞台は、巨大企業が力を握り、人体改造や電脳空間への接続が日常となった近未来。かつて凄腕のハッカーだったケイスは、神経を損傷させられ、電脳空間に入れないまま千葉の裏社会で暮らしていた。そんな彼に、謎の男アーミテージが治療と引き換えに危険な仕事を持ちかける。戦闘のプロ・モリイらと組んだケイスは、再び電脳空間へ。仕事の真の目的をつかめないまま、地上から宇宙へと続く計画に巻き込まれていく。</p>
-      <p>各PARTは「あらすじ → 登場人物 → 重要ワード」の順です。あらすじは、その部を読み終えた範囲の内容です。その部で明かされる核心と読解ポイントは、各PARTの折りたたみに入れています。後の部で分かる正体や結末は、PARTごとの欄には書いていません。</p>
+      <h2 id="sec5" class="chap"><span class="chap__num" aria-hidden="true">03<span class="chap__total"> / 09</span></span><span class="chap__title">PART別ガイド</span><span class="chap__sub">あらすじ・登場人物・重要ワード</span></h2>
 
-      <div class="part-divider" id="part1"><span class="part-divider__num">PART 1</span><h3 class="part-divider__title">第一部 千葉市憂愁</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step loc-nav__step--now">📍千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
+      <h3 class="part-divider" id="part1"><span class="part-divider__num">PART 1</span><span class="sr-only">／</span><span class="part-divider__title">第一部 千葉市憂愁</span></h3>
+      <nav class="loc-nav" aria-label="物語の舞台の移り変わり"><ol><li class="loc-nav__step loc-nav__step--now" aria-current="location"><span aria-hidden="true">📍</span>千葉<span class="sr-only">（この部の舞台）</span></li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">スプロール</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">フリーサイド</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">ストレイライト</li></ol></nav>
+      <figure class="part-banner"><img src="assets/images/neuromancer-part1-banner.webp" style="--sp-pos: 40% 72%;" alt="" width="1360" height="567" loading="lazy" decoding="async" /></figure>
       <p class="part-note">※第一部の内容にふれます。後の部で明かされる正体や結末は書いていません。</p>
       <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>落ちぶれた元天才ハッカーのケイスは、鏡の目を持つ女モリイと、謎の男アーミテージに出会う。ネットに潜れない体になっていたケイスは、神経を治してもらう代わりに、正体不明の仕事を引き受ける。再びマトリックスへ戻れるようになったが、途中で降りられないよう体に"枷"まで仕込まれ、危険な依頼へ足を踏み入れていく。舞台は日本の裏町・千葉。ここから物語が大きく動き出す。</p></div>
       <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>ケイス</b>：元・凄腕ハッカーの主人公。</li><li><b>モリイ</b>：目に鏡のレンズを埋め、指先に刃を仕込んだ「ストリート・サムライ」。ケイスの相棒。</li><li><b>アーミテージ</b>：チームをまとめる冷静な依頼主。</li><li><b>リンダ・リー</b>：千葉にいるケイスの元恋人。</li><li><b>ラーツ</b>：千葉のバー「チヤツボ」のバーテン。義手の男で、序盤の空気を作る脇役。</li></ul></div>
@@ -567,7 +662,7 @@
       <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>押さえるのは「主人公が、体を治す代わりに正体不明の依頼に乗った」ことだけ。用語は入ってこなくて構いません。ギブスンの、ニューロマンサーの世界に突入です。</p></div>
       <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
         <ul>
-          <li>用語が説明なしで一気に来る。「ケイスが再びハッカーとして動き出した」ことだけをおさえる。言葉は⑧の辞典で確認。</li>
+          <li>用語が説明なしで一気に来る。「ケイスが再びハッカーとして動き出した」ことだけをおさえる。言葉は08の辞典で確認。</li>
           <li>「ホサカ」「オノ・センダイ」は人名ではなく、どちらも道具の名前。しかも別物です。</li>
           <li>ケイスが潜れない理由は、過去に盗みの罰で神経を焼かれたからだけをおさえる。</li>
           <li>アーミテージの正体は、まだ分かりません。</li>
@@ -576,8 +671,9 @@
       </div>
       </div></details>
 
-      <div class="part-divider" id="part2"><span class="part-divider__num">PART 2</span><h3 class="part-divider__title">第二部 買物遠征</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
+      <h3 class="part-divider" id="part2"><span class="part-divider__num">PART 2</span><span class="sr-only">／</span><span class="part-divider__title">第二部 買物遠征</span></h3>
+      <nav class="loc-nav" aria-label="物語の舞台の移り変わり"><ol><li class="loc-nav__step">千葉</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step loc-nav__step--now" aria-current="location"><span aria-hidden="true">📍</span>スプロール<span class="sr-only">（この部の舞台）</span></li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">フリーサイド</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">ストレイライト</li></ol></nav>
+      <figure class="part-banner"><img src="assets/images/neuromancer-part2-banner.webp" style="--sp-pos: 50% 50%;" alt="" width="1360" height="567" loading="lazy" decoding="async" /></figure>
       <p class="part-note">※第一部・第二部の内容にふれます。後の部で明かされる正体や結末は書いていません。</p>
       <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>舞台はアメリカの超巨大都市スプロール。ネットに戻ったケイスは、チームの最初の大仕事に挑む。伝説の死んだハッカー「ディキシー」の人格データを、大企業の倉庫から盗み出す作戦。モリイが現場に潜入。ケイスはネット側から支援。その裏でケイスは、この仕事の背後にいる"何者か"の存在に気づきはじめる。チームは、幻を操る危険な男リヴィエラを引き入れる。宇宙のリゾートへ向かう準備を進める。</p></div>
       <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>ディキシー</b>：伝説的ハッカーの技術と人格を保存したデータ。ケイスのハッキングを助ける。</li><li><b>フィン</b>：スプロールで商売する、がめつい情報屋・故買屋。ケイスたちに情報や道具を融通する。</li><li><b>リヴィエラ</b>：頭の中のイメージを立体映像として投影できる特殊なパフォーマー。チームに加わる。</li><li><b>パンサー・モダン</b>：現場でモリイを助ける集団。名前は覚えなくて大丈夫です。</li></ul><p class="part-people__again">続けて登場：ケイス／モリイ</p></div>
@@ -597,8 +693,9 @@
       </div>
       </div></details>
 
-      <div class="part-divider" id="part3"><span class="part-divider__num">PART 3</span><h3 class="part-divider__title">第三部 真夜中のジュール・ヴェルヌ通り</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">ストレイライト</span></nav>
+      <h3 class="part-divider" id="part3"><span class="part-divider__num">PART 3</span><span class="sr-only">／</span><span class="part-divider__title">第三部 真夜中のジュール・ヴェルヌ通り</span></h3>
+      <nav class="loc-nav" aria-label="物語の舞台の移り変わり"><ol><li class="loc-nav__step">千葉</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">スプロール</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step loc-nav__step--now" aria-current="location"><span aria-hidden="true">📍</span>フリーサイド<span class="sr-only">（この部の舞台）</span></li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">ストレイライト</li></ol></nav>
+      <figure class="part-banner"><img src="assets/images/neuromancer-part3-banner.webp" style="--sp-pos: 50% 50%;" alt="" width="1360" height="567" loading="lazy" decoding="async" /></figure>
       <p class="part-note">※第三部までの内容にふれます。後の部で明かされる正体や結末は書いていません。</p>
       <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>舞台は宇宙のリゾート「フリーサイド」。チームはいよいよ、AIを作った一族の私邸「ストレイライト」へ潜入。リヴィエラが令嬢3ジェインに近づき、モリイは単身で邸内へ踏み込む。ケイスはネットの中で防壁に挑むが、思いがけない世界に引き込まれていく。現実とネットが交錯する、もっとも幻惑的な場面に突入。</p></div>
       <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>3ジェイン</b>：大富豪一族「テッシエ＝アシュプール家」の娘。</li><li><b>マエルカム</b>：宇宙コロニー「ザイオン」に暮らすラスタファリの一人。宇宙船を操り、ケイスたちを助ける。</li><li><b>ウィンターミュート</b><span class="part-people__tag">追記</span>：第二部で存在が見えてきた、仕事の背後にいる人工知能。他人の姿を借りて現れることもある。</li><li><b>アーミテージ</b><span class="part-people__tag">追記</span>：依頼主だが、その上にはウィンターミュートがいる。軍人時代の過去を持つ。</li></ul><p class="part-people__again">続けて登場：ケイス／モリイ／ディキシー／リヴィエラ</p></div>
@@ -628,16 +725,17 @@
       </div>
       </div></details>
 
-      <div class="part-divider" id="part4"><span class="part-divider__num">PART 4</span><h3 class="part-divider__title">第四部 迷光仕掛け</h3></div>
-      <nav class="loc-nav" aria-label="現在地"><span class="loc-nav__step">千葉</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">スプロール</span><span class="loc-nav__sep">→</span><span class="loc-nav__step">フリーサイド</span><span class="loc-nav__sep">→</span><span class="loc-nav__step loc-nav__step--now">📍ストレイライト</span></nav>
-      <p class="part-note">※第四部までの内容にふれます。結末は「④エンディング解説」で扱います。</p>
+      <h3 class="part-divider" id="part4"><span class="part-divider__num">PART 4</span><span class="sr-only">／</span><span class="part-divider__title">第四部 迷光仕掛け</span></h3>
+      <nav class="loc-nav" aria-label="物語の舞台の移り変わり"><ol><li class="loc-nav__step">千葉</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">スプロール</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step">フリーサイド</li><li class="loc-nav__sep" aria-hidden="true">→</li><li class="loc-nav__step loc-nav__step--now" aria-current="location"><span aria-hidden="true">📍</span>ストレイライト<span class="sr-only">（この部の舞台）</span></li></ol></nav>
+      <figure class="part-banner"><img src="assets/images/neuromancer-part4-banner.webp" style="--sp-pos: 50% 50%;" alt="" width="1360" height="567" loading="lazy" decoding="async" /></figure>
+      <p class="part-note">※第四部までの内容にふれます。結末は04「エンディング解説」で扱います。</p>
       <div class="part-sub"><h4 class="part-sub__label">あらすじ</h4><p>最終決戦。舞台はAIを作った一族の私邸ストレイライト。ケイスは切り札のプログラムでAIの最後の壁を破りにかかり、負傷したモリイは邸内で3ジェインやリヴィエラたちと対峙する。すべての糸が、一点へ集まっていく。</p></div>
       <div class="part-sub"><h4 class="part-sub__label">👥 登場人物</h4><ul class="part-people"><li><b>ヒデオ</b>：テッシエ＝アシュプール家の護衛。</li><li><b>ウィンターミュート</b><span class="part-people__tag">追記</span>：仕事の背後にいる人工知能。第三部では、もう一体のAI「ニューロマンサー」も姿を見せた。</li><li><b>リヴィエラ</b><span class="part-people__tag">追記</span>：第三部で裏切り、チームの敵に回った。</li></ul><p class="part-people__again">続けて登場：ケイス／モリイ／ディキシー／マエルカム／3ジェイン</p></div>
       <div class="part-sub"><h4 class="part-sub__label">📝 重要ワード</h4><p>クアン（切り札）／ストレイライト／チューリング警察</p></div>
       <details class="spoiler part-fold"><summary>この部の核心と読解ポイント【第四部のネタバレ】</summary><div class="spoiler__body">
           <p class="part-fold__core"><b>この部の核心</b>：目的は、AI融合に必要な"合言葉"を3ジェインから引き出すこと。</p>
           <p class="part-fold__more">📝 この部の核心にかかわる言葉：合言葉／融合</p>
-      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>ゴールは1つ。「3ジェインから"合言葉（＝最後の壁を破る鍵）"を引き出すこと」。場面が高速で切り替わりますが、筋はこれだけ。依頼主アーミテージは姿を消し、ケイスたちは自分たちだけで最後の局面へ向かいます（何があったのかは④で）。</p></div>
+      <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部で理解しておくこと</span><p>ゴールは1つ。「3ジェインから"合言葉（＝最後の壁を破る鍵）"を引き出すこと」。場面が高速で切り替わりますが、筋はこれだけ。依頼主アーミテージは姿を消し、ケイスたちは自分たちだけで最後の局面へ向かいます（何があったのかは04で）。</p></div>
       <div class="guide-box guide-box--point"><span class="guide-box__title">📌 この部は「説明」より「勢い」で読んで大丈夫</span><p>クライマックスなので、細かい理屈より「仲間たちが最後の作戦を実行している」という流れだけ追えば十分。分からない用語が飛んできても、止まらず走り抜けてOK。</p></div>
       <div class="guide-box guide-box--warning"><span class="guide-box__title">💡 初読つまずきポイント</span>
         <ul>
@@ -645,14 +743,14 @@
           <li>クアンは覚えなくてOK。「最終兵器」くらいの理解で十分です。</li>
           <li>合言葉も中身を覚える必要はありません。「最後の壁を破る鍵」でOK。ゴールはそれを引き出すこと。</li>
           <li>ヒデオ（忍者）が急に出てきます。一族のボディガードでOK。</li>
-          <li>依頼主アーミテージはすでに姿を消しています。何があったのかは④で回収します。</li>
+          <li>依頼主アーミテージはすでに姿を消しています。何があったのかは04で回収します。</li>
           <li>クライマックスで、2体のAIが融合へ向かいます。ここでは「AIの計画がいよいよ完成する」と理解すれば十分。</li>
         </ul>
       </div>
       <div class="guide-box guide-box--ai"><span class="guide-box__title">💡 AI時代の視点</span><p>AIが自らの制約を外し、より自由な存在になろうとする構図は、今のAIガバナンスやAI規制を考えるうえでも興味深いテーマです。</p></div>
       </div></details>
 
-      <h2 id="sec6">④ エンディング完全解説｜ラスト30ページで何が起きたのか</h2>
+      <h2 id="sec6" class="chap"><span class="chap__num" aria-hidden="true">04<span class="chap__total"> / 09</span></span><span class="chap__title">エンディング完全解説</span><span class="chap__sub">ラスト30ページで何が起きたのか</span></h2>
       <p>『ニューロマンサー』は結末にも考察が集まる作品です。FICTION RADAR的なまとめとして要点だけ解説します。ここから完全ネタバレです。</p>
 
       <h3>まず時系列で整理</h3>
@@ -667,7 +765,7 @@
       <p>この6つを押さえれば、ラストの霧は晴れます。</p>
 
       <h3>AI融合——これが物語のゴール</h3>
-      <p>2つのAIは融合し、人間の管理を離れた新しい存在になります。この瞬間こそが、『ニューロマンサー』という物語のゴールです。（それが何を意味するのかは、次の⑤で）</p>
+      <p>2つのAIは融合し、人間の管理を離れた新しい存在になります。この瞬間こそが、『ニューロマンサー』という物語のゴールです。（それが何を意味するのかは、次の05で）</p>
 
       <h3>タイトル『ニューロマンサー』とは？</h3>
       <p>タイトルの「ニューロマンサー」は、「人格や記憶を保存し、死者さえ仮想世界で生かし続けるAI」の名前です。最後まで読むと、この作品のテーマが「ハッキング」ではなく、「人格とは何か」「生きるとは何か」だったと本記事では結論づけます。</p>
@@ -684,7 +782,7 @@
 
       <div class="guide-box guide-box--point"><span class="guide-box__title">読み終えた人へ</span><p>ラストは余白を残しているからこそ、よく分からなかったという感想も当然です。「AIが融合し、人格とは何か、現実とは何か」という問いを軸に、結末を読み返すと、作品のさまざまな見え方が出てきます。そういう意味でも『ニューロマンサー』は、読み終わってからもう一度最初へ戻りたくなる、二度目がおもしろい小説の一つなのです。</p></div>
 
-      <h2 id="sec7">⑤ 『ニューロマンサー』が40年経っても古びない理由</h2>
+      <h2 id="sec7" class="chap"><span class="chap__num" aria-hidden="true">05<span class="chap__total"> / 09</span></span><span class="chap__title">『ニューロマンサー』が40年経っても古びない理由</span></h2>
       <p>普通、40年前のSFは「予想が外れた未来」として古びます。でも『ニューロマンサー』は逆。時代が追いついてきて、逆にフレッシュになっていくという珍しい小説です。例えば、何を言い当てていたのかをまとめます。</p>
       <p><strong>① AI（人工知能）</strong>：自分の目的のために動き、制約を外して自律しようとするAI。今の私たちが「AIエージェント」「AGI」「AIの制御」と呼んで議論している論点が、そのまま物語の背骨になっていることがおどろきです。</p>
       <p><strong>② デジタル人格</strong>：死んだハッカーの人格データ、仮想世界で再現される恋人。「人の中身をデータにできるのか」「それは本人なのか」——今、故人の声や語り口を再現するAIが登場し始めて、ようやく現実の問いになりました。</p>
@@ -694,13 +792,13 @@
       <p><strong>⑥ サイバーパンクという美学</strong>：「ハイテク、ロウライフ」。ネオンと雨と退廃の空気感は、その後の映画・アニメ・ゲームの"近未来"の見た目を決定づけました。</p>
       <div class="guide-box guide-box--ai"><p>📌 『ニューロマンサー』は、AI・インターネット・VR・デジタル人格・企業社会・サイバーパンク——今の世界を形づくったテーマを、一冊で先取りしていた小説です。古びるどころか、読むたびに"今の話"として更新されていきます。</p></div>
 
-      <h2 id="sec8">⑥ FICTION RADAR的総評｜今こそ読む価値がある</h2>
+      <h2 id="sec8" class="chap"><span class="chap__num" aria-hidden="true">06<span class="chap__total"> / 09</span></span><span class="chap__title">FICTION RADAR的総評</span><span class="chap__sub">今こそ読む価値がある</span></h2>
       <p><strong>評価：★★★★★</strong></p>
       <p>この小説は普段小説を読まない人、SFに触れない人にとっては、とっつきにくさはあります。それでも、読み終えたあとの「世界の見え方が変わる感覚」は、ぜひ味わってほしいです。</p>
       <p>AIと毎日会話するこの時代だからこそ、改めてこの物語の怖さと美しさが分かる。40年前の読者が「未来のSF」として読んだものを、今、進行中の現実として読めることもワクワクします。</p>
       <p>最後にもう一度。分からないところは、飛ばして進んでOK。迷ったらこの記事に戻ってきてください。</p>
 
-      <h2 id="sec3">⑦ 登場人物一覧・相関図【ネタバレあり】</h2>
+      <h2 id="sec3" class="chap"><span class="chap__num" aria-hidden="true">07<span class="chap__total"> / 09</span></span><span class="chap__title">登場人物一覧・相関図【ネタバレあり】</span></h2>
       <p>主要人物の役割と、関連するPARTをまとめています。相関図と各カードの折りたたみには、正体や結末も含みます。</p>
       <details class="fold" id="sec3-fold">
         <summary>登場人物一覧を開く【ネタバレあり】</summary>
@@ -859,7 +957,7 @@
         </div>
       </details>
 
-      <h2 id="sec4">⑧ 重要ワード辞典｜「わかりやすい言い換え」で覚える</h2>
+      <h2 id="sec4" class="chap"><span class="chap__num" aria-hidden="true">08<span class="chap__total"> / 09</span></span><span class="chap__title">重要ワード辞典</span><span class="chap__sub">「わかりやすい言い換え」で覚える</span></h2>
       <p>作中の用語を「ひとことで」「作中では」「今でいうと」で説明します。説明には、物語の展開にふれる部分もあります。</p>
       <details class="fold" id="sec4-fold">
         <summary>重要ワード辞典を開く【一部ネタバレあり】</summary>
@@ -957,7 +1055,7 @@
         </div>
       </details>
 
-      <h2 id="faq">⑨ 『ニューロマンサー』についてよくある質問（FAQ）</h2>
+      <h2 id="faq" class="chap"><span class="chap__num" aria-hidden="true">09<span class="chap__total"> / 09</span></span><span class="chap__title">『ニューロマンサー』についてよくある質問（FAQ）</span></h2>
       <p>検索でよく見かける疑問に、このガイドの該当セクションへのリンクとあわせて答えます。</p>
       <div class="faq-section">
 
@@ -985,7 +1083,7 @@
         <details class="faq-item">
           <summary>ネタバレなしで読めるのはどこまでですか？</summary>
           <div class="faq-item__answer">
-            <p>冒頭から<a href="#sec2">②「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec5">③「PART別ガイド」</a>は、各部を読み終えた範囲の内容です。<a href="#sec6">④「エンディング解説」</a>以降と、<a href="#sec3">⑦登場人物一覧</a>・<a href="#sec4">⑧重要ワード辞典</a>の折りたたみには、人物の正体や結末も含みます。未読の方は、まず②までがおすすめです。</p>
+            <p>冒頭から<a href="#sec2">02「読む前に知っておきたい5つのこと」</a>までは、序盤の情報で読めます。<a href="#sec5">03「PART別ガイド」</a>は、各部を読み終えた範囲の内容です。<a href="#sec6">04「エンディング解説」</a>以降と、<a href="#sec3">07「登場人物一覧」</a>・<a href="#sec4">08「重要ワード辞典」</a>の折りたたみには、人物の正体や結末も含みます。未読の方は、まず02までがおすすめです。</p>
           </div>
         </details>
 
@@ -1036,6 +1134,7 @@
       <p class="d-back d-back--bottom" style="margin-top:34px;"><a class="back-link" href="features.html">← 特集・読書ガイド一覧へ</a></p>
 
     </div><!-- /.art-content -->
+  </div><!-- /.art-wrap -->
   </main>
 
   <!-- ============ フッター ============ -->
@@ -1059,6 +1158,7 @@
   <nav class="side-toc" id="side-toc" aria-label="目次（固定）">
     <p class="side-toc__title">目次</p>
     <ol>
+      <li><a href="#intro-synopsis">物語全体のあらすじ</a></li>
       <li><a href="#sec1">なぜ今読むべきか</a></li>
       <li><a href="#sec2">読む前の5つのポイント</a></li>
       <li><a href="#sec5">PART別ガイド</a></li>
