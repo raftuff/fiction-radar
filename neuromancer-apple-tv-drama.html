@@ -108,6 +108,57 @@
       .art-content p, .art-content li { font-size:16px; }
       .art-content h2 { font-size:1.25rem; }
     }
+    /* 追従目次（年間カタログと同じ方式・2026-12-03）。幅1320px以上は本文カラム（800px）の右外に固定。未満は下部の「目次」ボタンでシート表示 */
+    .side-toc { display: none; }
+    @media (min-width: 1320px) {
+      .side-toc { display: block; position: fixed; z-index: 30; top: 132px; left: calc(50% + 400px + 20px); width: min(210px, calc(50% - 400px - 40px));
+        max-height: calc(100vh - 132px - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 2px 0; transition: opacity .2s, visibility .2s; }
+      .side-toc.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    .side-toc__title { font-family: var(--font-round); font-weight: 900; font-size: .85rem; color: var(--ink); margin: 0 0 8px; }
+    .side-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+    .side-toc a { display: block; padding: 5px 0 5px 12px; margin-left: -1px; border-left: 2px solid transparent; font-size: .82rem; line-height: 1.5; color: #8a8378; }
+    .side-toc a:hover { color: var(--ink); }
+    .side-toc a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; border-radius: 4px; }
+    .side-toc a.side-toc__sub { padding-left: 24px; font-size: .78rem; }
+    .side-toc a[aria-current="location"] { color: var(--accent); border-left-color: var(--accent); font-weight: 700; }
+    .side-toc__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .side-toc__close { display: none; }
+    /* 下部のボタン群：1320px未満＝中央に「目次｜現在の章」＋右に「TOP」。1320px以上＝右下に「TOP」だけ */
+    .toc-dock { display: flex; align-items: center; gap: 8px; position: fixed; z-index: 45; pointer-events: none; transition: opacity .2s, visibility 0s;
+      left: 50%; transform: translateX(-50%); width: min(520px, calc(100% - 24px)); justify-content: center; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+    .toc-dock.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+    .toc-dock__btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 44px; padding: 0 16px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 700; font-size: .86rem; color: var(--ink); cursor: pointer; }
+    .toc-dock__label { color: var(--accent-2); flex-shrink: 0; }
+    .toc-dock__cur { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-soft); font-weight: 500; }
+    .toc-dock__cur:empty { display: none; }
+    .toc-dock__cur::before { content: "｜"; color: var(--line); margin-right: 2px; }
+    .toc-dock__icon { flex-shrink: 0; width: 8px; height: 8px; border-right: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2); transform: translateY(2px) rotate(-135deg); transition: transform .2s; }
+    .toc-dock.is-open .toc-dock__icon { transform: translateY(-2px) rotate(45deg); }
+    .toc-dock__btn:focus-visible, .page-top:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+    .page-top { pointer-events: auto; flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 44px;
+      border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 900; color: var(--accent-2); line-height: 1; text-decoration: none; }
+    .page-top span { font-size: .95rem; }
+    .page-top small { font-size: .52rem; letter-spacing: .06em; margin-top: 1px; }
+    @media (min-width: 1320px) {
+      .toc-dock { left: auto; right: 24px; transform: none; width: auto; }
+      .toc-dock__btn { display: none; }
+    }
+    @media (max-width: 1319px) {
+      .side-toc.is-open { display: block; position: fixed; z-index: 46; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 24px));
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px)); max-height: min(62vh, 480px); overflow-y: auto; overscroll-behavior: contain;
+        padding: 12px 16px 10px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 36px rgba(60,45,30,.2); }
+      .side-toc.is-open .side-toc__close { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff; font-family: var(--font-round); font-weight: 700; font-size: .8rem; color: var(--ink-soft); cursor: pointer; }
+      .side-toc.is-open a { font-size: .92rem; padding: 8px 0 8px 12px; color: var(--ink-soft); }
+      .side-toc.is-open a.side-toc__sub { padding-left: 26px; font-size: .86rem; }
+      .side-toc.is-open a[aria-current="location"] { color: var(--accent); }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .side-toc, .toc-dock, .toc-dock__icon { transition: none; } }
+    .art-content h2 { scroll-margin-top: 124px; }
   </style>
 </head>
 <body>
@@ -237,6 +288,26 @@
     </div><!-- /.art-content -->
   </main>
 
+  <!-- 追従目次：幅1320px以上は本文の右側に固定。それ未満は下部の「目次」ボタンで同じ目次をシート表示。右下に「ページ上部へ」 -->
+  <nav class="side-toc is-hidden" id="side-toc" aria-label="目次（固定）" aria-hidden="true">
+    <div class="side-toc__head"><p class="side-toc__title">目次</p><button type="button" class="side-toc__close" id="toc-dock-close" aria-label="目次を閉じる">閉じる<span aria-hidden="true"> ✕</span></button></div>
+    <ol>
+      <li><a href="#about">Apple TV版とは</a></li>
+      <li><a href="#release">配信日</a></li>
+      <li><a href="#cast">キャスト</a></li>
+      <li><a href="#gibson">原作者ギブスンの参加</a></li>
+      <li><a href="#novel">原作はどんな作品？</a></li>
+      <li><a href="#read-first">原作を先に読むべき？</a></li>
+      <li><a href="#future">今後の更新予定</a></li>
+    </ol>
+  </nav>
+  <div class="toc-dock is-hidden" id="toc-dock">
+    <button type="button" class="toc-dock__btn" id="toc-dock-btn" aria-expanded="false" aria-controls="side-toc">
+      <span class="toc-dock__label">目次</span><span class="toc-dock__cur" id="toc-dock-cur"></span><span class="toc-dock__icon" aria-hidden="true"></span>
+    </button>
+    <a class="page-top" id="page-top" href="#top" aria-label="ページ上部へ戻る"><span aria-hidden="true">↑</span><small>TOP</small></a>
+  </div>
+
   <!-- ============ フッター ============ -->
   <footer class="footer">
     <div class="footer__inner">
@@ -256,6 +327,63 @@
 
   <script src="menu.js"></script>
   <script>
+    // 追従目次（年間カタログと同じ方式）：記事冒頭（ヒーロー）を過ぎたら表示。現在地＝見出しが固定ヘッダーの下（140px）を過ぎた最後の項目
+    (function () {
+      var start = document.querySelector('.art-hero');
+      var side = document.getElementById('side-toc');
+      var dock = document.getElementById('toc-dock');
+      var btn = document.getElementById('toc-dock-btn');
+      var cur = document.getElementById('toc-dock-cur');
+      var closeBtn = document.getElementById('toc-dock-close');
+      var topBtn = document.getElementById('page-top');
+      if (!start || !side || !dock || !btn) return;
+      var wideMq = window.matchMedia('(min-width: 1320px)');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var links = Array.prototype.slice.call(side.querySelectorAll('a'));
+      var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      var open = false;
+      function setOpen(v, focusBtn) {
+        open = v;
+        side.classList.toggle('is-open', v);
+        dock.classList.toggle('is-open', v);
+        btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+        btn.setAttribute('aria-label', v ? '目次を閉じる' : '目次を開く');
+        if (!v && focusBtn) { btn.focus({ preventScroll: true }); }
+        update();
+        if (v) { (side.querySelector('[aria-current]') || links[0]).focus({ preventScroll: true }); }
+      }
+      function update() {
+        var wide = wideMq.matches;
+        if (wide && open) { open = false; side.classList.remove('is-open'); dock.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+        var passed = start.getBoundingClientRect().bottom < 0;
+        var visible = wide ? passed : open;
+        side.classList.toggle('is-hidden', !visible);
+        side.setAttribute('aria-hidden', visible ? 'false' : 'true');
+        var line = 140, current = -1;
+        targets.forEach(function (t, i) {
+          if (visible) links[i].removeAttribute('tabindex'); else links[i].setAttribute('tabindex', '-1');
+          if (t && t.getBoundingClientRect().top <= line) current = i;
+        });
+        links.forEach(function (a, i) { if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+        cur.textContent = current >= 0 ? links[current].textContent : '';
+        var footer = document.querySelector('.footer');
+        var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
+        var showDock = open || (passed && !nearFooter);
+        dock.classList.toggle('is-hidden', !showDock);
+        btn.tabIndex = (showDock && !wide) ? 0 : -1;
+        if (topBtn) topBtn.tabIndex = showDock ? 0 : -1;
+      }
+      btn.addEventListener('click', function () { setOpen(!open); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
+      links.forEach(function (a) { a.addEventListener('click', function () { if (open) setOpen(false); }); });
+      if (topBtn) topBtn.addEventListener('click', function (e) { e.preventDefault(); if (open) setOpen(false); window.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' }); if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); });
+      document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') setOpen(false, true); });
+      document.addEventListener('click', function (e) { if (open && !side.contains(e.target) && !dock.contains(e.target)) setOpen(false); });
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
