@@ -1888,6 +1888,122 @@ const books = [
     },
   },
   {
+    id: "kioku-ni-nai-satsujin",
+    primarySection: "サスペンス・犯罪小説",
+    titleJa: "記憶にない殺人",
+    titleOriginal: "Listen for the Lie",
+    author: "エイミー・ティンテラ",
+    authorOriginal: "Amy Tintera",
+    country: "アメリカ",
+
+    publisherJa: "早川書房",
+    translator: "服部京子",
+    publicationDateJa: "2026年6月",
+    formatJa: "新書（ポケット判）",
+    translationStatus: "translated",
+    isbnJa: "9784150020286",
+
+    coverJa: "",
+    coverJaUrl: "https://www.hayakawa-online.co.jp/img/goods/L/212028.jpg",
+    coverOriginal: "",
+    coverOriginalUrl: "",
+    coverAlt: "『記憶にない殺人』書影",
+    purchaseUrl: "https://www.hayakawa-online.co.jp/shop/g/g0000212028/",
+
+    genre: ["ミステリー", "サスペンス"],
+    mood: ["犯人当て", "ブラックユーモア", "証言が食い違う"],
+    badges: ["日本語版あり", "話題の新刊"],
+    awards: [],
+    japanRecognition: [],
+    readerReaction: "",
+
+    adaptation: "",
+    section: ["新着・注目の翻訳本", "サスペンス・犯罪小説"],
+
+    summary: "親友が殺された夜の記憶がないまま、町を去ったルーシー。5年後、事件を取り上げた犯罪ポッドキャストをきっかけに、故郷で真相を確かめ始める。",
+    recommendedFor: "",
+
+    curatorPick: false,
+    weeklyPick: true,
+    weeklyIssue: "2026-12-03",
+    addedDate: "2026-12-03",
+    isNew: true,
+
+    hasAdminComment: true,
+    adminCommentTitle: "読後メモ",
+    adminComment: `【読後メモ】
+
+スティーヴン・キングが推薦していたので、手に取ってみました。ルーシーの一人語りはかなり癖が強く、好みは分かれそうです。でも、現在と5年前の彼女の語りに、ポッドキャストで町の人たちが話す内容が挟まると、この語り口がだんだん面白くなってきます。
+
+証言の端々に偏見や決めつけがにじむし、出てくる人たちも一癖ある。こっちが「この人が怪しい」と思うたび、次の話で見立てがひっくり返る。扱っている事件は重いのに、犯人当てそのものはどこか愉快で、妙にページが進む。不思議な味わいのエンタメでした。`,
+
+    relatedBooks: ["眠れるアンナ・O", "ハウスメイド"],
+    links: [],
+    originalYear: "2024年",
+    editionsJa: [{"format": "新書・ポケット判", "date": "2026年6月4日", "note": "ハヤカワ・ミステリ、424ページ", "cover": true}],
+
+    // 作品詳細ページ（新デザイン）用
+    detail: {
+      "seoTitle": "『記憶にない殺人』あらすじ・感想｜エイミー・ティンテラ｜FICTION RADAR",
+      "seoDescription": "エイミー・ティンテラ『記憶にない殺人』のあらすじ・読みどころ・ネタバレなしの感想。親友が殺された夜の記憶を失ったルーシーは、5年後、犯罪ポッドキャストをきっかけに事件と向き合う。邦訳の書誌情報と映像化企画も紹介。",
+      "catch": "あの夜、私が何をしたのか。町のみんなは知っているつもりだ。",
+      "awards": [
+        {
+          "label": "2025年 エドガー賞 最優秀長篇賞",
+          "kind": "候補",
+          "cardLabel": "2025年 エドガー賞候補"
+        }
+      ],
+      "tags": [
+        "犯人当て",
+        "ブラックユーモア",
+        "証言が食い違う"
+      ],
+      "synopsis": "親友のサヴィが殺された夜、ルーシーは血まみれで発見された。事件の記憶がない彼女に疑いの目が向けられ、ルーシーは町を去る。5年後、未解決事件を追う犯罪ポッドキャストが、ふたりの事件を取り上げる。折しも故郷に戻ったルーシーは、あの夜に何が起きたのか、自分でも確かめ始める。",
+      "highlights": [
+        "現在のルーシーの語りに、5年前の回想とポッドキャストの文字起こしが挟まれる。町の人の証言を読むたび、事件の見え方も、ルーシー自身への印象も変わっていく。証言に混じる噂や思い込みまで手がかりにしながら、誰の話を信じるか考えるのが面白い犯人当てです。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "2026年6月の刊行作",
+          "url": "translated-fiction-2026.html#b-listen-for-the-lie"
+        }
+      ],
+      "adaptations": [
+        {
+          "kind": "ドラマ",
+          "title": "Universal（UCP）がテレビシリーズ化に向けて権利をオプション取得（脚色：レイチェル・シュカート）",
+          "status": "映像化企画",
+          "dev": true,
+          "links": [
+            {
+              "label": "著者の告知（Substack）",
+              "url": "https://amytintera.substack.com/p/listen-for-the-lie-now-in-paperback"
+            }
+          ]
+        }
+      ],
+      "adaptationNotes": [
+        {
+          "note": "2025年4月27日のL.A. Times Festival of Booksで、著者・シュカートらが登壇したパネルで発表（著者のSubstack 2025-05-06、L.A. Times配信記事 2025-04-27）",
+          "source": "AOL（L.A. Times配信）",
+          "url": "https://www.aol.com/news/bestselling-mystery-novel-listen-lie-190058924.html"
+        },
+        {
+          "note": "2026年4月時点でPeacock向けに開発中との報道（シュカートのUCP包括契約の記事）。公開・製作開始は未確認",
+          "source": "Deadline",
+          "url": "https://deadline.com/2026/04/rachel-shukert-deal-ucp-listen-for-the-lie-summer-sisters-1236866713/"
+        },
+        {
+          "note": "エドガー賞2025年最優秀長篇賞ノミネート（受賞はシャーロット・ヴァッセル『The In Crowd』）",
+          "source": "MWA",
+          "url": "https://mysterywriters.org/2025-edgar-award-nominations/"
+        }
+      ]
+    },
+  },
+  {
     id: "titan-noir",
     primarySection: "サスペンス・犯罪小説",
     titleJa: "タイタン・ノワール",
@@ -2208,6 +2324,7 @@ const STATIC_BOOK_IDS = [
   "marble-hall",
   "alperton-angels",
   "yoake-madeni-dareka-ga",
+  "kioku-ni-nai-satsujin",
 ];
 
 /* 作品詳細ページのURL（相対） */
@@ -2727,6 +2844,7 @@ function buildDescription(book, title) {
   // 新デザインのページは、表示している内容（受賞歴・キャッチ・各セクション）に合わせた説明文
   if (typeof DETAIL_V2_IDS !== "undefined" && DETAIL_V2_IDS.includes(book.id) && book.detail) {
     const d = book.detail;
+    if (d.seoDescription) return d.seoDescription; // 管理人が指定した説明文があればそれを使う
     const by = [book.author, book.translator ? `${book.translator} 訳` : ""].filter(Boolean).join("／");
     const parts = [];
     if (d.awards && d.awards.length) {
@@ -3028,7 +3146,7 @@ function detailHtmlV2(book) {
   const biblioRows = [
     row("原題", book.titleOriginal ? `<span lang="en">${escapeHtml(book.titleOriginal)}</span>` : ""),
     row("原著刊行年", escapeHtml(book.originalYear || "")),
-    row("著者", escapeHtml(book.author || "")),
+    row("著者", escapeHtml(book.author || "") + (book.authorOriginal ? `（<span lang="en">${escapeHtml(book.authorOriginal)}</span>）` : "")),
     row("訳者", escapeHtml(book.translator || "")),
     row("出版社", eds ? escapeHtml(book.publisherJa || "") : pub),
     eds ? row("日本語版刊行", eds) : row("刊行", escapeHtml(pubDate)),
