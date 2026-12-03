@@ -177,9 +177,21 @@
     .side-toc__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .side-toc__close { display: none; }
     .toc-dock { display: none; }
+    /* ↑TOP（年間カタログと同じ）。1240px以上は右下に TOP だけ、それ未満は「目次」ボタンの右に並ぶ */
+    .page-top { pointer-events: auto; flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 44px; height: 44px;
+      border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 6px 18px rgba(60,45,30,.16);
+      font-family: var(--font-round); font-weight: 900; color: var(--accent-2); line-height: 1; text-decoration: none; }
+    .page-top span { font-size: .95rem; }
+    .page-top small { font-size: .52rem; letter-spacing: .06em; margin-top: 1px; }
+    .page-top:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; }
+    @media (min-width: 1240px) {
+      .toc-dock { display: flex; position: fixed; z-index: 45; right: 24px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: none; transition: opacity .2s, visibility 0s; }
+      .toc-dock.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+      .toc-dock__btn { display: none; }
+    }
     /* 1240px未満：下部の「目次」ボタン（現在の章名つき）と、同じ目次のボトムシート。iPhoneのセーフエリアに対応 */
     @media (max-width: 1239px) {
-      .toc-dock { display: flex; justify-content: center; position: fixed; z-index: 45; left: 50%; transform: translateX(-50%);
+      .toc-dock { display: flex; align-items: center; gap: 8px; justify-content: center; position: fixed; z-index: 45; left: 50%; transform: translateX(-50%);
         width: min(440px, calc(100% - 24px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); pointer-events: none; transition: opacity .2s, visibility 0s; }
       /* 表示時は visibility を即時に戻す（直後にボタンへフォーカスを戻せるように）。非表示時だけフェード後に隠す */
       .toc-dock.is-hidden { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
@@ -1437,6 +1449,7 @@
     <button type="button" class="toc-dock__btn" id="toc-dock-btn" aria-expanded="false" aria-controls="side-toc">
       <span class="toc-dock__label">目次</span><span class="toc-dock__cur" id="toc-dock-cur"></span><span class="toc-dock__icon" aria-hidden="true"></span>
     </button>
+    <a class="page-top" id="page-top" href="#top" aria-label="ページ上部へ戻る"><span aria-hidden="true">↑</span><small>TOP</small></a>
   </div>
   <script>
     // 歴代受賞作の絞り込み（JSが無効なら全作を表示したまま。非表示の作品はリストから外して、罫線の nth-child を崩さない）
@@ -1475,6 +1488,7 @@
       var btn = document.getElementById('toc-dock-btn');
       var cur = document.getElementById('toc-dock-cur');
       var closeBtn = document.getElementById('toc-dock-close');
+      var topBtn = document.getElementById('page-top');
       if (!toc || !side || !dock || !btn) return;
       var wideMq = window.matchMedia('(min-width: 1240px)');
       var links = Array.prototype.slice.call(side.querySelectorAll('a'));
@@ -1508,11 +1522,18 @@
         cur.textContent = current >= 0 ? links[current].textContent : '';
         var footer = document.querySelector('.footer'); // このスクリプトはフッターより前にあるため、毎回取得する
         var nearFooter = footer && footer.getBoundingClientRect().top < window.innerHeight;
-        var showDock = !wide && (open || (passed && !nearFooter));
+        var showDock = open || (passed && !nearFooter);
         dock.classList.toggle('is-hidden', !showDock);
-        btn.tabIndex = showDock ? 0 : -1;
+        btn.tabIndex = (showDock && !wide) ? 0 : -1;
+        if (topBtn) topBtn.tabIndex = showDock ? 0 : -1;
       }
       btn.addEventListener('click', function () { setOpen(!open); });
+      if (topBtn) topBtn.addEventListener('click', function (e) {
+        e.preventDefault(); if (open) setOpen(false);
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' });
+        if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+      });
       if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
       // 目次の項目を押したら、通常のページ内リンクで移動したあとシートを閉じる
       links.forEach(function (a) { a.addEventListener('click', function () { if (open) setOpen(false); }); });
