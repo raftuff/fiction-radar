@@ -44,7 +44,7 @@
     "image": "https://raftuff.github.io/fiction-radar/assets/images/nordic-mystery-ogp.png",
     "mainEntityOfPage": "https://raftuff.github.io/fiction-radar/nordic-mystery-best-30.html",
     "datePublished": "2026-11-16",
-    "dateModified": "2026-11-17",
+    "dateModified": "2026-12-08",
     "author": {
       "@type": "Organization",
       "name": "FICTION RADAR"
@@ -348,6 +348,43 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .side-toc, .toc-dock, .toc-dock__icon { transition: none; } }
 
+    /* ===== 2026-12-08 改修：ヒーロー・国別の帯・作品紹介の背景・作品紹介の末尾 ===== */
+    .art-hero { background: linear-gradient(150deg, #142238 0%, #26405e 48%, #5f7487 100%); border: 0; color: #eef2f6; }
+    .art-hero__eyebrow { color: #9fd0de; }
+    .art-hero__title { color: #fff; }
+    .art-hero__lead p { color: #e3e9ef; }
+    .art-hero__meta { color: #b8c4cf; }
+    .art-hero .nm-facts li { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); color: #e3e9ef; }
+    .art-hero .nm-facts b { color: #ffd68a; }
+    .nm-hero__image { background: #26405e; }
+    /* 国別コーナー：章タイトルと導入文の帯だけに色。国ごとの差は控えめに */
+    .nm-country-band { margin: 44px 0 14px; padding: 14px 18px 12px; border-radius: 12px; background: var(--band, #e8edf1); scroll-margin-top: 124px; }
+    .nm-country-band--sweden  { --band: #e7edf2; }
+    .nm-country-band--denmark { --band: #dfe6ee; }
+    .nm-country-band--norway  { --band: #d6dee8; }
+    .nm-country-band--iceland { --band: #e2eaea; }
+    .nm-country-band--finland { --band: #e3e6ee; }
+    .nm-country-band .nm-country { margin: 0 0 4px; padding: 0; border: 0; }
+    .nm-country-band .nm-country__lead { margin: 0; font-size: .9rem; line-height: 1.75; color: #3f4a56; max-inline-size: 40ic; }
+    /* 作品紹介：共通の明るい背景（PC・SPとも） */
+    .nm-list-cards { gap: 18px; }
+    .nm-card, .nm-card:first-child { padding: 22px 22px 18px; background: #fffdf9; border: 1px solid var(--line); border-radius: 14px; }
+    .nm-country-img + .nm-card { border-top: 1px solid var(--line); }
+    /* 作品紹介の末尾 */
+    .nm-card .nm-card__series { font-size: .92rem; line-height: 1.8; color: #4a4540; margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .nm-card__find { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 8px 0 0; font-size: .84rem; }
+    .nm-card__find-label { font-weight: 800; color: var(--ink); margin-right: 4px; }
+    .nm-card__find a { color: var(--accent); font-weight: 700; }
+    .nm-card__find .sep { color: #c9bfae; }
+    .nm-card__order { margin: 8px 0 0; font-size: .84rem; }
+    .nm-card__order a { color: var(--accent-2); font-weight: 700; }
+    .nm-card__links { margin-top: 12px; }
+    #series tr[id] { scroll-margin-top: 124px; }
+    @media (max-width: 640px) {
+      .nm-country-band { padding: 12px 14px 10px; margin-top: 40px; }
+      .nm-card, .nm-card:first-child { padding: 16px 14px 14px; background: #fffdf9; }
+    }
+
     @media (max-width: 640px) {
       .art-wrap { padding: 18px 16px 44px; }
       .nm-grid, .nm-next { grid-template-columns: 1fr; }
@@ -444,7 +481,7 @@
         <p>北欧ミステリの魅力は、緻密な犯罪捜査や重厚な人間ドラマだけではありません。雪に覆われた町、広大な森林、フィヨルド、荒涼とした海岸線。美しく、ときに厳しい自然を背景に事件が起こり、その土地ならではの歴史や文化、人々の暮らしが物語に深く関わってきます。</p>
         <p>日本から遠く離れた北欧の風景や社会を、事件の謎を追いながら知ることができる。そんな旅をするような読書体験も、北欧ミステリの大きな醍醐味です。ここでは歴史と国ごとの特徴をたどりながら、読書の入口になる30作品を紹介します。</p>
       </div>
-      <p class="art-hero__meta">公開：<time datetime="2026-11-16">2026年11月16日</time>｜最終更新：<time datetime="2026-11-17">2026年11月17日</time>｜選・文：FICTION RADAR</p>
+      <p class="art-hero__meta">公開：<time datetime="2026-11-16">2026年11月16日</time>｜最終更新：<time datetime="2026-12-08">2026年12月8日</time>｜選・文：FICTION RADAR</p>
       <ul class="nm-facts">
         <li><b>30</b> 作品＋次点10作品</li>
         <li>北欧<b>5</b>か国</li>
@@ -532,10 +569,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>雪の予感がする冬の早朝、スウェーデン南部の農村で老夫婦が襲われた。夫は殺され、妻は「外国の」という言葉を残して息を引き取る。捜査を担うのは、イースタ署の刑事クルト・ヴァランダー。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>捜査は地道で、事件の行方とともに外国人排斥へ傾く世論や、家族とのすれ違いに悩むヴァランダー自身の姿が描かれます。派手さよりも、社会と個人の疲れが重なる重みで読ませる作品です。巻を追うごとに変わっていくヴァランダーの人生も追いたくなる、北欧警察小説の基本形。第1回ガラスの鍵賞（1992年）の受賞作です。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈刑事ヴァランダー〉シリーズ第1作</dd></div>
               <div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／柳沢由実子 訳／2001年／ISBN 978-4-488-20902-5</dd></div>
             </dl>
             <p class="nm-card__links"><a href="book-faceless-killers.html">作品詳細を見る →</a><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488209025" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈刑事ヴァランダー〉シリーズ第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784488209025&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%AE%BA%E4%BA%BA%E8%80%85%E3%81%AE%E9%A1%94%20%E3%83%98%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%BB%E3%83%9E%E3%83%B3%E3%82%B1%E3%83%AB&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784488209025" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-wallander">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-millennium-1">
@@ -552,10 +591,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>名誉毀損裁判に敗れたジャーナリストのミカエルは、大企業グループの元会長から、40年前に一族の島で姿を消した少女ハリエットの行方を調べてほしいと依頼を受けた。やがて調査に、天才ハッカーのリスベット・サランデルが加わる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>閉ざされた一族の過去をたどる謎解きに、経済ジャーナリズムと社会派のテーマが重なり、上下巻の長さを一気に読ませます。リスベットという強烈な主人公の存在感も、シリーズが読み継がれる理由のひとつです。2006年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈ミレニアム〉シリーズ第1作（第3部までがラーソンの作。第4部以降は別の作家が執筆）</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）上・下／ヘレンハルメ美穂・岩澤雅利 訳／2011年（単行本は2008年）／ISBN 978-4-15-179251-9（上）</dd></div>
             </dl>
             <p class="nm-card__links"><a href="book-millennium-1.html">作品詳細を見る →</a><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000610275/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈ミレニアム〉シリーズ第1作。第3部までがスティーグ・ラーソンの作で、第4部以降は別の作家が書き継いでいます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151792519&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%83%9F%E3%83%AC%E3%83%8B%E3%82%A2%E3%83%A01%20%E3%83%89%E3%83%A9%E3%82%B4%E3%83%B3%E3%83%BB%E3%82%BF%E3%83%88%E3%82%A5%E3%83%BC%E3%81%AE%E5%A5%B3%20%E3%82%B9%E3%83%86%E3%82%A3%E3%83%BC%E3%82%B0%E3%83%BB%E3%83%A9%E3%83%BC%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151792519" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-millennium">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-kvinden-i-buret">
@@ -572,10 +613,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>捜査への情熱を失っていたコペンハーゲン警察のカール・マークは、未解決の重大事件を専門に扱う新部署「特捜部Q」を任される。オフィスは窓のない地下室、部下はシリア系のアサドひとり。最初に手をつけたのは、5年前に自殺として片づけられた女性議員の失踪事件だった。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>偏屈なカールと、どこか謎めいたアサドのかけ合いが軽妙で、重い事件でも読み口は意外なほど軽やかです。過去と現在の二つの時間が交互に描かれ、緊張が途切れません。シリーズの入口として選びやすい一冊。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈特捜部Q〉シリーズ第1作</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／吉田奈保子 訳／2012年（単行本は2011年）／ISBN 978-4-15-179451-3</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000610332/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈特捜部Q〉シリーズ第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151794513&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E7%89%B9%E6%8D%9C%E9%83%A8Q%E2%80%95%E6%AA%BB%E3%81%AE%E4%B8%AD%E3%81%AE%E5%A5%B3%E2%80%95%20%E3%83%A6%E3%83%83%E3%82%B7%E3%83%BB%E3%82%A8%E3%83%BC%E3%82%BA%E3%83%A9%E3%83%BB%E3%82%AA%E3%83%BC%E3%83%AB%E3%82%B9%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151794513" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-q">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-myrin">
@@ -592,10 +635,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>レイキャヴィクの湿地にある集合住宅で、老人の死体が見つかる。現場には意味のつかめないメッセージが残されていた。捜査官エーレンデュルは、被害者の過去をたどるうちに、長く埋もれていた出来事に行き当たる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>人口の少ない島国ならではの人間関係の近さと、記録や血縁をめぐるテーマが物語の芯になっています。冷えた空気と、寡黙な捜査官の孤独が静かに効いてくる作品です。たどり着く真相は苦く、読後の余韻が長く残ります。2002年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈エーレンデュル捜査官〉シリーズ。日本語版はこの作品から（原書ではシリーズ3作目）</dd></div>
               <div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／柳沢由実子 訳／2015年（単行本は2012年）／ISBN 978-4-488-26603-5</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488266035" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈エーレンデュル捜査官〉シリーズ。日本語版はこの作品から刊行が始まりました（原書では第3作）。事件はこの巻で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784488266035&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%B9%BF%E5%9C%B0%20%E3%82%A2%E3%83%BC%E3%83%8A%E3%83%AB%E3%83%87%E3%83%A5%E3%83%AB%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%89%E3%83%AA%E3%83%80%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784488266035" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-erlendur">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-snjoblinda">
@@ -612,9 +657,10 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>警察官になったばかりの青年が、アイスランド北部の小さな港町に赴任した。冬には雪で外への道が途絶えがちな町で、地元の劇団の重鎮だった老作家が劇場で転落死し、さらに雪の中に倒れた女性が見つかる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>閉ざされた町と限られた住人という条件が、クラシックな犯人当ての面白さを生みます。北の果ての暗さと静けさ、新人警官の心細さが重なり、雪そのものが登場人物のように感じられるほど。分量も手頃で、北欧の風景を味わう入口に向いています。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>新人警官を主人公とするシリーズの第1作（原書）</dd></div>
               <div><dt>日本語版</dt><dd>小学館文庫（小学館）／吉田薫 訳／2017年／ISBN 978-4-09-406309-7</dd></div>
             </dl>
+            <p class="nm-card__series">新人警官を主人公とするシリーズの第1作（原書）。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784094063097&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E9%9B%AA%E7%9B%B2%20%E3%83%A9%E3%82%B0%E3%83%8A%E3%83%AB%E3%83%BB%E3%83%A8%E3%83%8A%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784094063097" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
       </div>
@@ -622,7 +668,10 @@
       <h2 id="best25">北欧ミステリの傑作25選</h2>
       <p>ここからは国別に25作品を紹介します。社会派の名作から、一気読みの犯罪スリラー、静かな心理劇まで幅広く選びました。「初めて読むなら、この5作品」と合わせた30作品が、この特集の本選です。</p>
       <div class="nm-list-cards">
-      <h3 class="nm-country" id="c-sweden"><svg class="nm-flag" viewBox="0 0 16 10" width="22.4" height="14" aria-hidden="true" focusable="false"><rect width="16" height="10" fill="#006aa7"/><rect x="5" y="0" width="2" height="10" fill="#fecc00"/><rect x="0" y="4" width="16" height="2" fill="#fecc00"/></svg>スウェーデン<span>（9作品）</span></h3>
+      <div class="nm-country-band nm-country-band--sweden">
+        <h3 class="nm-country" id="c-sweden"><svg class="nm-flag" viewBox="0 0 16 10" width="22.4" height="14" aria-hidden="true" focusable="false"><rect width="16" height="10" fill="#006aa7"/><rect x="5" y="0" width="2" height="10" fill="#fecc00"/><rect x="0" y="4" width="16" height="2" fill="#fecc00"/></svg>スウェーデン<span>（9作品）</span></h3>
+        <p class="nm-country__lead">マルティン・ベック、ヴァランダー、ミレニアムと続く、社会派警察小説の本流。シリーズものが多く、翻訳点数もいちばん豊富です。</p>
+      </div>
       <figure class="nm-country-img"><img src="assets/images/nordic-country-sweden.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" /></figure>
         <article class="nm-card nm-card--v2" id="n-roseanna">
           <p class="nm-card__catch">北欧警察小説の原点にして、いまも新しい</p>
@@ -638,10 +687,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>ある夏、運河の浚渫作業中に若い女性の遺体が引き上げられる。身元の手がかりはほとんどない。ストックホルム警察のマルティン・ベックは、彼女が誰なのかを突き止めるところから捜査を始める。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>何か月にもわたる照会、空振りに終わる聞き込み、ひたすら待つ時間。捜査の地道な手続きを省かずに積み重ねたリアリズムが、刑事たちの疲れや焦りまで生々しく伝えてきます。この作風が、のちの北欧警察小説の土台になりました。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈刑事マルティン・ベック〉シリーズ（全10作）第1作</dd></div>
               <div><dt>日本語版</dt><dd>角川文庫（KADOKAWA）／柳沢由実子 訳／2014年／ISBN 978-4-04-101383-0</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.kadokawa.co.jp/product/321301000043/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈刑事マルティン・ベック〉シリーズ（全10作）の第1作。ここから刊行順に読めます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784041013830&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%83%AD%E3%82%BB%E3%82%A2%E3%83%B3%E3%83%8A%20%E3%83%9E%E3%82%A4%E3%83%BB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%B4%E3%82%A1%E3%83%AB%EF%BC%86%E3%83%9A%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%B4%E3%82%A1%E3%83%BC%E3%83%AB%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784041013830" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-beck">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-isprinsessan">
@@ -658,9 +709,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>作家のエリカは、両親の死をきっかけにスウェーデン西海岸の故郷の町へ戻る。そこで幼なじみのアレクスが、凍った浴槽の中で手首を切った姿で見つかった。自殺とされたが、違和感を抱いたエリカは彼女の過去を調べはじめる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>小さな町の人間関係を丁寧に描く“町もの”の味わいに、地元の刑事パトリックとの距離が縮まっていく軽やかさが加わります。北欧ミステリに慣れていない読者でも入りやすい一冊です。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈エリカ&amp;パトリック事件簿〉シリーズ第1作</dd></div>
               <div><dt>日本語版</dt><dd>集英社文庫（集英社）／原邦史朗 訳／2009年／ISBN 978-4-08-760584-6</dd></div>
             </dl>
+            <p class="nm-card__series">〈エリカ&amp;パトリック事件簿〉シリーズ第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784087605846&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%B0%B7%E5%A7%AB%20%E3%82%A8%E3%83%AA%E3%82%AB%26%E3%83%91%E3%83%88%E3%83%AA%E3%83%83%E3%82%AF%E4%BA%8B%E4%BB%B6%E7%B0%BF%20%E3%82%AB%E3%83%9F%E3%83%A9%E3%83%BB%E3%83%AC%E3%83%83%E3%82%AF%E3%83%90%E3%83%AA&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784087605846" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-erica">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-solstorm">
@@ -677,9 +730,10 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>スウェーデン最北の町キルナの教会で、カリスマ的な若い伝道師が惨殺された。ストックホルムで弁護士として働く女性は、事件に巻き込まれた幼なじみに助けを求められ、二度と戻らないつもりだった故郷へ帰る。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>極北の冬の光と闇、信仰共同体の閉じた空気、主人公が故郷に残した傷。謎と同じくらい、土地の気配が強く残ります。英訳版は2007年に英国推理作家協会賞インターナショナル・ダガーの最終候補になりました。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>弁護士の女性を主人公とするシリーズの第1作</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／松下祥子 訳（英訳からの翻訳）／2008年／ISBN 978-4-15-177851-3</dd></div>
             </dl>
+            <p class="nm-card__series">弁護士の女性を主人公とするシリーズの第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151778513&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%82%AA%E3%83%BC%E3%83%AD%E3%83%A9%E3%81%AE%E5%90%91%E3%81%93%E3%81%86%E5%81%B4%20%E3%82%AA%E3%83%BC%E3%82%B5%E3%83%BB%E3%83%A9%E3%83%BC%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151778513" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-skumtimmen">
@@ -696,10 +750,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>霧に包まれたエーランド島で、幼い少年が姿を消した。二十数年後の秋、少年が当時履いていた靴が、祖父で元船長のイェルロフのもとに届く。イェルロフは、息子を失ってから立ち直れずにいる娘ユリアとともに、もう一度孫を探しはじめる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>島の過去と現在を行き来する構成で、老いた父と娘が少しずつ向き合っていく過程が胸に残ります。スウェーデン推理作家アカデミー最優秀新人賞と、英国推理作家協会賞の最優秀新人賞を受賞（出版社の紹介より）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈エーランド島〉四部作の第1作</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／三角和代 訳／2013年（ポケット・ミステリ版は2011年）／ISBN 978-4-15-179701-9</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000610488/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈エーランド島〉四部作の第1作。続けて読むなら『冬の灯台が語るとき』へ。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151797019&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E9%BB%84%E6%98%8F%E3%81%AB%E7%9C%A0%E3%82%8B%E7%A7%8B%20%E3%83%A8%E3%83%8F%E3%83%B3%E3%83%BB%E3%83%86%E3%82%AA%E3%83%AA%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151797019" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-oland">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-odjuret">
@@ -716,10 +772,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>少女への凶悪犯罪で服役していた男が、移送中に脱走する。ストックホルム市警のグレーンス警部が行方を追うなか、ある町では、幼い娘をもつ父親の日常に不穏な影が差していく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>罪を犯した者を社会はどう扱い、被害者の側に立つ人々はそれをどう受け止めるのか。法と報復、世論の揺れを正面から描いています。救いの少なさも含めて、強い読後感が残る作品です。登場人物の誰にも簡単には肩入れできない構成が、読む側に判断を迫ってきます。2005年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈グレーンス警部〉シリーズ第1作</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／ヘレンハルメ美穂 訳／2017年（単行本はランダムハウス講談社、2007年）／ISBN 978-4-15-182153-0</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000611982/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈グレーンス警部〉シリーズ第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151821530&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E5%88%B6%E8%A3%81%20%E3%82%A2%E3%83%B3%E3%83%87%E3%82%B7%E3%83%A5%E3%83%BB%E3%83%AB%E3%83%BC%E3%82%B9%E3%83%AB%E3%83%B3%E3%83%89%EF%BC%86%E3%83%99%E3%83%AA%E3%82%A8%E3%83%BB%E3%83%98%E3%83%AB%E3%82%B9%E3%83%88%E3%83%AC%E3%83%A0&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151821530" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-grens">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-hypnotisoren">
@@ -736,9 +794,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>ストックホルム郊外で一家が惨殺され、ただひとり生き残った少年も重傷を負う。国家警察のヨーナ・リンナ警部は、少年から証言を得るため、かつて催眠療法の第一人者だった医師エリックに協力を求める。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>場面と視点がめまぐるしく切り替わる犯罪スリラーで、上下巻を勢いのまま読み切れます。事件の謎と並行して浮かび上がるのは、医師エリックが抱えてきた過去と家族の問題。著者名は夫婦作家の共同筆名です。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈ヨーナ・リンナ警部〉シリーズ第1作</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）上・下／ヘレンハルメ美穂 訳／2010年／ISBN 978-4-15-178851-2（上）</dd></div>
             </dl>
+            <p class="nm-card__series">〈ヨーナ・リンナ警部〉シリーズ第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151788512&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E5%82%AC%E7%9C%A0%20%E3%83%A9%E3%83%BC%E3%82%B7%E3%83%A5%E3%83%BB%E3%82%B1%E3%83%97%E3%83%AC%E3%83%AB&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151788512" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-joona">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-saknad">
@@ -755,10 +815,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>ストックホルムで住まいを持たずに暮らす32歳のシビラ。ある日突然、彼女は連続猟奇殺人の犯人として警察に追われる身になる。食べ物と寝場所を求めながら、彼女は逃げ続けるしかない。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>真犯人を探す逃亡劇であると同時に、家族との確執から逃れてきたシビラの過去が少しずつ明かされる心理劇でもあります。社会からこぼれ落ちた女性の視点が、事件に独特の切実さを与えているのも特徴です。2001年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品</dd></div>
               <div><dt>日本語版</dt><dd>小学館文庫（小学館）／柳沢由実子 訳／2005年／ISBN 4-09-405461-8</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.shogakukan.co.jp/books/09405461" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">単発作品。この1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=4094054618&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E5%96%AA%E5%A4%B1%20%E3%82%AB%E3%83%BC%E3%83%AA%E3%83%B3%E3%83%BB%E3%82%A2%E3%83%AB%E3%83%B4%E3%83%86%E3%83%BC%E3%82%B2%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=4094054618" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-silvervagen">
@@ -775,10 +836,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>3年前、スウェーデン北部の村で17歳のリナが姿を消した。数学教師の父レレは、今もひとりで娘の捜索を続け、夜通し車を走らせている。同じころ、母親とともに村へ越してきた少女メヤも、自分の居場所を求めてもがいていた。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>果てしない森と一本道、沈まない夏の太陽。二つの視点が少しずつ近づいていく過程が、北の風景とともに静かな緊張を生みます。警察小説ではなく、喪失を抱えた人々の物語として読める犯罪小説です。2019年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品</dd></div>
               <div><dt>日本語版</dt><dd>小学館文庫（小学館）／田口俊樹 訳（英訳からの翻訳）／2020年／ISBN 978-4-09-406705-7</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.shogakukan.co.jp/books/09406705" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">単発作品。この1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784094067057&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E5%A8%98%E3%82%92%E5%91%91%E3%82%93%E3%81%A0%E9%81%93%20%E3%82%B9%E3%83%86%E3%82%A3%E3%83%BC%E3%83%8A%E3%83%BB%E3%82%B8%E3%83%A3%E3%82%AF%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784094067057" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-ansatsu-no-fuyu">
@@ -795,14 +857,18 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>1986年、スウェーデン首相が撃たれた夜、小さな村で一人の女性が殺される。それは長い年月をまたぐ連続殺人の入口だった。二世代の刑事と、故郷に戻った作家の視点が重なりながら、封印された罪に迫っていく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>国じゅうを揺るがした事件の記憶が、田舎町に暮らす人々の人生にどんな影を落としたのか。硬質な文体と、時間をかけて積み上がる人物描写が持ち味です。著者は2024年にガラスの鍵賞を受賞しています（受賞作は別作品）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品として読める</dd></div>
               <div><dt>日本語版</dt><dd>文春文庫（文藝春秋）／棚橋志行 訳／2026年／ISBN 978-4-16-792514-7</dd></div>
             </dl>
             <p class="nm-card__links"><a href="book-ansatsu-no-fuyu.html">作品詳細を見る →</a><a class="is-ext" href="https://books.bunshun.jp/ud/book/num/9784167925147" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a href="best-translated-fiction-2026.html#rank1">2026年の海外小説おすすめ10選（1位）での紹介を読む →</a></p>
+            <p class="nm-card__series">単発作品として読めます。事件はこの1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784167925147&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%9A%97%E6%AE%BA%E3%81%AE%E5%86%AC%20%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%88%E3%83%95%E3%82%A7%E3%83%AB%E3%83%BB%E3%82%AB%E3%83%BC%E3%83%AB%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784167925147" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
 
-      <h3 class="nm-country" id="c-denmark"><svg class="nm-flag" viewBox="0 0 37 28" width="18.5" height="14" aria-hidden="true" focusable="false"><rect width="37" height="28" fill="#c8102e"/><rect x="12" y="0" width="4" height="28" fill="#fff"/><rect x="0" y="12" width="37" height="4" fill="#fff"/></svg>デンマーク<span>（4作品）</span></h3>
+      <div class="nm-country-band nm-country-band--denmark">
+        <h3 class="nm-country" id="c-denmark"><svg class="nm-flag" viewBox="0 0 37 28" width="18.5" height="14" aria-hidden="true" focusable="false"><rect width="37" height="28" fill="#c8102e"/><rect x="12" y="0" width="4" height="28" fill="#fff"/><rect x="0" y="12" width="37" height="4" fill="#fff"/></svg>デンマーク<span>（4作品）</span></h3>
+        <p class="nm-country__lead">軽妙なチームものから、文学性の高い作品、寓話的な心理劇まで。作風の振れ幅が大きいのが特徴です。</p>
+      </div>
       <figure class="nm-country-img"><img src="assets/images/nordic-country-denmark.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" /></figure>
         <article class="nm-card nm-card--v2" id="n-smilla">
           <p class="nm-card__catch">雪を読む女性が、少年の死の真相を追う</p>
@@ -818,9 +884,10 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>コペンハーゲンの集合住宅で、グリーンランド出身の少年が屋根から転落死した。警察は事故として処理するが、同じ建物に住むスミラは、屋上の雪に残った足跡に違和感を覚える。雪と氷を読む感覚を頼りに、彼女はひとりで真相を追っていく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>デンマークとグリーンランドの複雑な関係、孤独な主人公の鋭い観察と語りが際立つ作品です。ミステリとしても文学作品としても評価の高い一冊で、物語はやがて北の海へと広がっていきます。1993年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品</dd></div>
               <div><dt>日本語版</dt><dd>新潮社／染田屋茂 訳（英訳からの翻訳）／1996年／ISBN 4-10-532201-X</dd></div>
             </dl>
+            <p class="nm-card__series">単発作品。この1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%9F%E3%83%A9%E3%81%AE%E9%9B%AA%E3%81%AE%E6%84%9F%E8%A6%9A%20%E3%83%9A%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%BB%E3%83%9B%E3%82%A5&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%9F%E3%83%A9%E3%81%AE%E9%9B%AA%E3%81%AE%E6%84%9F%E8%A6%9A%20%E3%83%9A%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%BB%E3%83%9B%E3%82%A5&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=%E3%82%B9%E3%83%9F%E3%83%A9%E3%81%AE%E9%9B%AA%E3%81%AE%E6%84%9F%E8%A6%9A" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-harpiks">
@@ -837,10 +904,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>人里離れた半島の森で暮らす一家。つらい喪失を重ねてきた父親は、これ以上何も奪われまいと、幼い娘が死んだと偽って届け出る。そして娘を隠したまま育てていく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>冒頭から異様な家族の姿が示され、なぜそうなったのかを娘の語りと周囲の証言でたどっていきます。寓話のような静けさと、ものを溜め込み続ける家の息苦しさが忘れがたい一作です。語りが切り替わるたびに、家族の像が少しずつ違って見えてきます。2016年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ポケット・ミステリ（早川書房）／枇谷玲子 訳／2017年／ISBN 978-4-15-001923-5</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000612173/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">単発作品。この1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784150019235&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%A8%B9%E8%84%82%20%E3%82%A8%E3%83%BC%E3%83%8D%E3%83%BB%E3%83%AA%E3%83%BC%E3%83%AB&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784150019235" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-drengen-i-kufferten">
@@ -857,10 +925,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>赤十字で働く看護師のニーナは、友人に頼まれてコペンハーゲン中央駅のコインロッカーを開ける。中にあったスーツケースには、3歳ほどの男の子が入れられていた。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>誰が、なぜ子どもを運ぼうとしたのか。わが子を捜すリトアニアの母親の視点が並行し、国境を越える犯罪の現実が浮かび上がります。正義感が強すぎて家族とすれ違うニーナの人物像も印象的です。警察ではなく看護師の立場から事件に関わる点も、独特の緊張感を生んでいます。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>看護師ニーナを主人公とするシリーズの第1作</dd></div>
               <div><dt>日本語版</dt><dd>講談社文庫（講談社）／土屋京子 訳（英訳からの翻訳）／2013年／ISBN 978-4-06-277597-7</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.kodansha.co.jp/book/products/0000206308" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">看護師ニーナを主人公とするシリーズの第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784062775977&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%BC%E3%83%84%E3%82%B1%E3%83%BC%E3%82%B9%E3%81%AE%E4%B8%AD%E3%81%AE%E5%B0%91%E5%B9%B4%20%E3%83%AC%E3%83%8A%E3%83%BB%E3%82%B3%E3%83%90%E3%83%96%E3%83%BC%E3%83%AB%EF%BC%86%E3%82%A2%E3%83%8B%E3%82%BF%E3%83%BB%E3%83%95%E3%83%AA%E3%83%BC%E3%82%B9&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784062775977" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-det-syvende-barn">
@@ -877,14 +946,18 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>児童養護院で撮られた、7人の幼い子どもの写真。その写真が載った古い記事と、ベビーソックスの入った封筒が、デンマーク国務省に届く。封筒には養子縁組の申請書も同封されていた。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>養護院にいた子どもたちのその後と、国の中枢に隠された秘密が、複数の人物の視点から少しずつつながっていきます。デンマーク社会の階層や出自の問題を背景にした、厚みのある群像ミステリです。2012年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）上・下／長谷川圭 訳（独訳からの翻訳）／2014年／ISBN 978-4-15-180701-5（上）</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000611224/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">単発作品。この1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784151807015&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=7%E4%BA%BA%E7%9B%AE%E3%81%AE%E5%AD%90%20%E3%82%A8%E3%83%BC%E3%83%AA%E3%82%AF%E3%83%BB%E3%83%B4%E3%82%A1%E3%83%AC%E3%82%A2&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784151807015" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
 
-      <h3 class="nm-country" id="c-norway"><svg class="nm-flag" viewBox="0 0 22 16" width="19.2" height="14" aria-hidden="true" focusable="false"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" y="0" width="4" height="16" fill="#fff"/><rect x="0" y="6" width="22" height="4" fill="#fff"/><rect x="7" y="0" width="2" height="16" fill="#00205b"/><rect x="0" y="7" width="22" height="2" fill="#00205b"/></svg>ノルウェー<span>（5作品）</span></h3>
+      <div class="nm-country-band nm-country-band--norway">
+        <h3 class="nm-country" id="c-norway"><svg class="nm-flag" viewBox="0 0 22 16" width="19.2" height="14" aria-hidden="true" focusable="false"><rect width="22" height="16" fill="#ba0c2f"/><rect x="6" y="0" width="4" height="16" fill="#fff"/><rect x="0" y="6" width="22" height="4" fill="#fff"/><rect x="7" y="0" width="2" height="16" fill="#00205b"/><rect x="0" y="7" width="22" height="2" fill="#00205b"/></svg>ノルウェー<span>（5作品）</span></h3>
+        <p class="nm-country__lead">疾走感あるスリラーから手堅い捜査小説、抑えた心理描写まで。都市と自然の距離が近い舞台も魅力です。</p>
+      </div>
       <figure class="nm-country-img"><img src="assets/images/nordic-country-norway.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" /></figure>
         <article class="nm-card nm-card--v2" id="n-flaggermusmannen">
           <p class="nm-card__catch">刑事ハリー・ホーレ、最初の事件</p>
@@ -900,9 +973,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>オスロ警察の刑事ハリー・ホーレは、オーストラリアのシドニーへ派遣される。現地で殺害されたノルウェー人女性の事件に協力するためだ。地元の刑事アンドリューと組んで捜査を進めるうちに、事件の奥に広がる影が見えてくる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>酒に問題を抱えたハリーの危うさと、先住民の歴史を語るアンドリューとの関係が物語に陰影を与えています。シリーズの原書第1作で、1998年ガラスの鍵賞受賞。ハリーの原点を知りたい人におすすめです。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈刑事ハリー・ホーレ〉シリーズの原書第1作</dd></div>
               <div><dt>日本語版</dt><dd>集英社文庫（集英社）／戸田裕之 訳（英訳からの翻訳）／2014年／ISBN 978-4-08-760688-1</dd></div>
             </dl>
+            <p class="nm-card__series">〈刑事ハリー・ホーレ〉シリーズの原書第1作。ハリーの人物像を最初から追うならここから。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784087606881&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%82%B6%E3%83%BB%E3%83%90%E3%83%83%E3%83%88%20%E7%A5%9E%E8%A9%B1%E3%81%AE%E6%AE%BA%E4%BA%BA%20%E3%82%B8%E3%83%A7%E3%83%BC%E3%83%BB%E3%83%8D%E3%82%B9%E3%83%9C&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784087606881" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-harry">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-snomannen">
@@ -919,9 +994,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>その冬最初の雪が降った夜、オスロで一人の母親が姿を消す。家の庭には、彼女のスカーフを巻いた雪だるまが立っていた。刑事ハリー・ホーレは、過去の失踪事件との不気味な共通点に気づく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>冬のオスロの冷たさと、張りつめた追跡劇。ネスボの持ち味であるどんでん返しと疾走感が強く出た一作で、北欧の犯罪スリラーを代表する人気作です。原書ではシリーズ7作目ですが、この作品から読みはじめても楽しめます。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈刑事ハリー・ホーレ〉シリーズ（原書7作目）</dd></div>
               <div><dt>日本語版</dt><dd>集英社文庫（集英社）上・下／戸田裕之 訳（英訳からの翻訳）／2013年／ISBN 978-4-08-760674-4（上）</dd></div>
             </dl>
+            <p class="nm-card__series">〈刑事ハリー・ホーレ〉シリーズの原書第7作。登場人物の関係を最初から追うなら、第1作『ザ・バット 神話の殺人』から。事件はこの巻でも完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784087606744&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%82%B9%E3%83%8E%E3%83%BC%E3%83%9E%E3%83%B3%20%E3%82%B8%E3%83%A7%E3%83%BC%E3%83%BB%E3%83%8D%E3%82%B9%E3%83%9C&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784087606744" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-harry">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-se-deg-ikke-tilbake">
@@ -938,10 +1015,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>ノルウェーの小さな村で、湖のほとりから少女アニーの遺体が見つかる。村の誰からも好かれていた彼女に、何があったのか。ベテランの警部が、住人ひとりひとりの話に耳を傾けていく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>犯人探しよりも、穏やかに見える共同体の内側と、家族が抱えていた沈黙に光を当てる作品です。抑えた筆致で、人の心の揺れを丁寧にすくい上げていきます。派手な展開こそありませんが、読み終えたあとも登場人物の顔が長く残る一冊です。1997年ガラスの鍵賞受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>警部を主人公とするシリーズの1作（原書2作目）</dd></div>
               <div><dt>日本語版</dt><dd>PHP文芸文庫（PHP研究所）／成川裕子 訳（英訳からの翻訳）／2011年／ISBN 978-4-569-67618-0</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.php.co.jp/books/detail.php?isbn=978-4-569-67618-0" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">警部を主人公とするシリーズの1作（原書では第2作）。事件はこの巻で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784569676180&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%B9%96%E3%81%AE%E3%81%BB%E3%81%A8%E3%82%8A%E3%81%A7%20%E3%82%AB%E3%83%AA%E3%83%B3%E3%83%BB%E3%83%95%E3%82%A9%E3%83%83%E3%82%B9%E3%83%A0&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784569676180" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-jakthundene">
@@ -958,10 +1036,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>17年前の誘拐殺人事件で、容疑者を有罪にした決め手の証拠が偽造されていたことが明らかになった。捜査を指揮した刑事ヴィスティングは責任を問われ、停職処分を受ける。新聞記者の娘リーネの助けを借りながら、彼はひとりで真相を追う。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>警察官として働いていた著者らしい、手続きと現場の手触りに裏打ちされた捜査小説です。父と娘の関係、報道と警察の距離感も読みどころ。2013年ガラスの鍵賞受賞（出版社の紹介ではマルティン・ベック賞、ゴールデン・リボルバー賞と合わせて三冠）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈ヴィスティング〉シリーズ（日本語版の第1作）</dd></div>
               <div><dt>日本語版</dt><dd>ハヤカワ・ポケット・ミステリ（早川書房）／猪股和夫 訳／2015年／ISBN 978-4-15-001892-4</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.hayakawa-online.co.jp/shop/g/g0000610255/" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈ヴィスティング〉シリーズの日本語版第1作。事件はこの巻で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784150018924&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E7%8C%9F%E7%8A%AC%20%E3%83%A8%E3%83%AB%E3%83%B3%E3%83%BB%E3%83%AA%E3%83%BC%E3%82%A8%E3%83%AB%E3%83%BB%E3%83%9B%E3%83%AB%E3%82%B9%E3%83%88&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784150018924" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-im-traveling-alone">
@@ -978,13 +1057,17 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>オスロ近郊の森で、人形のような服を着せられた6歳の少女が、木に吊るされた姿で見つかる。首には「ひとりで旅をしています」と書かれた札。特別班を率いる警部は、心に傷を負って島に引きこもっていた元同僚の女性刑事を呼び戻す。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>猟奇的な事件と、癖の強い捜査班の人間ドラマが並行して進む、テンポのよい犯罪スリラーです。心に傷を抱えた二人の刑事の関係が、シリーズを通しての読みどころになっています。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>オスロ警察特別班シリーズの第1作</dd></div>
               <div><dt>日本語版</dt><dd>ディスカヴァー文庫（ディスカヴァー・トゥエンティワン）全2巻／中谷友紀子 訳／2019年（単行本は2016年）／ISBN 978-4-7993-2452-3（1巻）</dd></div>
             </dl>
+            <p class="nm-card__series">オスロ警察特別班シリーズの第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784799324523&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%82%AA%E3%82%B9%E3%83%AD%E8%AD%A6%E5%AF%9F%E6%AE%BA%E4%BA%BA%E6%8D%9C%E6%9F%BB%E8%AA%B2%E7%89%B9%E5%88%A5%E7%8F%AD%20%E3%82%A2%E3%82%A4%E3%83%A0%E3%83%BB%E3%83%88%E3%83%A9%E3%83%99%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%BB%E3%82%A2%E3%83%AD%E3%83%BC%E3%83%B3%20%E3%82%B5%E3%83%A0%E3%82%A8%E3%83%AB%E3%83%BB%E3%83%93%E3%83%A7%E3%83%AB%E3%82%AF&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784799324523" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
 
-      <h3 class="nm-country" id="c-iceland"><svg class="nm-flag" viewBox="0 0 25 18" width="19.4" height="14" aria-hidden="true" focusable="false"><rect width="25" height="18" fill="#02529c"/><rect x="7" y="0" width="4" height="18" fill="#fff"/><rect x="0" y="7" width="25" height="4" fill="#fff"/><rect x="8" y="0" width="2" height="18" fill="#dc1e35"/><rect x="0" y="8" width="25" height="2" fill="#dc1e35"/></svg>アイスランド<span>（4作品）</span></h3>
+      <div class="nm-country-band nm-country-band--iceland">
+        <h3 class="nm-country" id="c-iceland"><svg class="nm-flag" viewBox="0 0 25 18" width="19.4" height="14" aria-hidden="true" focusable="false"><rect width="25" height="18" fill="#02529c"/><rect x="7" y="0" width="4" height="18" fill="#fff"/><rect x="0" y="7" width="25" height="4" fill="#fff"/><rect x="8" y="0" width="2" height="18" fill="#dc1e35"/><rect x="0" y="8" width="25" height="2" fill="#dc1e35"/></svg>アイスランド<span>（4作品）</span></h3>
+        <p class="nm-country__lead">人口の少ない島国ならではの、人間関係の近さと閉塞感。過去の事件や家族の記憶が掘り起こされます。</p>
+      </div>
       <figure class="nm-country-img"><img src="assets/images/nordic-country-iceland.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" /></figure>
         <article class="nm-card nm-card--v2" id="n-grafarthogn">
           <p class="nm-card__catch">土の中から出た骨と、緑のコートの女</p>
@@ -1000,10 +1083,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>レイキャヴィク郊外の住宅地で、子どもが人間の骨を拾ってきた。最近埋められたものではない。付近にはかつてサマーハウスがあり、戦時中には英米軍のバラックもあったという。住人の証言に、緑のコートを着た女の姿が浮かび上がる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>過去の家庭内暴力の記憶と、捜査官エーレンデュル自身の家族の問題が重なり、シリーズでも屈指の痛切さをもつ一作です。2003年ガラスの鍵賞、2005年英国推理作家協会賞ゴールド・ダガー受賞。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈エーレンデュル捜査官〉シリーズ（日本語版第2作）</dd></div>
               <div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／柳沢由実子 訳／2016年（単行本は2013年）／ISBN 978-4-488-26604-2</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488266042" target="_blank" rel="noopener">出版社の紹介ページ ↗</a><a href="cwa-gold-dagger.html#c-silence-of-the-grave">CWAダガー賞特集での紹介を読む →</a></p>
+            <p class="nm-card__series">〈エーレンデュル捜査官〉シリーズの日本語版第2作。登場人物の関係を最初から追うなら、日本語版第1作『湿地』から。事件はこの巻でも完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784488266042&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E7%B7%91%E8%A1%A3%E3%81%AE%E5%A5%B3%20%E3%82%A2%E3%83%BC%E3%83%8A%E3%83%AB%E3%83%87%E3%83%A5%E3%83%AB%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%89%E3%83%AA%E3%83%80%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784488266042" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-erlendur">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-marrid-i-stiganum">
@@ -1020,10 +1105,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>恋人との暮らしが唐突に終わり、レイキャヴィク警察を辞めて故郷の町アークラネスに戻ったエルマ。地元の警察で働きはじめてまもなく、観光名所の灯台の近くで女性の遺体が見つかる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>小さな町が隠してきた過去と、エルマ自身の再出発が並行して描かれる、新しい世代のアイスランド・ミステリです。英訳版は英国推理作家協会賞のジョン・クリーシー（ニューブラッド）・ダガーを受賞しました。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>刑事エルマを主人公とするシリーズの第1作</dd></div>
               <div><dt>日本語版</dt><dd>小学館文庫（小学館）／吉田薫 訳／2022年／ISBN 978-4-09-407203-7</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.shogakukan.co.jp/books/09407203" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">刑事エルマを主人公とするシリーズの第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784094072037&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E8%BB%8B%E3%81%BF%20%E3%82%A8%E3%83%B4%E3%82%A1%E3%83%BB%E3%83%93%E3%83%A7%E3%83%AB%E3%82%AF%E3%83%BB%E3%82%A2%E3%82%A4%E3%82%A4%E3%82%B9%E3%83%89%E3%83%83%E3%83%86%E3%82%A3%E3%83%AB&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784094072037" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-thridja-taknid">
@@ -1040,9 +1126,10 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>アイスランド大学で、ドイツ人留学生の遺体が見つかる。両親から真相の究明を依頼されたのは、二人の子をもつ弁護士の女性。被害者が魔女狩りの歴史を研究していたことから、調査はアイスランドの古い魔術の世界へ踏み込んでいく。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>猟奇的な事件と、子育てに追われる主人公のユーモアある日常との落差が独特です。歴史と伝承を絡めた謎解きも楽しめます。アイスランドの魔術や魔女狩りの歴史に興味がある人には、資料を読むような面白さもあるでしょう。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>弁護士の女性を主人公とするシリーズの第1作</dd></div>
               <div><dt>日本語版</dt><dd>集英社文庫（集英社）／戸田裕之 訳（英訳からの翻訳）／2011年／ISBN 978-4-08-760619-5</dd></div>
             </dl>
+            <p class="nm-card__series">弁護士の女性を主人公とするシリーズの第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784087606195&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E9%AD%94%E5%A5%B3%E9%81%8A%E6%88%AF%20%E3%82%A4%E3%83%AB%E3%82%B5%E3%83%BB%E3%82%B7%E3%82%B0%E3%83%AB%E3%82%B6%E3%83%AB%E3%83%89%E3%83%83%E3%83%86%E3%82%A3%E3%83%AB&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784087606195" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-flateyjargata">
@@ -1059,14 +1146,18 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>西アイスランドのフィヨルドに浮かぶフラテイ島。アザラシ猟のために無人島へ渡った少年が、死後かなり時間のたった男性の遺体を見つける。ポケットには、意味の取れない言葉を書いた紙切れが入っていた。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>島に伝わる写本『フラテイの書』と暗号をめぐる謎解きに、島の暮らしと人々の距離感が溶け込みます。素朴な島の時間を味わえる、風変わりな北欧ミステリです。ガラスの鍵賞の候補作（出版社の紹介より）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品</dd></div>
               <div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／北川和代 訳／2013年／ISBN 978-4-488-19603-5</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488196035" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">単発作品。この1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784488196035&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E3%83%95%E3%83%A9%E3%83%86%E3%82%A4%E3%81%AE%E6%9A%97%E5%8F%B7%20%E3%83%B4%E3%82%A3%E3%82%AF%E3%83%88%E3%83%AB%E3%83%BB%E3%82%A2%E3%83%AB%E3%83%8A%E3%83%AB%E3%83%BB%E3%82%A4%E3%83%B3%E3%82%B4%E3%82%A6%E3%83%AB%E3%83%95%E3%82%BD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784488196035" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
 
-      <h3 class="nm-country" id="c-finland"><svg class="nm-flag" viewBox="0 0 18 11" width="22.9" height="14" aria-hidden="true" focusable="false"><rect width="18" height="11" fill="#fff"/><rect x="5" y="0" width="3" height="11" fill="#002f6c"/><rect x="0" y="4" width="18" height="3" fill="#002f6c"/></svg>フィンランド<span>（3作品）</span></h3>
+      <div class="nm-country-band nm-country-band--finland">
+        <h3 class="nm-country" id="c-finland"><svg class="nm-flag" viewBox="0 0 18 11" width="22.9" height="14" aria-hidden="true" focusable="false"><rect width="18" height="11" fill="#fff"/><rect x="5" y="0" width="3" height="11" fill="#002f6c"/><rect x="0" y="4" width="18" height="3" fill="#002f6c"/></svg>フィンランド<span>（3作品）</span></h3>
+        <p class="nm-country__lead">内戦の記憶やロシアとの関係など、ほかの北欧諸国とは違う歴史を背景にした作品が読めます。</p>
+      </div>
       <figure class="nm-country-img"><img src="assets/images/nordic-country-finland.webp" alt="" width="1200" height="675" loading="lazy" decoding="async" /></figure>
         <article class="nm-card nm-card--v2" id="n-luminainen">
           <p class="nm-card__catch">雪深い森で、有名セラピストの遺体</p>
@@ -1082,10 +1173,12 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>エスポー警察の巡査部長マリア・カッリオは、女性限定のセラピーセンターでの講演を頼まれた。数週間後、そのセンターを開いた有名なセラピストが行方不明になり、雪深い森で遺体となって見つかる。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>訳ありの女性たちが集まる館という閉じた舞台と、小柄で率直なマリアの人物像が魅力です。フィンランドの冬の森の冷たさが全編を包みます。フィンランドの「推理の糸口賞」受賞作で、ガラスの鍵賞の候補にもなりました（出版社の紹介より）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>〈マリア・カッリオ〉シリーズの邦訳第1作（原書では4作目）</dd></div>
               <div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／古市真由美 訳／2013年／ISBN 978-4-488-28004-8</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488280048" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">〈マリア・カッリオ〉シリーズ。日本語版はこの作品から（原書では第4作）。事件はこの巻で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784488280048&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E9%9B%AA%E3%81%AE%E5%A5%B3%20%E3%83%AC%E3%83%BC%E3%83%8A%E3%83%BB%E3%83%AC%E3%83%98%E3%83%88%E3%83%A9%E3%82%A4%E3%83%8D%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784488280048" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
+            <p class="nm-card__order"><a href="#s-kallio">シリーズの刊行順を見る →</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-mustamaki">
@@ -1102,10 +1195,11 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>かつて虐殺の舞台となり〈黒が丘〉と呼ばれる場所で、男たちが「処刑」と称して一人の青年を銃殺した。警察は密造酒の取引をめぐる殺人として片づけようとするが、巡査ケッキは事件の陰に、まだ癒えない内戦の傷を見る。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>内戦に敗れた側の人々が鬱屈を抱えたまま暮らす町を舞台に、公正な捜査をしようとする警官の苦悩を描く歴史ミステリです。日本ではあまり知られていないフィンランド近代史に触れられます。「推理の糸口賞」受賞作（出版社の紹介より）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>単発作品として読める</dd></div>
               <div><dt>日本語版</dt><dd>東京創元社（単行本）／古市真由美 訳／2017年／ISBN 978-4-488-01066-9</dd></div>
             </dl>
             <p class="nm-card__links"><a class="is-ext" href="https://www.tsogen.co.jp/np/isbn/9784488010669" target="_blank" rel="noopener">出版社の紹介ページ ↗</a></p>
+            <p class="nm-card__series">単発作品として読めます。事件はこの1冊で完結します。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784488010669&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E5%87%A6%E5%88%91%E3%81%AE%E4%B8%98%20%E3%83%86%E3%82%A3%E3%83%A2%E3%83%BB%E3%82%B5%E3%83%B3%E3%83%89%E3%83%99%E3%83%AA&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784488010669" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
         <article class="nm-card nm-card--v2" id="n-tappajan-nakoinen-mies">
@@ -1122,9 +1216,10 @@
             <p class="nm-card__text"><span class="nm-card__label">あらすじ</span>ロシアから移り住んだイングリア系フィンランド人のヴィクトルは、ヘルシンキで小さな事業を営みながら、同じ境遇の人々の暮らしを手助けしている。そんな彼のもとに、古美術商から、行方のわからない妻を捜してほしいという報酬のよい依頼が舞い込む。</p>
             <p class="nm-card__why"><span class="nm-card__label">読みどころ</span>ロシアとフィンランド、二つの国のあいだを生きる主人公の目を通して、ヘルシンキの裏社会と移民の暮らしが描かれます。犯罪小説の緊張感と、境界に生きる人々へのまなざしが同居する一冊です。著者は2007年にガラスの鍵賞を受賞しています（受賞作はシリーズの別作品）。</p>
             <dl class="nm-card__info">
-              <div><dt>シリーズ</dt><dd>ヴィクトルを主人公とするシリーズの第1作</dd></div>
               <div><dt>日本語版</dt><dd>集英社文庫（集英社）／古市真由美 訳／2014年／ISBN 978-4-08-760686-7</dd></div>
             </dl>
+            <p class="nm-card__series">ヴィクトルを主人公とするシリーズの第1作。ここから読み始めれば、登場人物の関係を最初から追えます。</p>
+            <p class="nm-card__find"><span class="nm-card__find-label">この作品を探す</span><a href="https://www.amazon.co.jp/s?k=9784087606867&amp;i=stripbooks" target="_blank" rel="noopener">紙の本 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://www.amazon.co.jp/s?k=%E6%AE%BA%E4%BA%BA%E8%80%85%E3%81%AE%E9%A1%94%E3%82%92%E3%81%97%E3%81%9F%E7%94%B7%20%E3%83%9E%E3%83%83%E3%83%86%E3%82%A3%E3%83%BB%E3%83%AD%E3%83%B3%E3%82%AB&amp;i=digital-text" target="_blank" rel="noopener">Kindle版 ↗</a><span class="sep" aria-hidden="true">｜</span><a href="https://calil.jp/search?q=9784087606867" target="_blank" rel="noopener">図書館で探す（カーリル）↗</a></p>
           </div>
         </article>
       </div>
@@ -1213,17 +1308,17 @@
         <table class="nm-table">
           <thead><tr><th>シリーズ</th><th>入口の1冊と読み順のメモ</th></tr></thead>
           <tbody>
-            <tr><td>刑事マルティン・ベック</td><td><a href="#n-roseanna">『ロセアンナ』</a>が全10作の第1作。</td></tr>
-            <tr><td>刑事ヴァランダー</td><td><a href="#n-faceless-killers">『殺人者の顔』</a>が第1作。次点の『目くらましの道』は同じシリーズの5作目です。</td></tr>
-            <tr><td>ミレニアム</td><td><a href="#n-millennium-1">『ミレニアム1 ドラゴン・タトゥーの女』</a>から。第3部までがラーソンの作で、第4部以降は別の作家が書き継いでいます。</td></tr>
-            <tr><td>特捜部Q</td><td><a href="#n-kvinden-i-buret">『特捜部Q―檻の中の女―』</a>が第1作。次点の『特捜部Q―Pからのメッセージ―』は第3作です。</td></tr>
-            <tr><td>エーレンデュル捜査官</td><td>日本語版は<a href="#n-myrin">『湿地』</a>→<a href="#n-grafarthogn">『緑衣の女』</a>→『声』の順に刊行。原書では『湿地』がシリーズ3作目です。</td></tr>
-            <tr><td>刑事ハリー・ホーレ</td><td>原書の第1作は<a href="#n-flaggermusmannen">『ザ・バット 神話の殺人』</a>。<a href="#n-snomannen">『スノーマン』</a>は原書7作目ですが、単独でも楽しめます。</td></tr>
-            <tr><td>グレーンス警部</td><td><a href="#n-odjuret">『制裁』</a>が第1作。次点の『三秒間の死角』も同じシリーズです。</td></tr>
-            <tr><td>エーランド島四部作</td><td><a href="#n-skumtimmen">『黄昏に眠る秋』</a>→『冬の灯台が語るとき』の順に。</td></tr>
-            <tr><td>マリア・カッリオ</td><td>日本語版は<a href="#n-luminainen">『雪の女』</a>→『氷の娘』の順。原書では『雪の女』が4作目です。</td></tr>
-            <tr><td>エリカ&amp;パトリック事件簿</td><td><a href="#n-isprinsessan">『氷姫 エリカ&amp;パトリック事件簿』</a>が第1作。</td></tr>
-            <tr><td>ヨーナ・リンナ警部</td><td><a href="#n-hypnotisoren">『催眠』</a>が第1作。</td></tr>
+            <tr id="s-beck"><td>刑事マルティン・ベック</td><td><a href="#n-roseanna">『ロセアンナ』</a>が全10作の第1作。</td></tr>
+            <tr id="s-wallander"><td>刑事ヴァランダー</td><td><a href="#n-faceless-killers">『殺人者の顔』</a>が第1作。次点の『目くらましの道』は同じシリーズの5作目です。</td></tr>
+            <tr id="s-millennium"><td>ミレニアム</td><td><a href="#n-millennium-1">『ミレニアム1 ドラゴン・タトゥーの女』</a>から。第3部までがラーソンの作で、第4部以降は別の作家が書き継いでいます。</td></tr>
+            <tr id="s-q"><td>特捜部Q</td><td><a href="#n-kvinden-i-buret">『特捜部Q―檻の中の女―』</a>が第1作。次点の『特捜部Q―Pからのメッセージ―』は第3作です。</td></tr>
+            <tr id="s-erlendur"><td>エーレンデュル捜査官</td><td>日本語版は<a href="#n-myrin">『湿地』</a>→<a href="#n-grafarthogn">『緑衣の女』</a>→『声』の順に刊行。原書では『湿地』がシリーズ3作目です。</td></tr>
+            <tr id="s-harry"><td>刑事ハリー・ホーレ</td><td>原書の第1作は<a href="#n-flaggermusmannen">『ザ・バット 神話の殺人』</a>。<a href="#n-snomannen">『スノーマン』</a>は原書7作目ですが、単独でも楽しめます。</td></tr>
+            <tr id="s-grens"><td>グレーンス警部</td><td><a href="#n-odjuret">『制裁』</a>が第1作。次点の『三秒間の死角』も同じシリーズです。</td></tr>
+            <tr id="s-oland"><td>エーランド島四部作</td><td><a href="#n-skumtimmen">『黄昏に眠る秋』</a>→『冬の灯台が語るとき』の順に。</td></tr>
+            <tr id="s-kallio"><td>マリア・カッリオ</td><td>日本語版は<a href="#n-luminainen">『雪の女』</a>→『氷の娘』の順。原書では『雪の女』が4作目です。</td></tr>
+            <tr id="s-erica"><td>エリカ&amp;パトリック事件簿</td><td><a href="#n-isprinsessan">『氷姫 エリカ&amp;パトリック事件簿』</a>が第1作。</td></tr>
+            <tr id="s-joona"><td>ヨーナ・リンナ警部</td><td><a href="#n-hypnotisoren">『催眠』</a>が第1作。</td></tr>
           </tbody>
         </table>
       </div>
