@@ -381,6 +381,13 @@
     .ed-return { margin: 14px 0 0; }
     .ed-return a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; }
     .ed-card--short .nm-card__links { margin-top: 8px; }
+    @media (min-width: 641px) {
+      .ed-card--short { display: block; }
+      .ed-card--short .ed-card__top { display: flex; gap: 22px; align-items: flex-start; margin: 0 0 18px; }
+      .ed-card--short .ed-card__head, .ed-card--short .ed-card__bottom { display: block; }
+      .ed-card--short .ed-card__cover { flex: 0 0 184px; margin: 0; }
+      .ed-card--short .ed-card__bottom > * { max-inline-size: 40ic; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       a.ed-wl__card { transition: none; }
@@ -1243,8 +1250,13 @@
       <p>おすすめ30選以外の邦訳作品を年代別に紹介します。書店と図書館の検索先から、販売状況や所蔵を確認できます。</p>
       <h3 class="ed-theme">2010年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2016">
-        <h4 class="ed-card__title">『地中の記憶』</h4>
-        <p class="ed-card__meta">ローリー・ロイ ｜ 2016年受賞 <span lang="en">／ Let Me Die in His Footsteps</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/612004.jpg" width="1470" height="2560" alt="『地中の記憶』の書影（ローリー・ロイ）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『地中の記憶』</h4>
+            <p class="ed-card__meta">ローリー・ロイ ｜ 2016年受賞 <span lang="en">／ Let Me Die in His Footsteps</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ケンタッキーの田舎町。若い女性が井戸で見たものをきっかけに、過去の事件と家族の秘密が次の世代に影を落とす。二世代の女性を軸にしたゴシック風のサスペンス。</p>
 
@@ -1253,8 +1265,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2013">
-        <h4 class="ed-card__title">『夜に生きる』</h4>
-        <p class="ed-card__meta">デニス・ルヘイン ｜ 2013年受賞 <span lang="en">／ Live by Night</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/211869.jpg" width="600" height="1045" alt="『夜に生きる』の書影（デニス・ルヘイン）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『夜に生きる』</h4>
+            <p class="ed-card__meta">デニス・ルヘイン ｜ 2013年受賞 <span lang="en">／ Live by Night</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">禁酒法時代のボストンで育ったジョー・コグリンは、裏社会に入り、やがてフロリダの酒の密売へと足を踏み入れる。犯罪組織の栄枯盛衰と、そこに生きる人々を描く時代小説。</p>
 
@@ -1263,8 +1280,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2012">
-        <h4 class="ed-card__title">『喪失』</h4>
-        <p class="ed-card__meta">モー・ヘイダー ｜ 2012年受賞 <span lang="en">／ Gone</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/610383.jpg" width="600" height="1046" alt="『喪失』の書影（モー・ヘイダー）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『喪失』</h4>
+            <p class="ed-card__meta">モー・ヘイダー ｜ 2012年受賞 <span lang="en">／ Gone</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">子どもを乗せた車が奪われる事件が起きる。刑事ジャック・キャフェリーと潜水捜査員フリー・マーリーが犯人を追う。捜査の手がかりと子どもの安否を軸にした警察スリラー。</p>
 
@@ -1273,8 +1295,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2011">
-        <h4 class="ed-card__title">『解錠師』</h4>
-        <p class="ed-card__meta">スティーヴ・ハミルトン ｜ 2011年受賞 <span lang="en">／ The Lock Artist</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/610305.jpg" width="600" height="1040" alt="『解錠師』の書影（スティーヴ・ハミルトン）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『解錠師』</h4>
+            <p class="ed-card__meta">スティーヴ・ハミルトン ｜ 2011年受賞 <span lang="en">／ The Lock Artist</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">言葉を発しない少年マイクには、錠を開ける才能があった。金庫破りを教わり、犯罪者たちの仕事に巻き込まれていく。技術を身につける面白さと、少年の成長が重なる犯罪小説。</p>
 
@@ -1284,8 +1311,13 @@
       </article>
       <h3 class="ed-theme">2000年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2009">
-        <h4 class="ed-card__title">『ブルー・ヘヴン』</h4>
-        <p class="ed-card__meta">C・J・ボックス ｜ 2009年受賞 <span lang="en">／ Blue Heaven</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ブルー・ヘヴン</span><span class="no-cover__rule"></span><span class="no-cover__author">C・J・ボックス</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ブルー・ヘヴン』</h4>
+            <p class="ed-card__meta">C・J・ボックス ｜ 2009年受賞 <span lang="en">／ Blue Heaven</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">アイダホの山間部で、きょうだいが殺人を目撃する。子どもたちをかくまう牧場主は、追手から二人を守ろうとする。広大な土地を舞台に、限られた時間で進む追跡劇。</p>
 
@@ -1294,8 +1326,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2008">
-        <h4 class="ed-card__title">『川は静かに流れ』</h4>
-        <p class="ed-card__meta">ジョン・ハート ｜ 2008年受賞 <span lang="en">／ Down River</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/610429.jpg" width="600" height="887" alt="『川は静かに流れ』の書影（ジョン・ハート）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『川は静かに流れ』</h4>
+            <p class="ed-card__meta">ジョン・ハート ｜ 2008年受賞 <span lang="en">／ Down River</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">殺人の疑いをかけられた過去を持つアダムが、ノースカロライナの故郷へ戻る。新たな事件が起こり、家族や町の人々との古い確執がよみがえる。帰郷を軸にした南部の犯罪小説。</p>
 
@@ -1304,8 +1341,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2006">
-        <h4 class="ed-card__title">『市民ヴィンス』</h4>
-        <p class="ed-card__meta">ジェス・ウォルター ｜ 2006年受賞 <span lang="en">／ Citizen Vince</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">市民ヴィンス</span><span class="no-cover__rule"></span><span class="no-cover__author">ジェス・ウォルター</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『市民ヴィンス』</h4>
+            <p class="ed-card__meta">ジェス・ウォルター ｜ 2006年受賞 <span lang="en">／ Citizen Vince</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">証人保護を受けてスポケーンで暮らすヴィンスに、かつての犯罪の影が迫る。折しも大統領選のさなか、自分の一票をどう使うかも彼の問題になる。犯罪と市民としての再出発が交わる一作。</p>
 
@@ -1314,8 +1356,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2005">
-        <h4 class="ed-card__title">『カリフォルニア・ガール』</h4>
-        <p class="ed-card__meta">T・ジェファーソン・パーカー ｜ 2005年受賞 <span lang="en">／ California Girl</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">カリフォルニア・ガール</span><span class="no-cover__rule"></span><span class="no-cover__author">T・ジェファーソン・パーカー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『カリフォルニア・ガール』</h4>
+            <p class="ed-card__meta">T・ジェファーソン・パーカー ｜ 2005年受賞 <span lang="en">／ California Girl</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">オレンジの出荷場跡で若い女性が殺される。捜査にあたる刑事は、事件を追ううちに地元の人々や自分の家族の過去に触れていく。1960年代カリフォルニアの変化を背景にした犯罪小説。</p>
 
@@ -1324,8 +1371,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2002">
-        <h4 class="ed-card__title">『サイレント・ジョー』</h4>
-        <p class="ed-card__meta">T・ジェファーソン・パーカー ｜ 2002年受賞 <span lang="en">／ Silent Joe</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">サイレント・ジョー</span><span class="no-cover__rule"></span><span class="no-cover__author">T・ジェファーソン・パーカー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『サイレント・ジョー』</h4>
+            <p class="ed-card__meta">T・ジェファーソン・パーカー ｜ 2002年受賞 <span lang="en">／ Silent Joe</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">養父のもとで育ったジョーは、その死の真相を独自に追う。調べるほど、家族への思いと、養父について知っていたことが揺らぎ始める。語り手の来歴が捜査に重なるサスペンス。</p>
 
@@ -1334,8 +1386,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2000">
-        <h4 class="ed-card__title">『骨』</h4>
-        <p class="ed-card__meta">ジャン・バーク ｜ 2000年受賞 <span lang="en">／ Bones</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">骨</span><span class="no-cover__rule"></span><span class="no-cover__author">ジャン・バーク</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『骨』</h4>
+            <p class="ed-card__meta">ジャン・バーク ｜ 2000年受賞 <span lang="en">／ Bones</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">昔の連続殺人犯が、記者アイリーン・ケリーを含む一行を遺体の埋葬場所へ案内する。人里離れた山中で調査は一変する。過去の事件の掘り起こしと山中の緊迫が重なるスリラー。</p>
 
@@ -1345,8 +1402,13 @@
       </article>
       <h3 class="ed-theme">1990年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1999">
-        <h4 class="ed-card__title">『記憶なき殺人』</h4>
-        <p class="ed-card__meta">ロバート・クラーク ｜ 1999年受賞 <span lang="en">／ Mr. White&#x27;s Confession</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">記憶なき殺人</span><span class="no-cover__rule"></span><span class="no-cover__author">ロバート・クラーク</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『記憶なき殺人』</h4>
+            <p class="ed-card__meta">ロバート・クラーク ｜ 1999年受賞 <span lang="en">／ Mr. White&#x27;s Confession</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">連続殺人の容疑者ホワイトには、記憶が抜け落ちることがある。自白の経緯に疑問を抱いた警部補は、彼の日記を手がかりに事件を見直す。記憶と証言の頼りなさを扱う犯罪小説。</p>
 
@@ -1355,8 +1417,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1998">
-        <h4 class="ed-card__title">『シマロン・ローズ』</h4>
-        <p class="ed-card__meta">ジェイムズ・リー・バーク ｜ 1998年受賞 <span lang="en">／ Cimarron Rose</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">シマロン・ローズ</span><span class="no-cover__rule"></span><span class="no-cover__author">ジェイムズ・リー・バーク</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『シマロン・ローズ』</h4>
+            <p class="ed-card__meta">ジェイムズ・リー・バーク ｜ 1998年受賞 <span lang="en">／ Cimarron Rose</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">テキサスの弁護士ビリー・ボブ・ホランドは、殺人の罪に問われた息子を救おうとする。事件の弁護は、彼自身の過去と向き合う仕事にもなる。法廷と家族の問題が重なるシリーズ第1作。</p>
 
@@ -1365,8 +1432,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1996">
-        <h4 class="ed-card__title">『敵手』</h4>
-        <p class="ed-card__meta">ディック・フランシス ｜ 1996年受賞 <span lang="en">／ Come to Grief</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/611163.jpg" width="1355" height="1920" alt="『敵手』の書影（ディック・フランシス）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『敵手』</h4>
+            <p class="ed-card__meta">ディック・フランシス ｜ 1996年受賞 <span lang="en">／ Come to Grief</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">元騎手の私立探偵シッド・ハレーは、競走馬をめぐる事件で親しい人物に疑いを抱く。証拠を追うほど友情と仕事の折り合いが難しくなる。競馬界を舞台にした私立探偵小説。</p>
 
@@ -1375,8 +1447,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1995">
-        <h4 class="ed-card__title">『処刑前夜』</h4>
-        <p class="ed-card__meta">M・W・ウォーカー ｜ 1995年受賞 <span lang="en">／ The Red Scream</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">処刑前夜</span><span class="no-cover__rule"></span><span class="no-cover__author">M・W・ウォーカー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『処刑前夜』</h4>
+            <p class="ed-card__meta">M・W・ウォーカー ｜ 1995年受賞 <span lang="en">／ The Red Scream</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">犯罪記者モリー・ケイツが取材した連続殺人犯の死刑執行が迫るなか、別の事件が過去の取材を揺さぶる。記者の調査と処刑までの時間が並行して進むサスペンス。</p>
 
@@ -1385,8 +1462,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1993">
-        <h4 class="ed-card__title">『密造人の娘』</h4>
-        <p class="ed-card__meta">マーガレット・マロン ｜ 1993年受賞 <span lang="en">／ Bootlegger&#x27;s Daughter</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/611506.jpg" width="1730" height="2560" alt="『密造人の娘』の書影（マーガレット・マロン）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『密造人の娘』</h4>
+            <p class="ed-card__meta">マーガレット・マロン ｜ 1993年受賞 <span lang="en">／ Bootlegger&#x27;s Daughter</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ノースカロライナの弁護士デボラ・ノットは、選挙戦のさなか、かつての殺人事件を調べ直すことになる。地元の家族関係や共同体のしがらみが捜査に絡むシリーズ第1作。</p>
 
@@ -1395,8 +1477,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1992">
-        <h4 class="ed-card__title">『倒錯の舞踏』</h4>
-        <p class="ed-card__meta">ローレンス・ブロック ｜ 1992年受賞 <span lang="en">／ A Dance at the Slaughterhouse</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">倒錯の舞踏</span><span class="no-cover__rule"></span><span class="no-cover__author">ローレンス・ブロック</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『倒錯の舞踏』</h4>
+            <p class="ed-card__meta">ローレンス・ブロック ｜ 1992年受賞 <span lang="en">／ A Dance at the Slaughterhouse</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">私立探偵マット・スカダーは、殺人事件の調査から、暴力を記録した映像に行き着く。依頼を追う探偵の目を通して、ニューヨークの犯罪の裏側を描くハードボイルド。</p>
 
@@ -1405,8 +1492,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1991">
-        <h4 class="ed-card__title">『ニューオーリンズの葬送』</h4>
-        <p class="ed-card__meta">ジュリー・スミス ｜ 1991年受賞 <span lang="en">／ New Orleans Mourning</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ニューオーリンズの葬送</span><span class="no-cover__rule"></span><span class="no-cover__author">ジュリー・スミス</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ニューオーリンズの葬送』</h4>
+            <p class="ed-card__meta">ジュリー・スミス ｜ 1991年受賞 <span lang="en">／ New Orleans Mourning</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ニューオーリンズの謝肉祭で、祭りの王に選ばれた有力者が殺される。警官スキップ・ラングドンは、華やいだ街の裏で一族の事情を探る。祭礼と地元社会を生かした警察小説。</p>
 
@@ -1416,8 +1508,13 @@
       </article>
       <h3 class="ed-theme">1980年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1989">
-        <h4 class="ed-card__title">『ツンドラの殺意』</h4>
-        <p class="ed-card__meta">スチュアート・M・カミンスキー ｜ 1989年受賞 <span lang="en">／ A Cold Red Sunrise</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ツンドラの殺意</span><span class="no-cover__rule"></span><span class="no-cover__author">スチュアート・M・カミンスキー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ツンドラの殺意』</h4>
+            <p class="ed-card__meta">スチュアート・M・カミンスキー ｜ 1989年受賞 <span lang="en">／ A Cold Red Sunrise</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ソ連の刑事ロストニコフが、極寒のシベリアで起きた殺人事件の捜査に向かう。土地の隔絶と組織の力関係が刑事の仕事にのしかかる、冷戦期の警察小説。</p>
 
@@ -1426,8 +1523,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1986">
-        <h4 class="ed-card__title">『容疑者』</h4>
-        <p class="ed-card__meta">L・R・ライト ｜ 1986年受賞 <span lang="en">／ The Suspect</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">容疑者</span><span class="no-cover__rule"></span><span class="no-cover__author">L・R・ライト</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『容疑者』</h4>
+            <p class="ed-card__meta">L・R・ライト ｜ 1986年受賞 <span lang="en">／ The Suspect</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">カナダ西海岸の小さな町で老人が殺され、騎馬警察のカール・アルバーグが捜査する。事件の謎と並んで、犯人や捜査官の日々の心理にも目を向けるシリーズ第1作。</p>
 
@@ -1436,8 +1538,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1985">
-        <h4 class="ed-card__title">『女刑事の死』</h4>
-        <p class="ed-card__meta">ロス・トーマス ｜ 1985年受賞 <span lang="en">／ Briar Patch</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">女刑事の死</span><span class="no-cover__rule"></span><span class="no-cover__author">ロス・トーマス</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『女刑事の死』</h4>
+            <p class="ed-card__meta">ロス・トーマス ｜ 1985年受賞 <span lang="en">／ Briar Patch</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">女刑事が爆殺され、兄が故郷に戻って死の真相を追う。妹の捜査をたどるうちに、地元の人脈と過去の因縁が絡み合う。地方都市の権力関係を描く犯罪小説。</p>
 
@@ -1446,8 +1553,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1984">
-        <h4 class="ed-card__title">『ラブラバ』</h4>
-        <p class="ed-card__meta">エルモア・レナード ｜ 1984年受賞 <span lang="en">／ La Brava</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/612357.jpg" width="1468" height="2560" alt="『ラブラバ』の書影（エルモア・レナード）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ラブラバ』</h4>
+            <p class="ed-card__meta">エルモア・レナード ｜ 1984年受賞 <span lang="en">／ La Brava</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">元シークレットサービスのラブラバは、マイアミで往年の映画女優と出会い、彼女をめぐる企みに巻き込まれる。映画への憧れと、犯罪者たちの駆け引きが交わる。</p>
 
@@ -1456,8 +1568,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1983">
-        <h4 class="ed-card__title">『ケープ・コッド危険水域』</h4>
-        <p class="ed-card__meta">リック・ボイヤー ｜ 1983年受賞 <span lang="en">／ Billingsgate Shoal</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ケープ・コッド危険水域</span><span class="no-cover__rule"></span><span class="no-cover__author">リック・ボイヤー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ケープ・コッド危険水域』</h4>
+            <p class="ed-card__meta">リック・ボイヤー ｜ 1983年受賞 <span lang="en">／ Billingsgate Shoal</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ケープ・コッド沖で漁船が座礁し、調査に向かった若い潜水士が死ぬ。友人のドク・アダムズは、その死を追って海辺に隠された取引に近づく。海と土地の地形が事件に絡む冒険ミステリ。</p>
 
@@ -1466,8 +1583,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1982">
-        <h4 class="ed-card__title">『キラーバード、急襲』</h4>
-        <p class="ed-card__meta">ウィリアム・ベイヤー ｜ 1982年受賞 <span lang="en">／ Peregrine</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">キラーバード、急襲</span><span class="no-cover__rule"></span><span class="no-cover__author">ウィリアム・ベイヤー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『キラーバード、急襲』</h4>
+            <p class="ed-card__meta">ウィリアム・ベイヤー ｜ 1982年受賞 <span lang="en">／ Peregrine</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ニューヨークで、ハヤブサが人を襲う事件が起きる。刑事ジャネックは、この異様な襲撃を引き起こした人物を追う。猛禽を使った犯罪と都市の捜査を組み合わせたスリラー。</p>
 
@@ -1476,8 +1598,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1981">
-        <h4 class="ed-card__title">『利腕』</h4>
-        <p class="ed-card__meta">ディック・フランシス ｜ 1981年受賞 <span lang="en">／ Whip Hand</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/611094.jpg" width="600" height="857" alt="『利腕』の書影（ディック・フランシス）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『利腕』</h4>
+            <p class="ed-card__meta">ディック・フランシス ｜ 1981年受賞 <span lang="en">／ Whip Hand</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">元騎手で探偵のシッド・ハレーのもとに、競馬をめぐる複数の依頼が持ち込まれる。選手時代の負傷を抱えながら、勝負の裏に隠れた不正を追う。</p>
 
@@ -1486,8 +1613,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1980">
-        <h4 class="ed-card__title">『ラインゴルト特急の男』</h4>
-        <p class="ed-card__meta">アーサー・メイリング ｜ 1980年受賞 <span lang="en">／ The Rheingold Route</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ラインゴルト特急の男</span><span class="no-cover__rule"></span><span class="no-cover__author">アーサー・メイリング</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ラインゴルト特急の男』</h4>
+            <p class="ed-card__meta">アーサー・メイリング ｜ 1980年受賞 <span lang="en">／ The Rheingold Route</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">元米財務省職員のコクランは、英国の貴族から財産をスイスへ運ぶよう依頼される。大金を横取りしようとする者が、欧州へ渡る彼を待ち受ける。運び屋と追手の動きを交互に追うサスペンス。</p>
 
@@ -1497,8 +1629,13 @@
       </article>
       <h3 class="ed-theme">1970年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1978">
-        <h4 class="ed-card__title">『亡命詩人、雨に消ゆ』</h4>
-        <p class="ed-card__meta">ウィリアム・H・ハラハン ｜ 1978年受賞 <span lang="en">／ Catch Me: Kill Me</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">亡命詩人、雨に消ゆ</span><span class="no-cover__rule"></span><span class="no-cover__author">ウィリアム・H・ハラハン</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『亡命詩人、雨に消ゆ』</h4>
+            <p class="ed-card__meta">ウィリアム・H・ハラハン ｜ 1978年受賞 <span lang="en">／ Catch Me: Kill Me</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">亡命したソ連の詩人が姿を消し、その行方をめぐって情報機関が動き出す。詩人を追う複数の思惑が交錯する、冷戦下のスパイ小説。</p>
 
@@ -1507,8 +1644,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1976">
-        <h4 class="ed-card__title">『ホップスコッチ』</h4>
-        <p class="ed-card__meta">ブライアン・ガーフィールド ｜ 1976年受賞 <span lang="en">／ Hopscotch</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ホップスコッチ</span><span class="no-cover__rule"></span><span class="no-cover__author">ブライアン・ガーフィールド</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ホップスコッチ』</h4>
+            <p class="ed-card__meta">ブライアン・ガーフィールド ｜ 1976年受賞 <span lang="en">／ Hopscotch</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">現場を離れたCIA工作員が、情報機関の秘密を暴く原稿を送りつける。追われると承知で始めた計画を、追手との知恵比べとして描く。</p>
 
@@ -1517,8 +1659,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1975">
-        <h4 class="ed-card__title">『法王の身代金』</h4>
-        <p class="ed-card__meta">ジョン・クリアリー ｜ 1975年受賞 <span lang="en">／ Peter&#x27;s Pence</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">法王の身代金</span><span class="no-cover__rule"></span><span class="no-cover__author">ジョン・クリアリー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『法王の身代金』</h4>
+            <p class="ed-card__meta">ジョン・クリアリー ｜ 1975年受賞 <span lang="en">／ Peter&#x27;s Pence</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">アイルランド系米国人の記者が、IRAによるバチカンの財宝を狙う計画に関わる。宗教と政治を背景に、作戦とその行方を追うサスペンス。</p>
 
@@ -1527,8 +1674,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1973">
-        <h4 class="ed-card__title">『リンガラ・コード』</h4>
-        <p class="ed-card__meta">ウォーレン・キーファー ｜ 1973年受賞 <span lang="en">／ The Lingala Code</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">リンガラ・コード</span><span class="no-cover__rule"></span><span class="no-cover__author">ウォーレン・キーファー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『リンガラ・コード』</h4>
+            <p class="ed-card__meta">ウォーレン・キーファー ｜ 1973年受賞 <span lang="en">／ The Lingala Code</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">独立直後のコンゴで、米国の工作員が殺された同僚の死を調べる。ひとりの死の真相を追ううちに、情報機関や資源をめぐる各国の思惑が浮かび上がる。</p>
 
@@ -1537,8 +1689,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1970">
-        <h4 class="ed-card__title">『罰金』</h4>
-        <p class="ed-card__meta">ディック・フランシス ｜ 1970年受賞 <span lang="en">／ Forfeit</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/610815.jpg" width="600" height="864" alt="『罰金』の書影（ディック・フランシス）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『罰金』</h4>
+            <p class="ed-card__meta">ディック・フランシス ｜ 1970年受賞 <span lang="en">／ Forfeit</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">競馬を担当する記者は、同僚の死をきっかけに、出走取り消しと賭けをめぐる不正を探り始める。競馬新聞の仕事と競馬界の裏側が事件につながる。</p>
 
@@ -1548,8 +1705,13 @@
       </article>
       <h3 class="ed-theme">1960年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1969">
-        <h4 class="ed-card__title">『緊急の場合は』</h4>
-        <p class="ed-card__meta">ジェフリイ・ハドスン（マイクル・クライトン） ｜ 1969年受賞 <span lang="en">／ A Case of Need</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://www.hayakawa-online.co.jp/img/goods/L/611204.jpg" width="1786" height="2560" alt="『緊急の場合は』の書影（ジェフリイ・ハドスン（マイクル・クライトン））" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『緊急の場合は』</h4>
+            <p class="ed-card__meta">ジェフリイ・ハドスン（マイクル・クライトン） ｜ 1969年受賞 <span lang="en">／ A Case of Need</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">若い女性の死で友人の医師が逮捕され、病理医が経緯を調べる。医療現場の判断や当時の中絶をめぐる事情が、謎解きそのものに食い込む医療ミステリ。</p>
 
@@ -1558,8 +1720,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1968">
-        <h4 class="ed-card__title">『我輩はカモである』</h4>
-        <p class="ed-card__meta">ドナルド・E・ウェストレイク ｜ 1968年受賞 <span lang="en">／ God Save the Mark</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">我輩はカモである</span><span class="no-cover__rule"></span><span class="no-cover__author">ドナルド・E・ウェストレイク</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『我輩はカモである』</h4>
+            <p class="ed-card__meta">ドナルド・E・ウェストレイク ｜ 1968年受賞 <span lang="en">／ God Save the Mark</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">だまされやすい男が、思いがけず遺産を手にして詐欺師たちに狙われる。騙す側の計画が次々に入り乱れる、喜劇色の強い犯罪小説。</p>
 
@@ -1568,8 +1735,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1967">
-        <h4 class="ed-card__title">『雨の国の王者』</h4>
-        <p class="ed-card__meta">ニコラス・フリーリング ｜ 1967年受賞 <span lang="en">／ The King of the Rainy Country</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">雨の国の王者</span><span class="no-cover__rule"></span><span class="no-cover__author">ニコラス・フリーリング</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『雨の国の王者』</h4>
+            <p class="ed-card__meta">ニコラス・フリーリング ｜ 1967年受賞 <span lang="en">／ The King of the Rainy Country</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">アムステルダムの刑事ヴァン・デル・ヴァルクが、消息を絶った富豪を探す。冒頭に描かれる刑事の負傷へ、失踪の捜査がどうつながるかを遡ってたどる。</p>
 
@@ -1578,8 +1750,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1966">
-        <h4 class="ed-card__title">『不死鳥を倒せ』</h4>
-        <p class="ed-card__meta">アダム・ホール ｜ 1966年受賞 <span lang="en">／ The Quiller Memorandum</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">不死鳥を倒せ</span><span class="no-cover__rule"></span><span class="no-cover__author">アダム・ホール</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『不死鳥を倒せ』</h4>
+            <p class="ed-card__meta">アダム・ホール ｜ 1966年受賞 <span lang="en">／ The Quiller Memorandum</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">英国の工作員クィラーがベルリンで、戦後も生き残ったナチの組織を探る。敵味方の判別が難しい街を舞台にした、シリーズ第1作のスパイ小説。</p>
 
@@ -1588,8 +1765,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1964">
-        <h4 class="ed-card__title">『真昼の翳』</h4>
-        <p class="ed-card__meta">エリック・アンブラー ｜ 1964年受賞 <span lang="en">／ The Light of Day</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">真昼の翳</span><span class="no-cover__rule"></span><span class="no-cover__author">エリック・アンブラー</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『真昼の翳』</h4>
+            <p class="ed-card__meta">エリック・アンブラー ｜ 1964年受賞 <span lang="en">／ The Light of Day</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">イスタンブールで仕事を引き受けた小悪党が、宝物を狙う計画に巻き込まれる。豪胆な犯罪者よりも、窮地を切り抜けようとする小人物の視点が面白い。</p>
 
@@ -1598,8 +1780,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1963">
-        <h4 class="ed-card__title">『死と陽気な女』</h4>
-        <p class="ed-card__meta">エリス・ピーターズ ｜ 1963年受賞 <span lang="en">／ Death and the Joyful Woman</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">死と陽気な女</span><span class="no-cover__rule"></span><span class="no-cover__author">エリス・ピーターズ</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『死と陽気な女』</h4>
+            <p class="ed-card__meta">エリス・ピーターズ ｜ 1963年受賞 <span lang="en">／ Death and the Joyful Woman</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">酒造家の周辺で殺人が起き、刑事フェルスが捜査に乗り出す。事件を追う刑事と、容疑者をめぐって動く家族の視点が交差する。</p>
 
@@ -1608,8 +1795,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1962">
-        <h4 class="ed-card__title">『ギデオンと放火魔』</h4>
-        <p class="ed-card__meta">J・J・マリック ｜ 1962年受賞 <span lang="en">／ Gideon&#x27;s Fire</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ギデオンと放火魔</span><span class="no-cover__rule"></span><span class="no-cover__author">J・J・マリック</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ギデオンと放火魔』</h4>
+            <p class="ed-card__meta">J・J・マリック ｜ 1962年受賞 <span lang="en">／ Gideon&#x27;s Fire</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">ロンドンで放火をはじめとする複数の事件が重なる。ギデオン警視のもとに集まる報告を通じて、ひとつの街の警察が同時に多くの事件を扱う姿を描く。</p>
 
@@ -1618,8 +1810,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1961">
-        <h4 class="ed-card__title">『犯罪の進行』</h4>
-        <p class="ed-card__meta">ジュリアン・シモンズ ｜ 1961年受賞 <span lang="en">／ The Progress of a Crime</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">犯罪の進行</span><span class="no-cover__rule"></span><span class="no-cover__author">ジュリアン・シモンズ</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『犯罪の進行』</h4>
+            <p class="ed-card__meta">ジュリアン・シモンズ ｜ 1961年受賞 <span lang="en">／ The Progress of a Crime</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">地方の新聞記者が、祭りの夜に起きた殺人を目撃する。少年たちが事件に関わるなか、捜査や報道が真相にどう近づくかを追うリアリズム寄りの犯罪小説。</p>
 
@@ -1629,8 +1826,13 @@
       </article>
       <h3 class="ed-theme">1950年代</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1959">
-        <h4 class="ed-card__title">『第八の地獄』</h4>
-        <p class="ed-card__meta">スタンリイ・エリン ｜ 1959年受賞 <span lang="en">／ The Eighth Circle</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">第八の地獄</span><span class="no-cover__rule"></span><span class="no-cover__author">スタンリイ・エリン</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『第八の地獄』</h4>
+            <p class="ed-card__meta">スタンリイ・エリン ｜ 1959年受賞 <span lang="en">／ The Eighth Circle</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">私立探偵マレー・カークは、収賄容疑のかかった若い警官の弁護に協力する。調査を進めるほど、ニューヨークの賭博と警察、政界のつながりに近づいていく。</p>
 
@@ -1639,8 +1841,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1958">
-        <h4 class="ed-card__title">『ゆがめられた昨日』</h4>
-        <p class="ed-card__meta">エド・レイシイ ｜ 1958年受賞 <span lang="en">／ Room to Swing</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">ゆがめられた昨日</span><span class="no-cover__rule"></span><span class="no-cover__author">エド・レイシイ</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『ゆがめられた昨日』</h4>
+            <p class="ed-card__meta">エド・レイシイ ｜ 1958年受賞 <span lang="en">／ Room to Swing</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">黒人私立探偵トゥーイー・ムーアは、殺人の嫌疑を逃れながら事件を追う。探偵が人種差別の残る社会でどう動けるかが、謎解きと切り離せないハードボイルド。</p>
 
@@ -1649,8 +1856,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1957">
-        <h4 class="ed-card__title">『毒薬の小壜』</h4>
-        <p class="ed-card__meta">シャーロット・アームストロング ｜ 1957年受賞 <span lang="en">／ A Dram of Poison</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">毒薬の小壜</span><span class="no-cover__rule"></span><span class="no-cover__author">シャーロット・アームストロング</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『毒薬の小壜』</h4>
+            <p class="ed-card__meta">シャーロット・アームストロング ｜ 1957年受賞 <span lang="en">／ A Dram of Poison</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">意気消沈した男が手にした毒薬が、思いがけないかたちで別の人の手へ渡る。身近な人々の何気ない行動が危険を広げていく、日常を舞台にしたサスペンス。</p>
 
@@ -1659,8 +1871,13 @@
         </div>
       </article>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-1954">
-        <h4 class="ed-card__title">『死の月』</h4>
-        <p class="ed-card__meta">シャーロット・ジェイ ｜ 1954年受賞 <span lang="en">／ Beat Not the Bones</span></p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><span class="no-cover" aria-hidden="true"><span class="no-cover__title">死の月</span><span class="no-cover__rule"></span><span class="no-cover__author">シャーロット・ジェイ</span><span class="no-cover__note">書影準備中</span></span></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">『死の月』</h4>
+            <p class="ed-card__meta">シャーロット・ジェイ ｜ 1954年受賞 <span lang="en">／ Beat Not the Bones</span></p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">夫が亡くなった真相を知るため、オーストラリアからニューギニアへ渡った女性が、周囲の説明に疑いを抱く。土地の空気と孤立感が謎を深める、最優秀長編賞の第1回受賞作。</p>
 
@@ -1670,8 +1887,13 @@
       </article>
       <h3 class="ed-theme">邦訳未確認の受賞作</h3>
       <article class="ed-card ed-card--short" tabindex="-1" id="e-winner-2026">
-        <h4 class="ed-card__title">The Big Empty</h4>
-        <p class="ed-card__meta">ロバート・クレイス ｜ 2026年受賞</p>
+        <div class="ed-card__top">
+          <span class="ed-card__cover"><img src="https://images4.penguinrandomhouse.com/cover/9780525535775" width="298" height="450" alt="The Big Emptyの書影（ロバート・クレイス）" loading="lazy" decoding="async" /></span>
+          <div class="ed-card__head">
+            <h4 class="ed-card__title">The Big Empty</h4>
+            <p class="ed-card__meta">ロバート・クレイス ｜ 2026年受賞</p>
+          </div>
+        </div>
         <div class="ed-card__bottom">
           <p class="nm-card__text">父の失踪から10年。娘の依頼を受けた私立探偵エルヴィス・コールが、相棒ジョー・パイクとともに事件を追い直す。長く解けなかった謎をたどる、シリーズの私立探偵小説。</p>
           <p class="ed-note">英語版の書影を掲載しています。日本語版の刊行は未確認です。</p>
