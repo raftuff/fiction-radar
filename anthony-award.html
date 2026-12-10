@@ -622,34 +622,65 @@
     }
     /* ===== 改修 v2（2026-12-10）===== */
     .an-dec[hidden], .ed-chips li[hidden], .an-filter[hidden], .an-filter__status[hidden] { display: none !important; }
-    /* 全幅ヒーロー（ニューロマンサー完全読書ガイドの nr-hero に準拠）。PC：画像を全幅に敷き、左に文字。SP：画像の下に文字 */
+    /* 全幅ヒーロー（特集の扉）。PC：画像の前面に 左＝タイトル／右＝リード全文／下中央＝ナビ。1080px以下：画像 → タイトル → リード → ナビの縦並び */
     .an-hero { position: relative; isolation: isolate; overflow: hidden; background: #140e0e; color: #fff; }
-    .an-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; z-index: -2; }
-    .an-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18,11,11,.9) 0%, rgba(18,11,11,.8) 28%, rgba(18,11,11,.34) 45%, rgba(18,11,11,0) 56%); }
-    .an-hero__inner { max-width: 1120px; margin: 0 auto; padding: 40px 24px 46px; box-sizing: border-box; min-height: min(calc(100vw * 941 / 1672), 720px); display: flex; flex-direction: column; justify-content: center; }
-    .an-hero__inner > * { max-width: 500px; }
-    .an-hero__back { margin: 0 0 18px; font-size: .86rem; }
+    .an-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; z-index: -2; }
+    .an-hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18,11,11,.88) 0%, rgba(18,11,11,.8) 34%, rgba(18,11,11,.5) 44%, rgba(18,11,11,0) 54%); }
+    /* 1081px以上では画像が常に画面幅いっぱいに拡大されるため、左右のブロックも画面幅の割合で配置して絵柄（中央の本と人物）との位置関係を保つ */
+    /* 行1＝戻りリンク・カテゴリー（左のみ）、行2＝H1・公開情報（左）とリード（右）。リードの1行目はH1の1行目の高さに揃える */
+    .an-hero__inner { margin: 0 auto; max-width: 1280px; padding: 52px 48px 44px; box-sizing: border-box; min-height: min(calc(100vw * 941 / 1672), 720px);
+      display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 540px); justify-content: center; column-gap: clamp(48px, 4.5vw, 96px);
+      grid-template-areas: "pre ." "title lead" "jump jump"; grid-template-rows: auto auto auto; align-content: center; align-items: start; row-gap: 0; }
+    .an-hero__pre { grid-area: pre; }
+    .an-hero__head { grid-area: title; }
+    .an-hero__leadbox { grid-area: lead; --lead-shift: 3px; }
+    .an-hero__back { margin: 0 0 20px; font-size: .86rem; }
     .an-hero__back a { color: rgba(255,255,255,.85); font-weight: 700; }
     .an-hero__back a:hover { color: #fff; text-decoration: underline; }
-    .an-hero__eyebrow { font-family: var(--font-round); font-weight: 700; font-size: .8rem; letter-spacing: .06em; color: #e9cfa9; margin: 0 0 10px; }
-    .an-hero__title { font-family: var(--font-round); font-weight: 900; font-size: clamp(1.7rem, 3.1vw, 2.45rem); line-height: 1.32; margin: 0 0 12px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+    .an-hero__eyebrow { font-family: var(--font-round); font-weight: 700; font-size: .82rem; letter-spacing: .06em; color: #e9cfa9; margin: 0 0 16px; }
+    .an-hero__title { font-family: var(--font-round); font-weight: 900; font-size: clamp(1.9rem, 2.75vw, 2.7rem); line-height: 1.4; margin: 0 0 18px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
     .an-hero__title .nb { display: inline-block; }
-    .an-hero__meta { font-size: .78rem; color: rgba(255,255,255,.72); margin: 0 0 16px; }
-    .an-hero__lead { font-size: 1.02rem; line-height: 1.9; margin: 0 0 18px; text-shadow: 0 1px 8px rgba(0,0,0,.35); }
-    .an-hero__jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-    .an-hero__jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 800; font-size: .86rem; color: #fff; background: rgba(142,31,43,.92); border: 1px solid rgba(255,255,255,.18); }
+    .an-hero__h1a, .an-hero__h1b { display: block; }
+    .an-hero__h1b { margin-top: .3em; }
+    .vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .an-hero__meta { font-size: .78rem; color: rgba(255,255,255,.74); margin: 0; }
+    .an-hero__lead { font-size: 1.02rem; font-weight: 500; line-height: 1.85; letter-spacing: -.02em; color: #fdfbf7; margin: 0; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+    .an-hero__lead + .an-hero__lead { margin-top: .95em; }
+    .an-hero__jump { grid-area: jump; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 44px 0 0; }
+    .an-hero__jump a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 190px; padding: 0 24px; border-radius: 999px; font-weight: 800; font-size: .95rem; color: #fff; background: rgba(142,31,43,.94); border: 1px solid rgba(255,255,255,.2); box-sizing: border-box; }
     .an-hero__jump a:hover { background: #a82636; }
     .an-hero a:focus-visible { outline: 2px solid #e9cfa9; outline-offset: 3px; }
-    @media (max-width: 860px) {
+    /* 右側リードの背景：A＝半透明の黒いシート／B＝右側から黒のグラデーション（.an-hero--sheet / .an-hero--grad） */
+    .an-hero--sheet .an-hero__leadbox { --pad-t: 26px; background: rgba(14,9,9,.76); border-radius: 3px; padding: var(--pad-t) 32px 28px; margin-top: calc(var(--lead-shift, 0px) - var(--pad-t)); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+    .an-hero--grad .an-hero__shade { background:
+      linear-gradient(270deg, rgba(18,11,11,.9) 0%, rgba(18,11,11,.84) 33%, rgba(18,11,11,.4) 37%, rgba(18,11,11,0) 41%),
+      linear-gradient(90deg, rgba(18,11,11,.88) 0%, rgba(18,11,11,.78) 28%, rgba(18,11,11,.42) 38%, rgba(18,11,11,0) 45%); }
+    @media (min-width: 1081px) and (max-width: 1280px) {
+      .an-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; padding: 40px 40px 36px; }
+      .an-hero__lead { font-size: .94rem; line-height: 1.8; }
+      .an-hero--sheet .an-hero__leadbox { --pad-t: 20px; padding: var(--pad-t) 24px 22px; }
+      .an-hero__jump { margin-top: 34px; }
+    }
+    @media (max-width: 1080px) {
       .an-hero__bg { position: static; display: block; height: auto; aspect-ratio: 1672 / 941; object-position: 50% 50%; }
       .an-hero__shade { display: none; }
-      .an-hero__inner { min-height: 0; padding: 18px 16px 26px; }
-      .an-hero__inner > * { max-width: none; }
+      .an-hero__inner { display: block; min-height: 0; max-width: 760px; margin: 0 auto; padding: 26px 24px 34px; }
+      .an-hero__head { margin-bottom: 22px; }
+      .an-hero--sheet .an-hero__leadbox { background: none; padding: 0; margin-top: 0; border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .an-hero__pre { margin: 0; }
+      .an-hero__lead { font-size: 1rem; text-shadow: none; }
+      .an-hero__jump { justify-content: flex-start; gap: 10px; margin-top: 26px; }
+      .an-hero__jump a { min-width: 0; min-height: 44px; padding: 0 20px; font-size: .9rem; }
+    }
+    @media (max-width: 640px) {
+      .an-hero__inner { padding: 18px 16px 28px; }
       .an-hero__back { margin-bottom: 12px; }
       .an-hero__title { font-size: clamp(1.45rem, 6.6vw, 1.9rem); }
       .an-hero__lead { font-size: .98rem; line-height: 1.85; }
+      .an-hero__jump { display: grid; grid-template-columns: 1fr 1fr; }
+      .an-hero__jump a { padding: 0 10px; }
+      .an-hero__jump a:last-child { grid-column: 1 / -1; }
     }
-    .an-lead { font-size: 1.02rem !important; }
     /* 最初の一冊：PC＝2列×2段・横型（左に書影、右に文字）。SP＝2列・縦型。カード全体がリンク */
     .an-start { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .an-start__card { display: flex; gap: 16px; align-items: flex-start; height: 100%; box-sizing: border-box; padding: 16px 18px 16px 16px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); transition: border-color .15s, transform .15s, box-shadow .15s; }
@@ -810,23 +841,29 @@
   <!-- ============ 記事本文 ============ -->
   <main class="an-main">
     <!-- 全幅ヒーロー（ニューロマンサー完全読書ガイドの nr-hero に準拠。PC＝画像の上に文字、SP＝画像の下に文字） -->
-    <header class="an-hero">
+    <header class="an-hero an-hero--sheet">
       <img class="an-hero__bg" src="assets/images/anthony-award-hero.webp" srcset="assets/images/anthony-award-hero-960.webp 960w, assets/images/anthony-award-hero.webp 1672w" sizes="100vw" alt="赤と黒の建築の中、大きく開いた本の前で本を読む人たちのシルエットを描いたアンソニー賞特集のイラスト" width="1672" height="941" fetchpriority="high" decoding="async" />
       <div class="an-hero__shade" aria-hidden="true"></div>
       <div class="an-hero__inner">
-        <p class="an-hero__back"><a href="features.html">← 特集・読書ガイド一覧へ</a></p>
-        <p class="an-hero__eyebrow">海外ミステリ入門｜文学賞ガイド</p>
-        <h1 class="an-hero__title"><span class="nb">世界のミステリファンが</span><span class="nb">選んだ傑作小説｜</span><span class="nb">アンソニー賞</span> <span class="nb">歴代受賞作</span> <span class="nb">全作紹介</span></h1>
-        <p class="an-hero__meta">公開：<time datetime="2026-12-10">2026年12月10日</time>｜最終更新：<time datetime="2026-12-10">2026年12月10日</time>｜選・文：FICTION RADAR</p>
-        <p class="an-hero__lead">『羊たちの沈黙』『ミスティック・リバー』から、S・A・コスビーの犯罪小説まで。面白い海外ミステリを探すなら、世界のミステリファンが選ぶ文学賞「アンソニー賞」は、良いガイドになります。</p>
+        <div class="an-hero__pre">
+          <p class="an-hero__back"><a href="features.html">← 特集・読書ガイド一覧へ</a></p>
+          <p class="an-hero__eyebrow">海外ミステリ入門｜文学賞ガイド</p>
+        </div>
+        <div class="an-hero__head">
+          <h1 class="an-hero__title"><span class="an-hero__h1a"><span class="nb">世界のミステリファンが</span><span class="nb">選んだ傑作小説</span></span><span class="vh">｜</span><span class="an-hero__h1b"><span class="nb">アンソニー賞</span> <span class="nb">歴代受賞作</span> <span class="nb">全作紹介</span></span></h1>
+          <p class="an-hero__meta">公開：<time datetime="2026-12-10">2026年12月10日</time>｜最終更新：<time datetime="2026-12-10">2026年12月10日</time>｜選・文：FICTION RADAR</p>
+        </div>
+        <div class="an-hero__leadbox">
+          <p class="an-hero__lead">『羊たちの沈黙』『ミスティック・リバー』から、S・A・コスビーの犯罪小説まで。面白い海外ミステリを探すなら、アンソニー賞は格好のガイドです。</p>
+          <p class="an-hero__lead">世界最大級のミステリ大会「バウチャーコン」の参加者による投票で選ばれる文学賞で、心理サスペンス、ノワール、社会派ミステリなど、数々の傑作を輩出してきました。</p>
+          <p class="an-hero__lead">本特集では、1986〜2026年の歴代受賞作41作品を網羅。日本語で読めるおすすめ24作品を6つのテーマに分け、入手方法とともに紹介します。</p>
+        </div>
         <p class="an-hero__jump"><a href="#start">最初の一冊</a><a href="#picks">おすすめ24選</a><a href="#list">歴代受賞作一覧</a></p>
       </div>
     </header>
 
     <div class="art-wrap">
     <div class="art-content">
-      <p class="an-lead">アンソニー賞は、世界最大級のミステリ大会「バウチャーコン」の参加者による投票で選ばれる文学賞。心理サスペンス、重厚な犯罪小説、社会派ミステリ、英国の謎解きなど、海外ミステリの傑作に出会えます。</p>
-      <p class="an-lead">本特集では、1986〜2026年の長編部門の歴代受賞作を紹介。日本語で読める作品からおすすめ24作品を選び、6つのテーマに分けて紹介します。入手困難な作品については、古書や図書館で探すための情報も掲載。次に読む一冊を見つけるための読書ガイドです。</p>
 
       <details class="toc-card" id="toc" open>
         <summary>この記事の目次</summary>
