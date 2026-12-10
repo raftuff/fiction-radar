@@ -601,9 +601,6 @@
     .an-penny__body b { display: block; font-family: var(--font-round); }
     .an-penny__body .ed-return { display: block; margin-top: 6px; }
     .an-penny__body .ed-return a { min-height: 34px; font-size: .82rem; }
-    .an-trends { list-style: none; padding: 0; margin: 0 0 1.4em; display: grid; gap: 10px; }
-    .an-trends li { font-size: .98rem; line-height: 1.85; padding: 12px 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; }
-    .an-trends b { display: block; font-family: var(--font-round); color: #176b75; }
     .an-authors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 10px 0 1.6em; scroll-margin-top: 124px; }
     .an-author { border: 1px solid var(--line); border-radius: 14px; background: var(--bg-soft); padding: 14px 16px; }
     .an-author__head { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
@@ -614,11 +611,10 @@
     .an-author__info div + div { margin-top: 6px; }
     .an-author__info dt { font-weight: 800; font-size: .76rem; color: #176b75; }
     .an-author__info dd { margin: 0; }
-    .an-author__info a, .an-trends a { color: var(--accent); font-weight: 700; }
+    .an-author__info a, .an-trend a { color: var(--accent); font-weight: 700; }
     @media (max-width: 640px) {
       .an-authors { grid-template-columns: 1fr; }
       .an-penny__cover { flex-basis: 76px; }
-      .an-penny { padding: 16px 14px 14px; margin: 0 0 16px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; }
     }
     /* ===== 改修 v2（2026-12-10）===== */
     .an-dec[hidden], .ed-chips li[hidden], .an-filter[hidden], .an-filter__status[hidden] { display: none !important; }
@@ -709,7 +705,7 @@
     /* おすすめ24選：テーマ（扉絵＋番号＋見出し＋導入文） */
     .an-theme { margin: 58px 0 0; scroll-margin-top: 104px; }
     .an-banner { margin: 16px 0 14px; }
-    .an-banner img { display: block; width: 100%; height: auto; aspect-ratio: 1360 / 765; border-radius: 10px; background: #1b1414; }
+    .an-banner img { display: block; width: 100%; height: auto; aspect-ratio: 1360 / 765; border-radius: 4px; background: #1b1414; }
     .an-banner__ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; aspect-ratio: 1360 / 765; border-radius: 10px; font-size: .76rem; color: #d9c9b2;
       background: linear-gradient(115deg, #1b1414 0 52%, #6e1a24 52% 74%, #2a1d1d 74%); }
     .an-banner__ph span { font-family: Georgia, serif; letter-spacing: .2em; font-size: .9rem; color: #efe6d6; }
@@ -718,56 +714,9 @@
     .an-theme__title { font-family: var(--font-round); font-weight: 900; font-size: 1.5rem; line-height: 1.4; margin: 0 0 10px; padding: 0 0 10px; border-bottom: 2px solid #2a1d1d; position: relative; }
     .an-theme__title::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 72px; height: 4px; background: var(--tc, #8e1f2b); }
     .an-theme__title span { font-size: .82rem; font-weight: 700; color: var(--ink-soft); margin-left: 6px; }
-    .an-theme__lead { font-size: .98rem; line-height: 1.85; color: var(--ink-soft); margin: 0 0 4px; }
+    .an-theme__lead { font-size: .98rem; line-height: 1.85; color: var(--ink-soft); margin: 0 0 22px; }
     /* おすすめ24選：作品カード（作品名 → 著者・受賞年 → キャッチ → タグ → あらすじ → 読みどころ → 他賞など → 書誌 → 入手状況） */
-    .an-card { padding: 28px 0 26px; border-top: 1px solid var(--line); scroll-margin-top: 104px; }
-    .an-theme__lead + .an-card { border-top: 0; }
-    /* テーマカラー（扉絵のキーカラー）。--tc＝色面用、--tc-ink＝文字用（背景に対して4.5:1以上） */
-    .tc-psycho { --tc: #7b3fa0; --tc-ink: #6b2f91; }
-    .tc-noir { --tc: #8e1f2b; --tc-ink: #8e1f2b; }
-    .tc-social { --tc: #c9a227; --tc-ink: #7a5f00; }
-    .tc-thrill { --tc: #cc5a1e; --tc-ink: #a3440f; }
-    .tc-detective { --tc: #1f3f8a; --tc-ink: #1f3f8a; }
-    .tc-uk { --tc: #2e6b44; --tc-ink: #26603a; }
     .an-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--tc); margin-right: 6px; vertical-align: 1px; }
-    .an-card__head { display: flex; gap: 24px; align-items: flex-start; margin: 0 0 18px; }
-    .an-card__cover { display: block; flex: 0 0 208px; } /* 旧184px → 208px（約13%拡大） */
-    .an-card__cover img { display: block; width: 100%; height: auto; border-radius: 5px; box-shadow: 0 4px 14px rgba(60,45,30,.2); background: #f0ece3; }
-    .an-card__headtext { min-width: 0; flex: 1; padding-top: 2px; }
-    .an-card__title { font-family: var(--font-round); font-weight: 900; font-size: 1.6rem; line-height: 1.38; margin: 0 0 6px; overflow-wrap: anywhere; word-break: auto-phrase; }
-    .an-card__meta { font-size: .9rem; font-weight: 700; color: var(--ink-soft); margin: 0 0 14px; }
-    .an-card__author { word-break: keep-all; overflow-wrap: anywhere; }
-    .an-card__sep { color: var(--line); margin: 0 6px; }
-    .an-card__year { color: var(--accent-2); white-space: nowrap; }
-    .an-card__catch { font-size: 1rem; font-weight: 800; line-height: 1.6; color: #6e1f29; margin: 0 0 12px; padding-left: 10px; border-left: 3px solid #8e1f2b; }
-    .an-card .nm-tags { margin: 0; }
-    .an-card .nm-card__label { display: table; margin: 0 0 2px; }
-    .an-card__text { font-size: 17px; line-height: 1.95; margin: 0 0 14px; max-inline-size: 40ic; }
-    .an-intro { font-size: 1rem; font-weight: 700; color: #4a4540; background: #fbf3e6; border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 0 0 14px; max-inline-size: 40ic; }
-    .an-facts, .an-bibl { display: grid; gap: 4px; margin: 0 0 12px; font-size: .86rem; line-height: 1.7; max-inline-size: 680px; }
-    .an-facts div, .an-bibl div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 10px; }
-    .an-facts dt, .an-bibl dt { font-weight: 800; color: #176b75; }
-    .an-facts dd, .an-bibl dd { margin: 0; overflow-wrap: anywhere; }
-    .an-facts { padding: 10px 14px; background: #faf6ee; border-radius: 10px; }
-    .an-facts a { color: var(--accent); font-weight: 700; }
-    .an-bibl { color: var(--ink-soft); padding: 0 14px; }
-    .an-bibl dt { color: #8a8378; }
-    /* 入手状況：短いステータス＋確認条件（補足）＋入手先リンク */
-    .an-avail { margin: 4px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; max-inline-size: 680px; box-sizing: border-box; }
-    .an-avail__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; }
-    .an-avail__label { font-family: var(--font-round); font-weight: 800; font-size: .8rem; color: #176b75; }
-    .an-status { font-size: .8rem; font-weight: 800; border-radius: 999px; padding: 2px 10px; line-height: 1.6; }
-    .an-status--ok { background: #e2f2ec; color: #165e4c; }
-    .an-status--ebook { background: #e4eef6; color: #21527a; }
-    .an-status--order { background: #fbf0da; color: #7c5210; }
-    .an-status--unknown { background: #efeae3; color: #5f5750; }
-    .an-avail__detail { font-size: .8rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 8px; }
-    .an-avail__date { color: #a39b8f; }
-    .an-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-    .an-links a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-soft); font-size: .82rem; font-weight: 700; color: var(--ink); }
-    .an-links a:hover { border-color: var(--accent-2); color: #1f6f6c; }
-    .an-links a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-    .ed-card--short .an-avail, .ed-card--short .an-links { margin-top: 10px; }
     /* 代表作家：受賞回数の横棒グラフ（HTML・CSSのみ） */
     .an-chart { margin: 8px 0 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
     .an-chart figcaption { margin: 0 0 12px; font-size: .86rem; color: var(--ink-soft); }
@@ -794,22 +743,131 @@
       .an-filter__btn { font-size: .82rem; padding: 0 10px 0 12px; }
       .an-theme { margin-top: 52px; }
       .an-theme__title { font-size: 1.28rem; }
-      .an-card { padding: 16px 14px 14px; margin: 0 0 16px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; }
-      .an-theme__lead + .an-card { border-top: 1px solid var(--line); margin-top: 12px; }
-      .an-card__head { gap: 14px; margin-bottom: 14px; }
-      .an-card__cover { flex-basis: clamp(108px, 33vw, 132px); }
-      .an-card__title { font-size: 1.2rem; }
-      .an-card__meta { font-size: .8rem; margin-bottom: 10px; }
-      .an-card__catch { font-size: .9rem; }
-      .an-card .nm-tags { gap: 4px; }
-      .an-card .nm-tag { font-size: .7rem; padding: 2px 8px; }
-      .an-card__text { font-size: 1rem; line-height: 1.9; }
-      .an-facts div, .an-bibl div { grid-template-columns: 1fr; gap: 0; }
-      .an-bibl { padding: 0 4px; }
       .an-chart { padding: 14px; }
       .an-chart__row { grid-template-columns: minmax(0, 1fr) 2.6em; row-gap: 3px; }
       .an-chart__name { grid-column: 1 / -1; font-size: .86rem; }
     }
+    /* ===== 本文デザイン改修（2026-12-10 第2弾）===== */
+    /* テーマカラー（管理者指定）。--tc＝罫線・色面、--tc-ink＝文字用（白地で4.5:1以上。マスタードとオレンジは文字用に少し濃く）、--tc-line＝薄い囲み罫 */
+    .tc-psycho { --tc: #652c78; --tc-ink: #652c78; }
+    .tc-noir { --tc: #8c192d; --tc-ink: #8c192d; }
+    .tc-social { --tc: #b18a24; --tc-ink: #8a6a12; }
+    .tc-thrill { --tc: #b95324; --tc-ink: #a8481c; }
+    .tc-detective { --tc: #234d85; --tc-ink: #234d85; }
+    .tc-uk { --tc: #285940; --tc-ink: #285940; }
+    .tc-psycho, .tc-noir, .tc-social, .tc-thrill, .tc-detective, .tc-uk { --tc-line: #e2d8c8; --tc-wash: #fbf7f0; }
+    @supports (color: color-mix(in srgb, red 50%, blue)) {
+      .tc-psycho, .tc-noir, .tc-social, .tc-thrill, .tc-detective, .tc-uk { --tc-line: color-mix(in srgb, var(--tc) 30%, #e6ddcf); --tc-wash: color-mix(in srgb, var(--tc) 6%, #fff); }
+    }
+    /* おすすめ24選：セクションリード */
+    .an-picks__lead { font-size: 1.02rem; line-height: 1.9; margin: 0 0 16px; }
+    /* 作品カード（1作品＝1枚。白に近いアイボリー地・細い囲み罫・上部にテーマ色のライン） */
+    .an-card { margin: 0 0 28px; padding: 30px 32px 22px; background: #fffdf9; border: 1px solid var(--tc-line, var(--line)); border-top: 4px solid var(--tc, #8c192d); border-radius: 4px; scroll-margin-top: 104px; }
+    /* A 基本情報・書誌：書影の右に 受賞年→作品名→著者→キャッチ→タグ→原題・日本語版 */
+    .an-card__head { display: grid; grid-template-columns: 208px minmax(0, 1fr); grid-template-areas: "cover text" "cover bibl"; grid-template-rows: auto 1fr; column-gap: 28px;
+      margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid var(--line); }
+    .an-card__cover { grid-area: cover; align-self: start; display: block; }
+    .an-card__cover img { display: block; width: 100%; height: auto; border-radius: 3px; box-shadow: 0 2px 10px rgba(60,45,30,.18); background: #f0ece3; }
+    .an-card__headtext { grid-area: text; min-width: 0; }
+    .an-card__award { font-size: .82rem; font-weight: 700; letter-spacing: .04em; color: var(--tc-ink, #8c192d); margin: 0 0 6px; }
+    .an-card__title { font-family: var(--font-round); font-weight: 900; font-size: 1.6rem; line-height: 1.38; margin: 0 0 6px; overflow-wrap: anywhere; word-break: auto-phrase; }
+    .an-card__author { font-size: .95rem; font-weight: 700; color: var(--ink); margin: 0 0 12px; word-break: keep-all; overflow-wrap: anywhere; }
+    .an-card__catch { font-size: 1rem; font-weight: 800; line-height: 1.6; color: var(--tc-ink, #8c192d); margin: 0 0 12px; }
+    .an-card .nm-tags { margin: 0; }
+    .an-card .nm-tag { border-color: var(--tc-line, var(--line)); }
+    .an-bibl { grid-area: bibl; align-self: start; display: grid; gap: 6px; margin: 18px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); font-size: .88rem; line-height: 1.7; }
+    .an-bibl div { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 10px; }
+    .an-bibl dt { font-weight: 700; color: #8a8378; }
+    .an-bibl dd { margin: 0; overflow-wrap: anywhere; }
+    /* B 編集コンテンツ：あらすじ・読みどころ（カードの幅いっぱい） */
+    .an-card__label { font-family: var(--font-round); font-weight: 800; font-size: .95rem; letter-spacing: .06em; color: var(--tc-ink, #8c192d); margin: 0 0 4px; }
+    .an-card__text { font-size: 17px; line-height: 1.95; margin: 0 0 20px; }
+    .an-intro { font-size: 1rem; font-weight: 700; line-height: 1.8; color: #4a4540; background: var(--tc-wash, #fbf3e6); border-left: 3px solid var(--tc, #8c192d); padding: 8px 14px; margin: 0 0 20px; }
+    /* C 作品関連情報：他賞・映像化・シリーズ・関連ページ・備考（ある項目だけ） */
+    .an-facts { margin: 0 0 22px; padding: 14px 20px 8px; background: #f6f2eb; border-radius: 4px; }
+    .an-facts__title { font-family: var(--font-round); font-weight: 800; font-size: .92rem; margin: 0 0 2px; }
+    .an-facts dl { margin: 0; }
+    .an-facts dl > div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); column-gap: 10px; padding: 9px 0; font-size: .9rem; line-height: 1.75; }
+    .an-facts dl > div + div { border-top: 1px solid #e4dccd; }
+    .an-facts dt { display: flex; align-items: flex-start; gap: 7px; font-weight: 700; color: var(--ink-soft); }
+    .an-facts dd { margin: 0; overflow-wrap: anywhere; }
+    .an-facts a { color: #1d6f6c; font-weight: 700; }
+    .an-ico { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; color: var(--tc-ink, #8c192d); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    /* D 入手情報：入手状況・確認日・入手先リンク */
+    .an-avail { margin: 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+    .an-avail__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 4px; }
+    .an-avail__label { font-family: var(--font-round); font-weight: 900; font-size: 1rem; color: var(--ink); }
+    .an-status { font-size: .8rem; font-weight: 800; border-radius: 999px; padding: 2px 10px; line-height: 1.6; }
+    .an-status--ok { background: #e2f2ec; color: #165e4c; }
+    .an-status--ebook { background: #e4eef6; color: #21527a; }
+    .an-status--order { background: #fbf0da; color: #7c5210; }
+    .an-status--unknown { background: #efeae3; color: #5f5750; }
+    .an-avail__detail { font-size: .84rem; line-height: 1.7; color: var(--ink-soft); margin: 0 0 10px; }
+    .an-avail__date { color: #8f877b; }
+    .an-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+    .an-links a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff; font-size: .82rem; font-weight: 700; color: var(--ink); }
+    .an-links a:hover { border-color: var(--accent-2); color: #1f6f6c; }
+    .an-links a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+    .an-card .ed-return { margin: 16px 0 0; }
+    /* その他の歴代受賞作：一覧性重視の2列カード（PC・タブレット横）。ペニーのシリーズ紹介は2段分の高さを使う */
+    .an-others { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 16px; background: #f5efe4; border-radius: 6px; }
+    .an-others .ed-card { display: block; margin: 0; padding: 18px 18px 12px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+    .an-others .ed-card__top { display: flex; gap: 16px; align-items: flex-start; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
+    .an-others .ed-card__cover { flex: 0 0 104px; margin: 0; }
+    .an-others .ed-card__head { display: block; padding: 0; }
+    .an-others .ed-card__title { font-size: 1.12rem; line-height: 1.45; margin: 0 0 4px; }
+    .an-others .ed-card__meta { font-size: .8rem; margin: 0 0 8px; }
+    .an-others .ed-card .ed-card__bottom { display: block; font-size: .95rem; max-inline-size: none; }
+    .an-others .ed-card .ed-card__bottom > * { max-inline-size: none; }
+    .an-others .nm-card__text { font-size: .95rem; line-height: 1.85; max-inline-size: none; margin: 0 0 .8em; }
+    .an-others .an-avail { padding-top: 12px; margin-top: 4px; }
+    .an-others .an-avail__label { font-size: .88rem; }
+    .an-others .ed-return { margin: 10px 0 0; }
+    .an-others .an-penny .ed-card__title { margin-bottom: 4px; }
+    .an-others .an-penny__list { gap: 12px; }
+    .an-others .an-penny__list li { padding-top: 12px; border-top: 1px solid var(--line); }
+    .an-others .an-penny__cover { flex-basis: 76px; }
+    @media (min-width: 721px) {
+      .an-others { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px; gap: 16px; }
+      .an-others .an-penny { grid-row: span 2; }
+    }
+    /* 受賞作の傾向：インフォグラフィック風カード（数字は stats_public の値で、本文に書かれている数だけ） */
+    .an-trends { list-style: none; margin: 0 0 1.8em; padding: 16px; display: grid; grid-template-columns: 1fr; gap: 14px; background: #f5efe4; border-radius: 6px; }
+    .an-trend { display: flex; flex-direction: column; padding: 18px 20px 16px; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
+    .an-trend__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; color: #8c192d; }
+    .an-trend__icon { flex: 0 0 auto; width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .an-trend__fig { font-family: var(--font-round); font-weight: 900; font-size: 2.1rem; line-height: 1; letter-spacing: .01em; white-space: nowrap; }
+    .an-trend__fig small { font-size: .5em; margin-left: 2px; }
+    .an-trend__word { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; letter-spacing: .14em; }
+    .an-trend__title { display: block; font-family: var(--font-round); font-weight: 900; font-size: 1.06rem; line-height: 1.5; margin: 0 0 6px; color: var(--ink); }
+    .an-trend__text { font-size: .94rem; line-height: 1.85; }
+    @media (min-width: 721px) {
+      .an-trends { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 18px; gap: 16px; }
+    }
+    @media (max-width: 640px) {
+      .an-picks__lead { font-size: 1rem; }
+      .an-card { padding: 20px 16px 16px; margin-bottom: 20px; }
+      .an-card__head { grid-template-columns: clamp(100px, 31vw, 124px) minmax(0, 1fr); grid-template-areas: "cover text" "bibl bibl"; column-gap: 14px; margin-bottom: 18px; padding-bottom: 18px; }
+      .an-card__award { font-size: .74rem; margin-bottom: 4px; }
+      .an-card__title { font-size: 1.2rem; }
+      .an-card__author { font-size: .84rem; margin-bottom: 8px; }
+      .an-card__catch { font-size: .9rem; margin-bottom: 10px; }
+      .an-card .nm-tags { gap: 4px; }
+      .an-card .nm-tag { font-size: .7rem; padding: 2px 8px; }
+      .an-bibl { margin-top: 14px; padding-top: 12px; font-size: .86rem; }
+      .an-card__text { font-size: 1rem; line-height: 1.9; }
+      .an-facts { padding: 12px 14px 6px; }
+      .an-facts dl > div { grid-template-columns: 1fr; row-gap: 2px; }
+      .an-others, .an-trends { padding: 10px; gap: 10px; }
+      .an-others .ed-card { padding: 16px 14px 10px; }
+      .an-others .ed-card__cover { flex-basis: clamp(88px, 27vw, 104px); }
+      .an-trend { padding: 16px; }
+      .an-trend__fig { font-size: 1.8rem; }
+    }
+    /* 「歴代受賞作一覧に戻る」：カード最下部に控えめな文字リンクで（タップ領域は高さ32px以上を確保） */
+    .an-card .ed-return, .an-others .ed-return { margin: 14px 0 0; }
+    .an-card .ed-return a, .an-others .ed-return a { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; box-shadow: none; font-size: .8rem; font-weight: 700; color: #8a8378; }
+    .an-card .ed-return a:hover, .an-others .ed-return a:hover { color: var(--accent-2); text-decoration: underline; }
   </style>
 </head>
 <body id="top">
@@ -871,7 +929,7 @@
           <li><a href="#start">最初の一冊を選ぶなら</a></li>
           <li><a href="#about">アンソニー賞とは</a></li>
           <li><a href="#list">歴代受賞作一覧</a></li>
-          <li><a href="#picks">海外ミステリ小説おすすめ24選</a>
+          <li><a href="#picks">アンソニー賞セレクト｜海外ミステリ小説おすすめ24選</a>
             <ol>
               <li><a href="#t-psycho">心理ミステリ・サスペンス</a></li>
               <li><a href="#t-noir">重厚な犯罪小説・ノワール</a></li>
@@ -984,7 +1042,8 @@
       </div>
       <p class="an-listnote">※「日本語版未確認」は、国立国会図書館サーチと出版社の公式サイトで日本語版を確認できなかった作品です（2026年12月10日時点）。翻訳されていないと断定するものではありません。</p>
 
-      <h2 id="picks">海外ミステリ小説おすすめ24選</h2>
+      <h2 id="picks">アンソニー賞セレクト｜海外ミステリ小説おすすめ24選</h2>
+      <p class="an-picks__lead">アンソニー賞の歴代受賞作から、日本語で読める24作品をセレクト。心理サスペンス、ノワール、社会派ミステリなど、6つのテーマから自分の好みに合った一冊を探してみてください。</p>
       <nav class="ed-chips" aria-label="おすすめ24選のテーマ">
         <ul>
           <li class="tc-psycho"><a href="#t-psycho"><span class="an-dot" aria-hidden="true"></span>心理ミステリ・サスペンス</a></li>
@@ -1004,16 +1063,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.shinchosha.co.jp/book/216708/" target="_blank" rel="noopener"><img src="https://www.shinchosha.co.jp/images_v2/book/cover/216708/216708_l.jpg" width="261" height="372" alt="『羊たちの沈黙』の書影（トマス・ハリス）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">1989年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『羊たちの沈黙』</h4>
-              <p class="an-card__meta"><span class="an-card__author">トマス・<wbr>ハリス</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1989年受賞</span></p>
+              <p class="an-card__author">トマス・<wbr>ハリス</p>
               <p class="an-card__catch">獄中の天才との対話が、連続殺人の謎を解く</p>
               <div class="nm-tags"><span class="nm-tag">サイコサスペンス</span><span class="nm-tag">FBI</span><span class="nm-tag">心理戦</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Silence of the Lambs</i></dd></div><div><dt>日本語版</dt><dd>新潮文庫（新潮社）／高見浩 訳／2012年・上下（菊池光訳は1989年）</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>FBIアカデミーの訓練生クラリス・スターリングは、上司の命を受け、獄中の精神科医ハンニバル・レクターを訪ねる。彼自身も連続殺人犯だ。若い女性を狙う犯人「バッファロー・ビル」の手がかりを得るため、クラリスはレクターとの危うい駆け引きに身を投じる。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>捜査の行方だけでなく、対話そのものが心理戦となるサイコサスペンス。映画で知られる二人の関係を、小説ならではの心理描写から味わいたい。言葉の応酬だけで緊張が高まる、知的な心理戦が好きな人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>ブラム・ストーカー賞 長編部門（1988年度、1989年授与）</dd></div><div><dt>映像化</dt><dd>映画『羊たちの沈黙』（1991年）</dd></div><div><dt>関連</dt><dd><a href="book-silence-of-the-lambs.html">『羊たちの沈黙』の作品ページ</a></dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Silence of the Lambs</i></dd></div><div><dt>日本語版</dt><dd>新潮文庫（新潮社）／高見浩 訳／2012年・上下（菊池光訳は1989年）</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">FBIアカデミーの訓練生クラリス・スターリングは、上司の命を受け、獄中の精神科医ハンニバル・レクターを訪ねる。彼自身も連続殺人犯だ。若い女性を狙う犯人「バッファロー・ビル」の手がかりを得るため、クラリスはレクターとの危うい駆け引きに身を投じる。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">捜査の行方だけでなく、対話そのものが心理戦となるサイコサスペンス。映画で知られる二人の関係を、小説ならではの心理描写から味わいたい。言葉の応酬だけで緊張が高まる、知的な心理戦が好きな人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>ブラム・ストーカー賞 長編部門（1988年度、1989年授与）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>映画『羊たちの沈黙』（1991年）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5c2.8-1 5.8-.8 9 1 3.2-1.8 6.2-2 9-1V19c-2.8-1-5.8-.8-9 1-3.2-1.8-6.2-2-9-1z"/><path d="M12 6.5V20"/></svg>関連</dt><dd><a href="book-silence-of-the-lambs.html">『羊たちの沈黙』の作品ページ</a></dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.shinchosha.co.jp/book/216708/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784102167083&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E7%BE%8A%E3%81%9F%E3%81%A1%E3%81%AE%E6%B2%88%E9%BB%99+%E3%83%88%E3%83%9E%E3%82%B9%E3%83%BB%E3%83%8F%E3%83%AA%E3%82%B9&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784102167083" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1989">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1021,16 +1085,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000614953/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/614953.jpg" width="1726" height="2560" alt="『偽妹』の書影（ケリー・ギャレット）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2023年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『偽妹』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ケリー・<wbr>ギャレット</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2023年受賞</span></p>
+              <p class="an-card__author">ケリー・<wbr>ギャレット</p>
               <p class="an-card__catch">異母妹の死は、本当に事故だったのか</p>
               <div class="nm-tags"><span class="nm-tag">心理ミステリ</span><span class="nm-tag">姉妹</span><span class="nm-tag">ニューヨーク</span><span class="nm-tag">2026年邦訳</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Like a Sister</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／矢島真理 訳／2026年1月</dd></div></dl>
           </div>
-          <p class="an-intro">2026年1月に邦訳が刊行された作品です。アンソニー賞の受賞作のなかで、いちばん新しい日本語版でもあります。</p><p class="an-card__text"><span class="nm-card__label">あらすじ</span>ニューヨークの大学院生レナは、二年以上疎遠だった異母妹デジレーの死を知る。リアリティ番組で有名になった妹は、ブロンクスの公園で遺体となって発見された。薬物の過剰摂取による事故死とする警察の見立てに納得できないレナは、芸能一家とSNSの世界に踏み込んでいく。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>姉妹の複雑な関係を軸に、若い黒人女性がメディアでどう扱われるのかという問題も描く。レナの一人称を通じて、事件と家族の両方を探る心理ミステリ。家族の物語としても読める心理ミステリを探している人に。</p>
-          <dl class="an-facts"><div><dt>関連</dt><dd><a href="translated-fiction-2026.html#b-gimai">2026年おすすめ海外小説特集</a>でも紹介しています</dd></div><div><dt>備考</dt><dd>早川書房の紹介文によるとエドガー賞の最終候補作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Like a Sister</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／矢島真理 訳／2026年1月</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-intro">2026年1月に邦訳が刊行された作品です。アンソニー賞の受賞作のなかで、いちばん新しい日本語版でもあります。</p><p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ニューヨークの大学院生レナは、二年以上疎遠だった異母妹デジレーの死を知る。リアリティ番組で有名になった妹は、ブロンクスの公園で遺体となって発見された。薬物の過剰摂取による事故死とする警察の見立てに納得できないレナは、芸能一家とSNSの世界に踏み込んでいく。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">姉妹の複雑な関係を軸に、若い黒人女性がメディアでどう扱われるのかという問題も描く。レナの一人称を通じて、事件と家族の両方を探る心理ミステリ。家族の物語としても読める心理ミステリを探している人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5c2.8-1 5.8-.8 9 1 3.2-1.8 6.2-2 9-1V19c-2.8-1-5.8-.8-9 1-3.2-1.8-6.2-2-9-1z"/><path d="M12 6.5V20"/></svg>関連</dt><dd><a href="translated-fiction-2026.html#b-gimai">2026年おすすめ海外小説特集</a>でも紹介しています</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><path d="M12 7.8v.4"/></svg>備考</dt><dd>早川書房の紹介文によるとエドガー賞の最終候補作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000614953/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784151869518&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E5%81%BD%E5%A6%B9+%E3%82%B1%E3%83%AA%E3%83%BC%E3%83%BB%E3%82%AE%E3%83%A3%E3%83%AC%E3%83%83%E3%83%88&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784151869518" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2023">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1038,16 +1107,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-2008.jpg" width="351" height="500" alt="『女たちの真実』の書影（ローラ・リップマン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">2008年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『女たちの真実』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ローラ・<wbr>リップマン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2008年受賞</span></p>
+              <p class="an-card__author">ローラ・<wbr>リップマン</p>
               <p class="an-card__catch">消えた姉妹。30年後、妹を名乗る女が現れる</p>
               <div class="nm-tags"><span class="nm-tag">心理サスペンス</span><span class="nm-tag">失踪</span><span class="nm-tag">なりすまし</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">What the Dead Know</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／吉沢康子 訳／2008年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>1975年、ボルティモアのショッピングモールで姉妹が失踪した。30年後、交通事故を起こした女性が、消えた妹ヘザーだと名乗り出る。彼女は本当にヘザーなのか。刑事、ソーシャルワーカー、残された家族が、それぞれの思いを抱えながら真相を探る。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>女性の証言の真偽をめぐる謎と、失踪事件が家族に残した傷が重なる。過去と現在を往復しながら、30年という時間の重みを描く心理サスペンス。過去と現在が交錯するミステリや、真偽が揺れ続ける物語が好きな人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>マカヴィティ賞 長編部門（2008年）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">What the Dead Know</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／吉沢康子 訳／2008年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">1975年、ボルティモアのショッピングモールで姉妹が失踪した。30年後、交通事故を起こした女性が、消えた妹ヘザーだと名乗り出る。彼女は本当にヘザーなのか。刑事、ソーシャルワーカー、残された家族が、それぞれの思いを抱えながら真相を探る。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">女性の証言の真偽をめぐる謎と、失踪事件が家族に残した傷が重なる。過去と現在を往復しながら、30年という時間の重みを描く心理サスペンス。過去と現在が交錯するミステリや、真偽が揺れ続ける物語が好きな人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>マカヴィティ賞 長編部門（2008年）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売および調査先での古書の出品は未確認です。図書館やほかの古書店もお探しください。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E5%A5%B3%E3%81%9F%E3%81%A1%E3%81%AE%E7%9C%9F%E5%AE%9F%20%E3%83%AA%E3%83%83%E3%83%97%E3%83%9E%E3%83%B3" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E5%A5%B3%E3%81%9F%E3%81%A1%E3%81%AE%E7%9C%9F%E5%AE%9F" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2008">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1055,16 +1129,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-2004.jpg" width="344" height="500" alt="『あの日、少女たちは赤ん坊を殺した』の書影（ローラ・リップマン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">2004年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『あの日、少女たちは赤ん坊を殺した』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ローラ・<wbr>リップマン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2004年受賞</span></p>
+              <p class="an-card__author">ローラ・<wbr>リップマン</p>
               <p class="an-card__catch">幼い日の罪は、少女たちの未来をどう変えたのか</p>
               <div class="nm-tags"><span class="nm-tag">心理サスペンス</span><span class="nm-tag">少女犯罪</span><span class="nm-tag">ボルティモア</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Every Secret Thing</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／吉沢康子 訳／2005年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>乳児を死なせた罪で施設に送られた11歳の少女二人。七年後、社会に戻った彼女たちの周辺で、再び幼い子どもが行方不明になる。刑事、被害者の家族、そして少女たち自身の視点から、過去の事件と現在のボルティモアが描かれる。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>犯人探しにとどまらず、罪を背負った少女たちと周囲の大人の心理に迫る。過去の犯罪がその後の人生に何をもたらすのかを問う一冊。犯人探しよりも、罪と人間の内面を見つめる物語を読みたい人に。</p>
-          <dl class="an-facts"><div><dt>映像化</dt><dd>映画化（2014年、米国）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Every Secret Thing</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／吉沢康子 訳／2005年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">乳児を死なせた罪で施設に送られた11歳の少女二人。七年後、社会に戻った彼女たちの周辺で、再び幼い子どもが行方不明になる。刑事、被害者の家族、そして少女たち自身の視点から、過去の事件と現在のボルティモアが描かれる。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">犯人探しにとどまらず、罪を背負った少女たちと周囲の大人の心理に迫る。過去の犯罪がその後の人生に何をもたらすのかを問う一冊。犯人探しよりも、罪と人間の内面を見つめる物語を読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>映画化（2014年、米国）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売および調査先での古書の出品は未確認です。図書館やほかの古書店もお探しください。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E3%81%82%E3%81%AE%E6%97%A5%E3%80%81%E5%B0%91%E5%A5%B3%E3%81%9F%E3%81%A1%E3%81%AF%E8%B5%A4%E3%82%93%E5%9D%8A%E3%82%92%E6%AE%BA%E3%81%97%E3%81%9F%20%E3%83%AA%E3%83%83%E3%83%97%E3%83%9E%E3%83%B3" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E3%81%82%E3%81%AE%E6%97%A5%E3%80%81%E5%B0%91%E5%A5%B3%E3%81%9F%E3%81%A1%E3%81%AF%E8%B5%A4%E3%82%93%E5%9D%8A%E3%82%92%E6%AE%BA%E3%81%97%E3%81%9F" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2004">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1078,16 +1157,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000068501/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/68501.jpg" width="601" height="890" alt="『ミスティック・リバー』の書影（デニス・ルヘイン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2002年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『ミスティック・リバー』</h4>
-              <p class="an-card__meta"><span class="an-card__author">デニス・<wbr>ルヘイン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2002年受賞</span></p>
+              <p class="an-card__author">デニス・<wbr>ルヘイン</p>
               <p class="an-card__catch">25年の時を経て、幼なじみを結び直す殺人事件</p>
               <div class="nm-tags"><span class="nm-tag">犯罪小説</span><span class="nm-tag">幼なじみ</span><span class="nm-tag">ボストン</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Mystic River</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／加賀山卓朗 訳／2003年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ボストンの下町で育ったショーン、ジミー、デイヴ。少年時代、デイヴだけが見知らぬ男たちに連れ去られた。25年後、ジミーの娘が殺され、刑事となったショーンが捜査を担当する。同じ夜、血まみれで帰宅したデイヴにも疑いが向けられる。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>幼少期の傷、家族への愛情、街の人間関係が一つの殺人事件を通じて絡み合う。犯罪の謎と人間の悲劇をともに描く、重厚なノワール。謎解きだけでなく、重厚な人間ドラマと苦い余韻を求める人に。</p>
-          <dl class="an-facts"><div><dt>映像化</dt><dd>映画『ミスティック・リバー』（2003年）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Mystic River</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／加賀山卓朗 訳／2003年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ボストンの下町で育ったショーン、ジミー、デイヴ。少年時代、デイヴだけが見知らぬ男たちに連れ去られた。25年後、ジミーの娘が殺され、刑事となったショーンが捜査を担当する。同じ夜、血まみれで帰宅したデイヴにも疑いが向けられる。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">幼少期の傷、家族への愛情、街の人間関係が一つの殺人事件を通じて絡み合う。犯罪の謎と人間の悲劇をともに描く、重厚なノワール。謎解きだけでなく、重厚な人間ドラマと苦い余韻を求める人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>映画『ミスティック・リバー』（2003年）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--order">出版社取り寄せ</span></p><p class="an-avail__detail">紙の本は出版社からの取り寄せになります。電子書籍の販売は未確認です。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000068501/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784151744013&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784151744013" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2002">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1095,16 +1179,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.harpercollins.co.jp/hc/books/detail/14281" target="_blank" rel="noopener"><img src="https://www.harpercollins.co.jp/upload/save_image/h_h168_l.jpg" width="620" height="874" alt="『黒き荒野の果て』の書影（S・A・コスビー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2021年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『黒き荒野の果て』</h4>
-              <p class="an-card__meta"><span class="an-card__author">S・<wbr>A・<wbr>コスビー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2021年受賞</span></p>
+              <p class="an-card__author">S・<wbr>A・<wbr>コスビー</p>
               <p class="an-card__catch">家族を守るため、男は再び逃がし屋になる</p>
               <div class="nm-tags"><span class="nm-tag">犯罪小説</span><span class="nm-tag">強盗</span><span class="nm-tag">カーアクション</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Blacktop Wasteland</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2022年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ヴァージニア州の田舎町で自動車修理工場を営むボーレガードは、かつて凄腕の逃がし屋だった。家族のために足を洗ったものの、工場の経営は傾き、子どもたちの医療費や母親の介護費用にも追われる。追い詰められた彼は、宝石店強盗の運転手を引き受ける。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>迫力あるカーチェイスの背後に、家族を守りたい思いと暴力から離れられない男の葛藤がある。アクションと南部ノワールの苦みを併せ持つ犯罪小説。カーアクションの爽快さと、犯罪小説ならではの苦さを両方味わいたい人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>マカヴィティ賞 長編部門（2021年）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Blacktop Wasteland</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2022年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ヴァージニア州の田舎町で自動車修理工場を営むボーレガードは、かつて凄腕の逃がし屋だった。家族のために足を洗ったものの、工場の経営は傾き、子どもたちの医療費や母親の介護費用にも追われる。追い詰められた彼は、宝石店強盗の運転手を引き受ける。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">迫力あるカーチェイスの背後に、家族を守りたい思いと暴力から離れられない男の葛藤がある。アクションと南部ノワールの苦みを併せ持つ犯罪小説。カーアクションの爽快さと、犯罪小説ならではの苦さを両方味わいたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>マカヴィティ賞 長編部門（2021年）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--order">出版社取り寄せ・電子書籍で入手可能</span></p><p class="an-avail__detail">紙の本は出版社からの取り寄せになります。電子書籍もあります。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.harpercollins.co.jp/hc/books/detail/14281" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784596319234&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E9%BB%92%E3%81%8D%E8%8D%92%E9%87%8E%E3%81%AE%E6%9E%9C%E3%81%A6+S%E3%83%BBA%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%93%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784596319234" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2021">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1112,16 +1201,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.harpercollins.co.jp/hc/books/detail/14835" target="_blank" rel="noopener"><img src="https://www.harpercollins.co.jp/upload/save_image/h_h187_l.jpg" width="1459" height="2041" alt="『頬に哀しみを刻め』の書影（S・A・コスビー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2022年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『頬に哀しみを刻め』</h4>
-              <p class="an-card__meta"><span class="an-card__author">S・<wbr>A・<wbr>コスビー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2022年受賞</span></p>
+              <p class="an-card__author">S・<wbr>A・<wbr>コスビー</p>
               <p class="an-card__catch">息子を奪われた二人の父親が、復讐に向かう</p>
               <div class="nm-tags"><span class="nm-tag">犯罪小説</span><span class="nm-tag">復讐</span><span class="nm-tag">父と息子</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Razorblade Tears</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2023年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>黒人のアイクと白人のバディ・リーは、ともに刑務所帰り。結婚して幼い娘を育てていた二人の息子が、何者かに殺される。生前の息子たちを受け入れられなかった父親は、手を組んで犯人を追い始める。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>暴力と復讐の物語であると同時に、父親たちが自らの偏見や後悔に向き合う物語でもある。対照的な二人の苦いユーモアにも注目したい。暴力の物語の奥にある、人が変わっていく過程を見届けたい人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>ハメット賞（2021年）、マカヴィティ賞 長編部門（2022年）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Razorblade Tears</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2023年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">黒人のアイクと白人のバディ・リーは、ともに刑務所帰り。結婚して幼い娘を育てていた二人の息子が、何者かに殺される。生前の息子たちを受け入れられなかった父親は、手を組んで犯人を追い始める。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">暴力と復讐の物語であると同時に、父親たちが自らの偏見や後悔に向き合う物語でもある。対照的な二人の苦いユーモアにも注目したい。暴力の物語の奥にある、人が変わっていく過程を見届けたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>ハメット賞（2021年）、マカヴィティ賞 長編部門（2022年）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.harpercollins.co.jp/hc/books/detail/14835" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784596766557&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E9%A0%AC%E3%81%AB%E5%93%80%E3%81%97%E3%81%BF%E3%82%92%E5%88%BB%E3%82%81+S%E3%83%BBA%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%93%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784596766557" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2022">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1135,16 +1229,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.harpercollins.co.jp/hc/books/detail/15518" target="_blank" rel="noopener"><img src="https://www.harpercollins.co.jp/upload/save_image/h_h210_l.jpg" width="1442" height="2041" alt="『すべての罪は血を流す』の書影（S・A・コスビー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2024年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『すべての罪は血を流す』</h4>
-              <p class="an-card__meta"><span class="an-card__author">S・<wbr>A・<wbr>コスビー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2024年受賞</span></p>
+              <p class="an-card__author">S・<wbr>A・<wbr>コスビー</p>
               <p class="an-card__catch">南部の町で、黒人保安官が暴く長年の秘密</p>
               <div class="nm-tags"><span class="nm-tag">警察小説</span><span class="nm-tag">連続殺人</span><span class="nm-tag">南部</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">All the Sinners Bleed</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2024年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ヴァージニア州の小さな郡で、初の黒人保安官に選ばれたタイタス・クラウン。ある朝、地元の高校で人望の厚い教師が元教え子に撃たれる。捜査を進めるタイタスは、事件の背後に長く隠されてきた犯罪の痕跡を見いだす。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>人種間の対立が残る土地で、法を守る者として生きる主人公の孤独が捜査と並行して描かれる。コスビーの犯罪小説の中でも警察小説の色合いが濃い作品。重いテーマに正面から踏み込む警察小説を読みたい人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>マカヴィティ賞 長編部門（2024年）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">All the Sinners Bleed</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2024年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ヴァージニア州の小さな郡で、初の黒人保安官に選ばれたタイタス・クラウン。ある朝、地元の高校で人望の厚い教師が元教え子に撃たれる。捜査を進めるタイタスは、事件の背後に長く隠されてきた犯罪の痕跡を見いだす。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">人種間の対立が残る土地で、法を守る者として生きる主人公の孤独が捜査と並行して描かれる。コスビーの犯罪小説の中でも警察小説の色合いが濃い作品。重いテーマに正面から踏み込む警察小説を読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>マカヴィティ賞 長編部門（2024年）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.harpercollins.co.jp/hc/books/detail/15518" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784596823960&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E7%BD%AA%E3%81%AF%E8%A1%80%E3%82%92%E6%B5%81%E3%81%99+S%E3%83%BBA%E3%83%BB%E3%82%B3%E3%82%B9%E3%83%93%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784596823960" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2024">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1152,16 +1251,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000612615/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/612615.jpg" width="1474" height="2560" alt="『ブルーバード、ブルーバード』の書影（アッティカ・ロック）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2018年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『ブルーバード、ブルーバード』</h4>
-              <p class="an-card__meta"><span class="an-card__author">アッティカ・<wbr>ロック</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2018年受賞</span></p>
+              <p class="an-card__author">アッティカ・<wbr>ロック</p>
               <p class="an-card__catch">東テキサスの町に刻まれた、二つの死と人種の境界</p>
               <div class="nm-tags"><span class="nm-tag">犯罪小説</span><span class="nm-tag">人種</span><span class="nm-tag">テキサス</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Bluebird, Bluebird</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ポケット・ミステリ（早川書房）／高山真由美 訳／2018年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>黒人のテキサス・レンジャー、ダレン・マシューズは東テキサスの小さな町ラークへ向かう。ハイウェイ59号線沿いで見つかったのは、シカゴから来た黒人弁護士と地元の白人女性の遺体。停職中のダレンは、町を覆う沈黙の奥へ踏み込む。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>人種の境界線と町の歴史が、殺人事件の謎に深く結びつく。ブルースの流れる食堂など、土地の文化や暮らしにも目を向けたい社会派ミステリ。土地の歴史や人種の問題に踏み込むミステリを読みたい人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>エドガー賞 最優秀長編賞（2018年）、CWAイアン・フレミング・スティール・ダガー（2018年）</dd></div><div><dt>シリーズ</dt><dd>ハイウェイ59第1作</dd></div><div><dt>関連</dt><dd><a href="edgar-award-best-30.html#e-bluebird-bluebird">エドガー賞特集</a>でも紹介</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Bluebird, Bluebird</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ポケット・ミステリ（早川書房）／高山真由美 訳／2018年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">黒人のテキサス・レンジャー、ダレン・マシューズは東テキサスの小さな町ラークへ向かう。ハイウェイ59号線沿いで見つかったのは、シカゴから来た黒人弁護士と地元の白人女性の遺体。停職中のダレンは、町を覆う沈黙の奥へ踏み込む。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">人種の境界線と町の歴史が、殺人事件の謎に深く結びつく。ブルースの流れる食堂など、土地の文化や暮らしにも目を向けたい社会派ミステリ。土地の歴史や人種の問題に踏み込むミステリを読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>エドガー賞 最優秀長編賞（2018年）、CWAイアン・フレミング・スティール・ダガー（2018年）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>ハイウェイ59第1作</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5c2.8-1 5.8-.8 9 1 3.2-1.8 6.2-2 9-1V19c-2.8-1-5.8-.8-9 1-3.2-1.8-6.2-2-9-1z"/><path d="M12 6.5V20"/></svg>関連</dt><dd><a href="edgar-award-best-30.html#e-bluebird-bluebird">エドガー賞特集</a>でも紹介</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000612615/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784150019389&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89%E3%80%81%E3%83%96%E3%83%AB%E3%83%BC%E3%83%90%E3%83%BC%E3%83%89+%E3%82%A2%E3%83%83%E3%83%86%E3%82%A3%E3%82%AB%E3%83%BB%E3%83%AD%E3%83%83%E3%82%AF&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784150019389" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2018">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1169,16 +1273,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000444301/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/444301.jpg" width="600" height="891" alt="『ありふれた祈り』の書影（ウィリアム・ケント・クルーガー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2014年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『ありふれた祈り』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ウィリアム・<wbr>ケント・<wbr>クルーガー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2014年受賞</span></p>
+              <p class="an-card__author">ウィリアム・<wbr>ケント・<wbr>クルーガー</p>
               <p class="an-card__catch">1961年の夏、少年が知った喪失と赦し</p>
               <div class="nm-tags"><span class="nm-tag">成長小説</span><span class="nm-tag">家族</span><span class="nm-tag">ミネソタ</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Ordinary Grace</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／宇佐川晶子 訳／2016年（初刊はハヤカワ・ポケット・ミステリ、2014年）</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ミネソタ州の小さな町。牧師の息子で13歳のフランクは、少年が列車にはねられて亡くなった事故をきっかけに、町で相次ぐ死と向き合う。やがて悲劇は、フランク自身の家族にも及ぶ。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>大人になったフランクの回想を通じて描かれる、家族と喪失、赦しの物語。事件の謎と少年の成長が重なる、文芸小説としても楽しめるミステリ。謎解きに加えて、文学的な余韻を求める人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>エドガー賞 最優秀長編賞（2014年）、マカヴィティ賞 長編部門（2014年）</dd></div><div><dt>関連</dt><dd><a href="edgar-award-best-30.html#e-ordinary-grace">エドガー賞特集</a>でも紹介</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Ordinary Grace</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／宇佐川晶子 訳／2016年（初刊はハヤカワ・ポケット・ミステリ、2014年）</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ミネソタ州の小さな町。牧師の息子で13歳のフランクは、少年が列車にはねられて亡くなった事故をきっかけに、町で相次ぐ死と向き合う。やがて悲劇は、フランク自身の家族にも及ぶ。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">大人になったフランクの回想を通じて描かれる、家族と喪失、赦しの物語。事件の謎と少年の成長が重なる、文芸小説としても楽しめるミステリ。謎解きに加えて、文学的な余韻を求める人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>エドガー賞 最優秀長編賞（2014年）、マカヴィティ賞 長編部門（2014年）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5c2.8-1 5.8-.8 9 1 3.2-1.8 6.2-2 9-1V19c-2.8-1-5.8-.8-9 1-3.2-1.8-6.2-2-9-1z"/><path d="M12 6.5V20"/></svg>関連</dt><dd><a href="edgar-award-best-30.html#e-ordinary-grace">エドガー賞特集</a>でも紹介</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000444301/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784151823510&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E3%81%82%E3%82%8A%E3%81%B5%E3%82%8C%E3%81%9F%E7%A5%88%E3%82%8A+%E3%82%A6%E3%82%A3%E3%83%AA%E3%82%A2%E3%83%A0%E3%83%BB%E3%82%B1%E3%83%B3%E3%83%88%E3%83%BB%E3%82%AF%E3%83%AB%E3%83%BC%E3%82%AC%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784151823510" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2014">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1186,16 +1295,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000611506/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/611506.jpg" width="1730" height="2560" alt="『密造人の娘』の書影（マーガレット・マロン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">1993年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『密造人の娘』</h4>
-              <p class="an-card__meta"><span class="an-card__author">マーガレット・<wbr>マロン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1993年受賞</span></p>
+              <p class="an-card__author">マーガレット・<wbr>マロン</p>
               <p class="an-card__catch">判事を目指す弁護士が、18年前の殺人を追う</p>
               <div class="nm-tags"><span class="nm-tag">地方ミステリ</span><span class="nm-tag">女性弁護士</span><span class="nm-tag">ノースカロライナ</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Bootlegger&#x27;s Daughter</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／高瀬素子 訳／2015年〔新版〕</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ノースカロライナ州の田舎町で、地方判事の選挙に挑む弁護士デボラ・ノット。ある若い女性から、18年前に殺された母親の事件を調べ直してほしいと頼まれる。密造酒づくりで知られた父を持つデボラは、選挙戦と事件の調査を並行して進める。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>大家族や地元の人々とのしがらみが、デボラの捜査に独特の奥行きを与える。南部の共同体と女性弁護士の生き方を描くシリーズの第一作。地方の暮らしや人間関係を味わえるシリーズを、最初から読みたい人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>エドガー賞 最優秀長編賞（1993年）、マカヴィティ賞 長編部門（1993年）</dd></div><div><dt>シリーズ</dt><dd>デボラ・ノット第1作</dd></div><div><dt>関連</dt><dd><a href="edgar-award-best-30.html#e-winner-1993">エドガー賞特集</a>でも紹介</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Bootlegger&#x27;s Daughter</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／高瀬素子 訳／2015年〔新版〕</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ノースカロライナ州の田舎町で、地方判事の選挙に挑む弁護士デボラ・ノット。ある若い女性から、18年前に殺された母親の事件を調べ直してほしいと頼まれる。密造酒づくりで知られた父を持つデボラは、選挙戦と事件の調査を並行して進める。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">大家族や地元の人々とのしがらみが、デボラの捜査に独特の奥行きを与える。南部の共同体と女性弁護士の生き方を描くシリーズの第一作。地方の暮らしや人間関係を味わえるシリーズを、最初から読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>エドガー賞 最優秀長編賞（1993年）、マカヴィティ賞 長編部門（1993年）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>デボラ・ノット第1作</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5.5c2.8-1 5.8-.8 9 1 3.2-1.8 6.2-2 9-1V19c-2.8-1-5.8-.8-9 1-3.2-1.8-6.2-2-9-1z"/><path d="M12 6.5V20"/></svg>関連</dt><dd><a href="edgar-award-best-30.html#e-winner-1993">エドガー賞特集</a>でも紹介</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ebook">電子書籍で入手可能</span></p><p class="an-avail__detail">紙の本は新品の注文ができず、電子書籍で読めます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000611506/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E5%AF%86%E9%80%A0%E4%BA%BA%E3%81%AE%E5%A8%98+%E3%83%9E%E3%83%BC%E3%82%AC%E3%83%AC%E3%83%83%E3%83%88%E3%83%BB%E3%83%9E%E3%83%AD%E3%83%B3&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784151813016" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1993">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1203,16 +1317,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-1995.jpg" width="356" height="500" alt="『丘をさまよう女』の書影（シャーリン・マクラム）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">1995年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『丘をさまよう女』</h4>
-              <p class="an-card__meta"><span class="an-card__author">シャーリン・<wbr>マクラム</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1995年受賞</span></p>
+              <p class="an-card__author">シャーリン・<wbr>マクラム</p>
               <p class="an-card__catch">山に残る古い伝承と、老囚人の帰郷</p>
               <div class="nm-tags"><span class="nm-tag">地方ミステリ</span><span class="nm-tag">伝承</span><span class="nm-tag">アパラチア</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">She Walks These Hills</i></dd></div><div><dt>日本語版</dt><dd>ミステリアス・プレス文庫（早川書房）／浅羽莢子 訳／1996年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>18世紀に先住民にさらわれ、山を越えて帰郷した少女ケイティの伝承が残るアパラチア。歴史学者ジェレミーがその足跡をたどる一方、記憶障害を抱えた老囚人ハーム・ソーリーが脱獄する。家族のもとへ向かう老人を、保安官事務所が追う。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>土地に伝わる物語と現代の人々の運命を重ねた群像劇。アパラチアの暮らしや言葉が物語の重要な要素となる、詩情豊かな地方ミステリ。土地の伝承や風土を感じさせるミステリが好きな人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>マカヴィティ賞 長編部門（1995年）</dd></div><div><dt>シリーズ</dt><dd>バラッド・シリーズ第3作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">She Walks These Hills</i></dd></div><div><dt>日本語版</dt><dd>ミステリアス・プレス文庫（早川書房）／浅羽莢子 訳／1996年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">18世紀に先住民にさらわれ、山を越えて帰郷した少女ケイティの伝承が残るアパラチア。歴史学者ジェレミーがその足跡をたどる一方、記憶障害を抱えた老囚人ハーム・ソーリーが脱獄する。家族のもとへ向かう老人を、保安官事務所が追う。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">土地に伝わる物語と現代の人々の運命を重ねた群像劇。アパラチアの暮らしや言葉が物語の重要な要素となる、詩情豊かな地方ミステリ。土地の伝承や風土を感じさせるミステリが好きな人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>マカヴィティ賞 長編部門（1995年）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>バラッド・シリーズ第3作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E4%B8%98%E3%82%92%E3%81%95%E3%81%BE%E3%82%88%E3%81%86%E5%A5%B3%20%E3%83%9E%E3%82%AF%E3%83%A9%E3%83%A0" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E4%B8%98%E3%82%92%E3%81%95%E3%81%BE%E3%82%88%E3%81%86%E5%A5%B3" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1995">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1226,16 +1345,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.harpercollins.co.jp/hc/books/detail/12472" target="_blank" rel="noopener"><img src="https://www.harpercollins.co.jp/upload/save_image/0830140532_5d68ae9c87f0f.jpg" width="620" height="874" alt="『11月に去りし者』の書影（ルー・バーニー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2019年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『11月に去りし者』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ルー・<wbr>バーニー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2019年受賞</span></p>
+              <p class="an-card__author">ルー・<wbr>バーニー</p>
               <p class="an-card__catch">大統領暗殺の余波を逃れ、西へ向かう男と母娘</p>
               <div class="nm-tags"><span class="nm-tag">犯罪小説</span><span class="nm-tag">逃避行</span><span class="nm-tag">1963年</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">November Road</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2019年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>1963年11月、ケネディ大統領が暗殺される。ニューオーリンズの犯罪組織で働くフランク・ギドリーは、事件の後始末に関わってしまったと気づく。口封じを恐れて西へ逃れる途中、夫のもとを出たシャーロットと二人の娘に出会う。家族連れを装い、追っ手から逃れようとするが……。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>逃避行の緊張感と、旅の中で変化する男女の関係が交錯する。歴史的事件を背景に、市井の人々の人生に焦点を当てた犯罪ロードノベル。スピード感のある逃避行と、人生の選択をめぐるドラマを一緒に楽しみたい人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>ハメット賞（2018年）、マカヴィティ賞 長編部門（2019年）、CWAイアン・フレミング・スティール・ダガー（2020年）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">November Road</i></dd></div><div><dt>日本語版</dt><dd>ハーパーBOOKS（ハーパーコリンズ・ジャパン）／加賀山卓朗 訳／2019年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">1963年11月、ケネディ大統領が暗殺される。ニューオーリンズの犯罪組織で働くフランク・ギドリーは、事件の後始末に関わってしまったと気づく。口封じを恐れて西へ逃れる途中、夫のもとを出たシャーロットと二人の娘に出会う。家族連れを装い、追っ手から逃れようとするが……。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">逃避行の緊張感と、旅の中で変化する男女の関係が交錯する。歴史的事件を背景に、市井の人々の人生に焦点を当てた犯罪ロードノベル。スピード感のある逃避行と、人生の選択をめぐるドラマを一緒に楽しみたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>ハメット賞（2018年）、マカヴィティ賞 長編部門（2019年）、CWAイアン・フレミング・スティール・ダガー（2020年）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本・電子書籍で入手可能</span></p><p class="an-avail__detail">新品・電子書籍とも購入できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.harpercollins.co.jp/hc/books/detail/12472" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784596541222&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=11%E6%9C%88%E3%81%AB%E5%8E%BB%E3%82%8A%E3%81%97%E8%80%85+%E3%83%AB%E3%83%BC%E3%83%BB%E3%83%90%E3%83%BC%E3%83%8B%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784596541222" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2019">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1243,16 +1367,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-1997.jpg" width="350" height="500" alt="『ザ・ポエット』の書影（マイクル・コナリー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">1997年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『ザ・ポエット』</h4>
-              <p class="an-card__meta"><span class="an-card__author">マイクル・<wbr>コナリー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1997年受賞</span></p>
+              <p class="an-card__author">マイクル・<wbr>コナリー</p>
               <p class="an-card__catch">刑事たちの死をつなぐ、ポーの詩</p>
               <div class="nm-tags"><span class="nm-tag">サスペンス</span><span class="nm-tag">連続殺人</span><span class="nm-tag">新聞記者</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Poet</i></dd></div><div><dt>日本語版</dt><dd>扶桑社ミステリー（扶桑社）／古沢嘉通 訳／1997年・上下</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>デンヴァーの事件記者ジャック・マカヴォイは、殺人課刑事だった双子の兄を自殺で失う。死に疑問を抱いて調べるうち、各地で同様の死を遂げた刑事たちの存在に気づく。現場に残されたエドガー・アラン・ポーの詩を手がかりに、FBIとともに事件を追う。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>警察ではなく新聞記者の視点から連続殺人に迫るサスペンス。点在する事件がつながっていく捜査の過程と、先の読めない展開が見どころ。事件の全体像が少しずつ見えてくる、緊迫したサスペンスを読みたい人に。</p>
-          <dl class="an-facts"><div><dt>シリーズ</dt><dd>ジャック・マカヴォイ第1作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Poet</i></dd></div><div><dt>日本語版</dt><dd>扶桑社ミステリー（扶桑社）／古沢嘉通 訳／1997年・上下</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">デンヴァーの事件記者ジャック・マカヴォイは、殺人課刑事だった双子の兄を自殺で失う。死に疑問を抱いて調べるうち、各地で同様の死を遂げた刑事たちの存在に気づく。現場に残されたエドガー・アラン・ポーの詩を手がかりに、FBIとともに事件を追う。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">警察ではなく新聞記者の視点から連続殺人に迫るサスペンス。点在する事件がつながっていく捜査の過程と、先の読めない展開が見どころ。事件の全体像が少しずつ見えてくる、緊迫したサスペンスを読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>ジャック・マカヴォイ第1作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E3%82%B6%E3%83%BB%E3%83%9D%E3%82%A8%E3%83%83%E3%83%88%20%E3%82%B3%E3%83%8A%E3%83%AA%E3%83%BC" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E3%82%B6%E3%83%BB%E3%83%9D%E3%82%A8%E3%83%83%E3%83%88" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1997">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1260,16 +1389,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.kodansha.co.jp/book/products/0000205835" target="_blank" rel="noopener"><img src="https://dvs-cover.kodansha.co.jp/0000205835/kyDF6Laxw0ilaKei3ONzQAuLGstfyF9I1ffzLIgy.jpg" width="640" height="910" alt="『真鍮の評決 リンカーン弁護士』の書影（マイクル・コナリー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2009年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『真鍮の評決 リンカーン弁護士』</h4>
-              <p class="an-card__meta"><span class="an-card__author">マイクル・<wbr>コナリー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2009年受賞</span></p>
+              <p class="an-card__author">マイクル・<wbr>コナリー</p>
               <p class="an-card__catch">引き継いだ裁判の背後に、同業者殺しの謎</p>
               <div class="nm-tags"><span class="nm-tag">リーガル・スリラー</span><span class="nm-tag">ロサンゼルス</span><span class="nm-tag">ハリー・ボッシュも登場</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Brass Verdict</i></dd></div><div><dt>日本語版</dt><dd>講談社文庫（講談社）／古沢嘉通 訳／2012年・上下</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>一年間仕事を離れていた弁護士ミッキー・ハラーは、殺された同業者の案件を引き継ぐ。中には妻とその愛人を殺した罪に問われる映画会社の大物の裁判もあった。同業者殺しを追う刑事ハリー・ボッシュは、ハラーにも危険が迫っていると警告する。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>法廷での攻防と殺人事件の捜査を並行して描くリーガル・スリラー。コナリーの二大シリーズの主人公、ハラーとボッシュの共演も見逃せない。法廷ものと捜査ものの両方を楽しみたい人や、コナリー作品の入口を探している人に。</p>
-          <dl class="an-facts"><div><dt>映像化</dt><dd>Netflix『リンカーン弁護士』シーズン1（2022年）の原作</dd></div><div><dt>シリーズ</dt><dd>ミッキー・ハラー第2作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Brass Verdict</i></dd></div><div><dt>日本語版</dt><dd>講談社文庫（講談社）／古沢嘉通 訳／2012年・上下</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">一年間仕事を離れていた弁護士ミッキー・ハラーは、殺された同業者の案件を引き継ぐ。中には妻とその愛人を殺した罪に問われる映画会社の大物の裁判もあった。同業者殺しを追う刑事ハリー・ボッシュは、ハラーにも危険が迫っていると警告する。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">法廷での攻防と殺人事件の捜査を並行して描くリーガル・スリラー。コナリーの二大シリーズの主人公、ハラーとボッシュの共演も見逃せない。法廷ものと捜査ものの両方を楽しみたい人や、コナリー作品の入口を探している人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>Netflix『リンカーン弁護士』シーズン1（2022年）の原作</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>ミッキー・ハラー第2作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ebook">電子書籍で入手可能</span></p><p class="an-avail__detail">紙の本は新品の注文ができず、電子書籍で読めます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kodansha.co.jp/book/products/0000205835" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E7%9C%9F%E9%8D%AE%E3%81%AE%E8%A9%95%E6%B1%BA+%E3%83%AA%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%B3%E5%BC%81%E8%AD%B7%E5%A3%AB+%E3%83%9E%E3%82%A4%E3%82%AF%E3%83%AB%E3%83%BB%E3%82%B3%E3%83%8A%E3%83%AA%E3%83%BC&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784062771245" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2009">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1277,16 +1411,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000611895/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/611895.jpg" width="1728" height="2560" alt="『殺し屋を殺せ』の書影（クリス・ホルム）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2016年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『殺し屋を殺せ』</h4>
-              <p class="an-card__meta"><span class="an-card__author">クリス・<wbr>ホルム</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2016年受賞</span></p>
+              <p class="an-card__author">クリス・<wbr>ホルム</p>
               <p class="an-card__catch">殺し屋を狙う殺し屋に、追っ手が迫る</p>
               <div class="nm-tags"><span class="nm-tag">アクション・スリラー</span><span class="nm-tag">殺し屋</span><span class="nm-tag">追跡</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Killing Kind</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ文庫NV（早川書房）／田口俊樹 訳／2016年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>元特殊部隊員のマイケル・ヘンドリクスは、死んだことになったまま、標的にされた人物から依頼を受けて殺し屋を始末する仕事を続けている。商売を邪魔された犯罪組織は、腕利きの殺し屋を雇い、彼を消そうとする。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>殺し屋同士の追跡劇という明快な設定を軸にしたアクション・スリラー。スピード感のある犯罪小説を探している人に。続編『悪魔の赤い右手』にも邦訳がある。</p>
-          <dl class="an-facts"><div><dt>シリーズ</dt><dd>マイケル・ヘンドリクス第1作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Killing Kind</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ文庫NV（早川書房）／田口俊樹 訳／2016年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">元特殊部隊員のマイケル・ヘンドリクスは、死んだことになったまま、標的にされた人物から依頼を受けて殺し屋を始末する仕事を続けている。商売を邪魔された犯罪組織は、腕利きの殺し屋を雇い、彼を消そうとする。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">殺し屋同士の追跡劇という明快な設定を軸にしたアクション・スリラー。スピード感のある犯罪小説を探している人に。続編『悪魔の赤い右手』にも邦訳がある。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>マイケル・ヘンドリクス第1作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ebook">電子書籍で入手可能</span></p><p class="an-avail__detail">紙の本は新品の注文ができず、電子書籍で読めます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000611895/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=%E6%AE%BA%E3%81%97%E5%B1%8B%E3%82%92%E6%AE%BA%E3%81%9B+%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%BB%E3%83%9B%E3%83%AB%E3%83%A0&amp;i=digital-text" target="_blank" rel="noopener">Kindleストアで探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784150413958" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2016">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1300,16 +1439,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.hayakawa-online.co.jp/shop/g/g0000430101/" target="_blank" rel="noopener"><img src="https://www.hayakawa-online.co.jp/img/goods/L/430101.jpg" width="150" height="223" alt="『シティ・オブ・ボーンズ』の書影（マイクル・コナリー）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2003年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『シティ・オブ・ボーンズ』</h4>
-              <p class="an-card__meta"><span class="an-card__author">マイクル・<wbr>コナリー</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2003年受賞</span></p>
+              <p class="an-card__author">マイクル・<wbr>コナリー</p>
               <p class="an-card__catch">丘陵で見つかった骨が、20年前の事件を呼び起こす</p>
               <div class="nm-tags"><span class="nm-tag">警察小説</span><span class="nm-tag">白骨死体</span><span class="nm-tag">ロサンゼルス</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">City of Bones</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／古沢嘉通 訳／2005年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>元日、ロサンゼルスの丘陵で犬が人間の骨をくわえて帰ってくる。発掘されたのは20年前に埋められた少年の遺体だった。ハリー・ボッシュ刑事は、自らの子ども時代とも重なる事件に深くのめり込んでいく。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>古い記録を調べ、関係者を一人ずつ訪ねる地道な捜査が軸。事件への執着を通じて、ボッシュという刑事の生き方が見えてくる。派手な展開よりも、粘り強い捜査の積み重ねを味わいたい人に。</p>
-          <dl class="an-facts"><div><dt>映像化</dt><dd>ドラマ『BOSCH／ボッシュ』（Amazon Prime Video）シーズン1の主な原作</dd></div><div><dt>シリーズ</dt><dd>ハリー・ボッシュ第8作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">City of Bones</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／古沢嘉通 訳／2005年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">元日、ロサンゼルスの丘陵で犬が人間の骨をくわえて帰ってくる。発掘されたのは20年前に埋められた少年の遺体だった。ハリー・ボッシュ刑事は、自らの子ども時代とも重なる事件に深くのめり込んでいく。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">古い記録を調べ、関係者を一人ずつ訪ねる地道な捜査が軸。事件への執着を通じて、ボッシュという刑事の生き方が見えてくる。派手な展開よりも、粘り強い捜査の積み重ねを味わいたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>ドラマ『BOSCH／ボッシュ』（Amazon Prime Video）シーズン1の主な原作</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>ハリー・ボッシュ第8作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--ok">紙の本で入手可能</span></p><p class="an-avail__detail">新品で購入できます。電子書籍の販売は未確認です。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.hayakawa-online.co.jp/shop/g/g0000430101/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.amazon.co.jp/s?k=9784151752018&amp;i=stripbooks" target="_blank" rel="noopener">紙の本を探す<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=9784151752018" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2003">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1317,16 +1461,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-1986.jpg" width="244" height="350" alt="『泥棒のB』の書影（スー・グラフトン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">1986年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『泥棒のB』</h4>
-              <p class="an-card__meta"><span class="an-card__author">スー・<wbr>グラフトン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1986年受賞</span></p>
+              <p class="an-card__author">スー・<wbr>グラフトン</p>
               <p class="an-card__catch">単純な人捜しのはずが、消えた姉の謎へ</p>
               <div class="nm-tags"><span class="nm-tag">私立探偵</span><span class="nm-tag">失踪人捜し</span><span class="nm-tag">カリフォルニア</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">&quot;B&quot; Is for Burglar</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／嵯峨静江 訳／1987年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>カリフォルニアの架空の町サンタ・テレサで活動する私立探偵キンジー・ミルホーン。ある女性から、相続手続きに必要な署名を得るため、疎遠な姉を探してほしいと頼まれる。フロリダへ向かったはずの姉の足取りは、途中で途絶えていた。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>女性私立探偵を主人公にしたアルファベット・シリーズの第二作で、アンソニー賞の第一回受賞作。キンジーの率直でユーモアのある語り口にも注目したい。軽やかな語りの私立探偵小説から読み始めたい人に。</p>
-          <dl class="an-facts"><div><dt>シリーズ</dt><dd>キンジー・ミルホーン第2作（第1作『アリバイのA』から読む必要はありません）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">&quot;B&quot; Is for Burglar</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／嵯峨静江 訳／1987年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">カリフォルニアの架空の町サンタ・テレサで活動する私立探偵キンジー・ミルホーン。ある女性から、相続手続きに必要な署名を得るため、疎遠な姉を探してほしいと頼まれる。フロリダへ向かったはずの姉の足取りは、途中で途絶えていた。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">女性私立探偵を主人公にしたアルファベット・シリーズの第二作で、アンソニー賞の第一回受賞作。キンジーの率直でユーモアのある語り口にも注目したい。軽やかな語りの私立探偵小説から読み始めたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>キンジー・ミルホーン第2作（第1作『アリバイのA』から読む必要はありません）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E6%B3%A5%E6%A3%92%E3%81%AEB%20%E3%82%B0%E3%83%A9%E3%83%95%E3%83%88%E3%83%B3" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E6%B3%A5%E6%A3%92%E3%81%AEB" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1986">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1334,16 +1483,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.tsogen.co.jp/np/isbn/9784488153052/" target="_blank" rel="noopener"><img src="https://www.tsogen.co.jp/img/cover_image_l/15305.jpg" width="218" height="308" alt="『どこよりも冷たいところ』の書影（S・J・ローザン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">1998年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『どこよりも冷たいところ』</h4>
-              <p class="an-card__meta"><span class="an-card__author">S・<wbr>J・<wbr>ローザン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1998年受賞</span></p>
+              <p class="an-card__author">S・<wbr>J・<wbr>ローザン</p>
               <p class="an-card__catch">マンハッタンの建設現場に潜む犯罪</p>
               <div class="nm-tags"><span class="nm-tag">私立探偵</span><span class="nm-tag">潜入捜査</span><span class="nm-tag">ニューヨーク</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">No Colder Place</i></dd></div><div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／直良和美 訳／2002年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ニューヨークの私立探偵ビル・スミスは、旧友の頼みで高層ビルの建設現場に作業員として潜り込む。目的は相次ぐ盗難の調査。下請け作業員に疑いがかかるなか、現場は不穏さを増していく。ビルは相棒のリディア・チンと真相に迫る。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>中国系の女性探偵リディアと白人の男性探偵ビルが交互に語り手を務めるシリーズ。本作ではビルの視点から、ハードボイルド色の濃い捜査が描かれる。硬派な私立探偵小説と、相棒ものの魅力を両方楽しみたい人に。</p>
-          <dl class="an-facts"><div><dt>シリーズ</dt><dd>リディア・チン＆ビル・スミス第4作</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">No Colder Place</i></dd></div><div><dt>日本語版</dt><dd>創元推理文庫（東京創元社）／直良和美 訳／2002年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ニューヨークの私立探偵ビル・スミスは、旧友の頼みで高層ビルの建設現場に作業員として潜り込む。目的は相次ぐ盗難の調査。下請け作業員に疑いがかかるなか、現場は不穏さを増していく。ビルは相棒のリディア・チンと真相に迫る。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">中国系の女性探偵リディアと白人の男性探偵ビルが交互に語り手を務めるシリーズ。本作ではビルの視点から、ハードボイルド色の濃い捜査が描かれる。硬派な私立探偵小説と、相棒ものの魅力を両方楽しみたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>リディア・チン＆ビル・スミス第4作</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.tsogen.co.jp/np/isbn/9784488153052/" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E3%81%A9%E3%81%93%E3%82%88%E3%82%8A%E3%82%82%E5%86%B7%E3%81%9F%E3%81%84%E3%81%A8%E3%81%93%E3%82%8D%20%E3%83%AD%E3%83%BC%E3%82%B6%E3%83%B3" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E3%81%A9%E3%81%93%E3%82%88%E3%82%8A%E3%82%82%E5%86%B7%E3%81%9F%E3%81%84%E3%81%A8%E3%81%93%E3%82%8D" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1998">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1351,16 +1505,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-1988.jpg" width="352" height="500" alt="『魔力』の書影（トニイ・ヒラーマン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">1988年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『魔力』</h4>
-              <p class="an-card__meta"><span class="an-card__author">トニイ・<wbr>ヒラーマン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1988年受賞</span></p>
+              <p class="an-card__author">トニイ・<wbr>ヒラーマン</p>
               <p class="an-card__catch">ナバホの土地で交わる、二人の警官の捜査</p>
               <div class="nm-tags"><span class="nm-tag">警察小説</span><span class="nm-tag">ナバホ居留地</span><span class="nm-tag">アメリカ南西部</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Skinwalkers</i></dd></div><div><dt>日本語版</dt><dd>ミステリアス・プレス文庫（早川書房）／大庭忠男 訳／1990年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>広大なナバホ族の居留地で、関連の見えない殺人が続く。若い警官ジム・チーも何者かに命を狙われる。立場も考え方も異なるベテラン警部補ジョー・リープホーンとチーが、初めて手を組んで事件を追う。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>ナバホの伝統と現代の警察捜査が交わる独特の舞台設定。シリーズの二人の主人公がそろう作品としても注目したい。アメリカ南西部の風土と文化に根ざした警察小説を読みたい人に。</p>
-          <dl class="an-facts"><div><dt>映像化</dt><dd>テレビ映画『Skinwalkers』（2002年、米PBS）</dd></div><div><dt>シリーズ</dt><dd>リープホーン＆チー（通算第7作）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">Skinwalkers</i></dd></div><div><dt>日本語版</dt><dd>ミステリアス・プレス文庫（早川書房）／大庭忠男 訳／1990年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">広大なナバホ族の居留地で、関連の見えない殺人が続く。若い警官ジム・チーも何者かに命を狙われる。立場も考え方も異なるベテラン警部補ジョー・リープホーンとチーが、初めて手を組んで事件を追う。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">ナバホの伝統と現代の警察捜査が交わる独特の舞台設定。シリーズの二人の主人公がそろう作品としても注目したい。アメリカ南西部の風土と文化に根ざした警察小説を読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>テレビ映画『Skinwalkers』（2002年、米PBS）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>リープホーン＆チー（通算第7作）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E9%AD%94%E5%8A%9B%20%E3%83%92%E3%83%A9%E3%83%BC%E3%83%9E%E3%83%B3" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E9%AD%94%E5%8A%9B" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1988">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1374,16 +1533,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-1992.jpg" width="244" height="350" alt="『最後の刑事』の書影（ピーター・ラヴゼイ）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">1992年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『最後の刑事』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ピーター・<wbr>ラヴゼイ</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1992年受賞</span></p>
+              <p class="an-card__author">ピーター・<wbr>ラヴゼイ</p>
               <p class="an-card__catch">古都バースで、昔ながらの刑事が難事件に挑む</p>
               <div class="nm-tags"><span class="nm-tag">警察小説</span><span class="nm-tag">身元不明死体</span><span class="nm-tag">英国</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Last Detective</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／山本やよい 訳／1996年（初刊はHayakawa novels、1993年）</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>イングランド西部の古都バース近郊の湖で、身元不明の女性の遺体が見つかる。凶器も発見されない。捜査を率いるピーター・ダイヤモンド警視は、科学捜査を重視する組織の中で、聞き込みと勘を頼りに事件を追う。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>謎解きとともに、頑固で不器用なダイヤモンドの人物像を楽しめる英国警察小説。長く続くシリーズの第一作でもある。伝統的な英国の警察小説と、癖のある主人公が好きな人に。</p>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">イングランド西部の古都バース近郊の湖で、身元不明の女性の遺体が見つかる。凶器も発見されない。捜査を率いるピーター・ダイヤモンド警視は、科学捜査を重視する組織の中で、聞き込みと勘を頼りに事件を追う。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">謎解きとともに、頑固で不器用なダイヤモンドの人物像を楽しめる英国警察小説。長く続くシリーズの第一作でもある。伝統的な英国の警察小説と、癖のある主人公が好きな人に。</p>
+          </div>
           
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Last Detective</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ミステリ文庫（早川書房）／山本やよい 訳／1996年（初刊はHayakawa novels、1993年）</dd></div></dl>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E6%9C%80%E5%BE%8C%E3%81%AE%E5%88%91%E4%BA%8B%20%E3%83%A9%E3%83%B4%E3%82%BC%E3%82%A4" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E6%9C%80%E5%BE%8C%E3%81%AE%E5%88%91%E4%BA%8B" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1992">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1391,16 +1555,21 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-2001.jpg" width="343" height="500" alt="『処刑の方程式』の書影（ヴァル・マクダーミド）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">2001年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『処刑の方程式』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ヴァル・<wbr>マクダーミド</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2001年受賞</span></p>
+              <p class="an-card__author">ヴァル・<wbr>マクダーミド</p>
               <p class="an-card__catch">少女失踪から数十年。刑事が封じようとした過去</p>
               <div class="nm-tags"><span class="nm-tag">警察小説</span><span class="nm-tag">少女失踪</span><span class="nm-tag">二つの時代</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">A Place of Execution</i></dd></div><div><dt>日本語版</dt><dd>集英社文庫（集英社）／森沢麻里 訳／2000年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>1963年の冬、ダービーシャーの寒村で13歳の少女が姿を消す。若き警部ジョージ・ベネットは閉鎖的な村で捜査を進める。数十年後、ジャーナリストのキャサリン・ヒースコートが事件の書籍化を計画するが、協力的だったベネットは突然、出版の中止を求める。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>過去の捜査と現在の取材を組み合わせた英国ミステリ。緻密な捜査小説として始まった物語が、次第に異なる様相を見せる。構成の妙を味わいたい一冊。過去と現在が交錯する緻密なミステリが好きな人に。</p>
-          <dl class="an-facts"><div><dt>他賞</dt><dd>マカヴィティ賞 長編部門（2001年）</dd></div><div><dt>映像化</dt><dd>英ITVでドラマ化（2008年、全3話）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">A Place of Execution</i></dd></div><div><dt>日本語版</dt><dd>集英社文庫（集英社）／森沢麻里 訳／2000年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">1963年の冬、ダービーシャーの寒村で13歳の少女が姿を消す。若き警部ジョージ・ベネットは閉鎖的な村で捜査を進める。数十年後、ジャーナリストのキャサリン・ヒースコートが事件の書籍化を計画するが、協力的だったベネットは突然、出版の中止を求める。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">過去の捜査と現在の取材を組み合わせた英国ミステリ。緻密な捜査小説として始まった物語が、次第に異なる様相を見せる。構成の妙を味わいたい一冊。過去と現在が交錯する緻密なミステリが好きな人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg>他賞</dt><dd>マカヴィティ賞 長編部門（2001年）</dd></div><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M7.5 4v16M16.5 4v16M3.5 9h4M3.5 15h4M16.5 9h4M16.5 15h4"/></svg>映像化</dt><dd>英ITVでドラマ化（2008年、全3話）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E5%87%A6%E5%88%91%E3%81%AE%E6%96%B9%E7%A8%8B%E5%BC%8F%20%E3%83%9E%E3%82%AF%E3%83%80%E3%83%BC%E3%83%9F%E3%83%89" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E5%87%A6%E5%88%91%E3%81%AE%E6%96%B9%E7%A8%8B%E5%BC%8F" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2001">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1408,16 +1577,21 @@
           <div class="an-card__head">
             <a class="an-card__cover" href="https://www.kodansha.co.jp/book/products/0000203525" target="_blank" rel="noopener"><img src="https://dvs-cover.kodansha.co.jp/0000203525/hZrlCMUWKXDnDHecz2aCxVrtIkGOUA20PFqJxTlo.jpg" width="480" height="687" alt="『渇いた季節』の書影（ピーター・ロビンスン）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></a>
             <div class="an-card__headtext">
+              <p class="an-card__award">2000年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『渇いた季節』</h4>
-              <p class="an-card__meta"><span class="an-card__author">ピーター・<wbr>ロビンスン</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">2000年受賞</span></p>
+              <p class="an-card__author">ピーター・<wbr>ロビンスン</p>
               <p class="an-card__catch">水底から現れた村に眠る、戦時下の秘密</p>
               <div class="nm-tags"><span class="nm-tag">警察小説</span><span class="nm-tag">二つの時代</span><span class="nm-tag">ヨークシャー</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">In a Dry Season</i></dd></div><div><dt>日本語版</dt><dd>講談社文庫（講談社）／野の水生 訳／2004年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>日照りで干上がった貯水池から、かつて水没した村が姿を現す。廃墟で遊ぶ少年が白骨遺体を発見し、上層部に疎まれていたバンクス警部が捜査を任される。第二次世界大戦中の村で何が起きたのか。現代の捜査と、当時を知る女性作家の手記が交互に語られる。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>戦時下の暮らしと現代の捜査が少しずつ重なる、二つの時間軸を生かした謎解き。シリーズ途中の作品だが、単独でも読める。歴史の重なりを感じさせる英国の警察小説を読みたい人に。</p>
-          <dl class="an-facts"><div><dt>シリーズ</dt><dd>アラン・バンクス第10作（邦訳7作目）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">In a Dry Season</i></dd></div><div><dt>日本語版</dt><dd>講談社文庫（講談社）／野の水生 訳／2004年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">日照りで干上がった貯水池から、かつて水没した村が姿を現す。廃墟で遊ぶ少年が白骨遺体を発見し、上層部に疎まれていたバンクス警部が捜査を任される。第二次世界大戦中の村で何が起きたのか。現代の捜査と、当時を知る女性作家の手記が交互に語られる。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">戦時下の暮らしと現代の捜査が少しずつ重なる、二つの時間軸を生かした謎解き。シリーズ途中の作品だが、単独でも読める。歴史の重なりを感じさせる英国の警察小説を読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>アラン・バンクス第10作（邦訳7作目）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売および調査先での古書の出品は未確認です。図書館やほかの古書店もお探しください。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kodansha.co.jp/book/products/0000203525" target="_blank" rel="noopener">出版社の紹介ページ<span aria-hidden="true"> ↗</span></a><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E6%B8%87%E3%81%84%E3%81%9F%E5%AD%A3%E7%AF%80%20%E3%83%AD%E3%83%93%E3%83%B3%E3%82%B9%E3%83%B3" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E6%B8%87%E3%81%84%E3%81%9F%E5%AD%A3%E7%AF%80" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-2000">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
@@ -1425,22 +1599,28 @@
           <div class="an-card__head">
             <span class="an-card__cover"><img src="assets/images/anthony-cover-1990.jpg" width="286" height="500" alt="『セイレーンは死の歌をうたう』の書影（サラ・コードウェル）" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;span class=&quot;no-cover&quot;&gt;書影&lt;br&gt;準備中&lt;/span&gt;';" /></span>
             <div class="an-card__headtext">
+              <p class="an-card__award">1990年 アンソニー賞受賞</p>
               <h4 class="an-card__title">『セイレーンは死の歌をうたう』</h4>
-              <p class="an-card__meta"><span class="an-card__author">サラ・<wbr>コードウェル</span><span class="an-card__sep" aria-hidden="true">｜</span><span class="an-card__year">1990年受賞</span></p>
+              <p class="an-card__author">サラ・<wbr>コードウェル</p>
               <p class="an-card__catch">弁護士たちの軽妙な会話と、信託財産をめぐる謎</p>
               <div class="nm-tags"><span class="nm-tag">本格謎解き</span><span class="nm-tag">法曹ユーモア</span><span class="nm-tag">英国</span></div>
             </div>
+            <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Sirens Sang of Murder</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ポケット・ミステリ（早川書房）／松下祥子 訳／1991年</dd></div></dl>
           </div>
-          <p class="an-card__text"><span class="nm-card__label">あらすじ</span>ロンドンの若い法廷弁護士カントリップは、税務案件で英仏海峡のチャンネル諸島へ赴く。莫大な信託財産の行方を追ううち、関係者が次々と不審な死を遂げる。オックスフォードの法学者ヒラリー・テイマーは、カントリップから届く報告をもとに仲間の弁護士たちと推理を重ねる。</p>
-          <p class="an-card__text"><span class="nm-card__label">読みどころ</span>法曹界の皮肉に満ちた会話と、テイマーの気取った語り口が特徴。税法や遺言書の細部を謎解きに組み込んだ、遊び心のある英国本格ミステリ。会話の妙と知的なユーモアを楽しめる本格ミステリを読みたい人に。</p>
-          <dl class="an-facts"><div><dt>シリーズ</dt><dd>ヒラリー・テイマー第3作（前作を読んでいなくても楽しめます）</dd></div></dl>
-          <dl class="an-bibl"><div><dt>原題</dt><dd><i lang="en">The Sirens Sang of Murder</i></dd></div><div><dt>日本語版</dt><dd>ハヤカワ・ポケット・ミステリ（早川書房）／松下祥子 訳／1991年</dd></div></dl>
+          <div class="an-card__body">
+            <p class="an-card__label">あらすじ</p>
+            <p class="an-card__text">ロンドンの若い法廷弁護士カントリップは、税務案件で英仏海峡のチャンネル諸島へ赴く。莫大な信託財産の行方を追ううち、関係者が次々と不審な死を遂げる。オックスフォードの法学者ヒラリー・テイマーは、カントリップから届く報告をもとに仲間の弁護士たちと推理を重ねる。</p>
+            <p class="an-card__label">読みどころ</p>
+            <p class="an-card__text">法曹界の皮肉に満ちた会話と、テイマーの気取った語り口が特徴。税法や遺言書の細部を謎解きに組み込んだ、遊び心のある英国本格ミステリ。会話の妙と知的なユーモアを楽しめる本格ミステリを読みたい人に。</p>
+          </div>
+          <div class="an-facts"><p class="an-facts__title">作品関連情報</p><dl><div><dt><svg class="an-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg>シリーズ</dt><dd>ヒラリー・テイマー第3作（前作を読んでいなくても楽しめます）</dd></div></dl></div>
           <div class="an-avail"><p class="an-avail__head"><span class="an-avail__label">入手状況</span><span class="an-status an-status--unknown">新品・電子書籍の入手未確認</span></p><p class="an-avail__detail">新品・電子書籍の販売は未確認です。日本の古本屋では出品を確認しました。図書館の所蔵も検索できます。<span class="an-avail__date">（2026年12月10日確認）</span></p><p class="an-links"><a href="https://www.kosho.or.jp/products/list.php?mode=search&amp;search_word=%E3%82%BB%E3%82%A4%E3%83%AC%E3%83%BC%E3%83%B3%E3%81%AF%E6%AD%BB%E3%81%AE%E6%AD%8C%E3%82%92%E3%81%86%E3%81%9F%E3%81%86%20%E3%82%B3%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%83%AB" target="_blank" rel="noopener">古書を探す（日本の古本屋）<span aria-hidden="true"> ↗</span></a><a href="https://calil.jp/search?q=%E3%82%BB%E3%82%A4%E3%83%AC%E3%83%BC%E3%83%B3%E3%81%AF%E6%AD%BB%E3%81%AE%E6%AD%8C%E3%82%92%E3%81%86%E3%81%9F%E3%81%86" target="_blank" rel="noopener">図書館で探す（カーリル）<span aria-hidden="true"> ↗</span></a></p></div>
           <p class="ed-return"><a href="#cover-1990">↑ 歴代受賞作一覧に戻る</a></p>
         </article>
       </section>
 
       <h2 id="others">そのほかの歴代受賞作</h2>
+      <div class="an-others">
       <article class="ed-card ed-card--short" tabindex="-1" id="a-the-black-wolf">
         <div class="ed-card__top">
           <span class="ed-card__cover"><span class="no-cover no-cover--orig" role="img" aria-label="書影未掲載：The Black Wolf（ルイーズ・ペニー）"><span class="no-cover__title" lang="en">The Black Wolf</span><span class="no-cover__rule"></span><span class="no-cover__author">ルイーズ・ペニー</span><span class="no-cover__author-en" lang="en">Louise Penny</span><span class="no-cover__award">2026年 アンソニー賞受賞</span><span class="no-cover__note">書影未掲載</span></span></span>
@@ -1644,16 +1824,17 @@
           <p class="ed-return"><a href="#cover-1987">↑ 歴代受賞作一覧に戻る</a></p>
         </div>
       </article>
+      </div>
 
       <h2 id="authors">アンソニー賞を代表する作家たち</h2>
       <h3 class="ed-theme">受賞作の傾向</h3>
       <ul class="an-trends">
-        <li><b>アメリカの作品が中心</b>受賞作の多くはアメリカの作品です。英国のラヴゼイ、ロビンスン、マクダーミド、カナダのルイーズ・ペニーなども受賞しています。</li>
-        <li><b>シリーズ作品の受賞が多い</b>グラフトンのキンジー・ミルホーン、コナリーのハリー・ボッシュ、ペニーのガマシュ警部など、ファンに長く読まれてきたシリーズの一冊がたびたび選ばれています。</li>
-        <li><b>複数回の受賞者が多い</b>6人の作家が3回以上受賞しています（下のコラム参照）。</li>
-        <li><b>マカヴィティ賞との重なり</b>ミステリ愛好家団体の会員投票で選ばれるマカヴィティ賞とは受賞作がよく重なり、全41作のうち14作が両方を受賞しています。</li>
-        <li><b>エドガー賞との重なり</b>最優秀長編賞を両方で受けたのは『密造人の娘』『ありふれた祈り』『ブルーバード、ブルーバード』の3作です。CWAゴールド・ダガーとの重なりはありません。</li>
-        <li><b>近年の流れ</b>2020年代は、アメリカ南部の小さな町を舞台にしたS・A・コスビーの犯罪小説が3度受賞しています。</li>
+        <li class="an-trend"><span class="an-trend__top"><svg class="an-trend__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.6 3.6 5.5 3.6 8.5s-1 5.9-3.6 8.5c-2.6-2.6-3.6-5.5-3.6-8.5s1-5.9 3.6-8.5z"/></svg><span class="an-trend__fig" aria-hidden="true"><span class="an-trend__word">U.S.A.</span></span></span><b class="an-trend__title">アメリカの作品が中心</b><span class="an-trend__text">受賞作の多くはアメリカの作品です。英国のラヴゼイ、ロビンスン、マクダーミド、カナダのルイーズ・ペニーなども受賞しています。</span></li>
+        <li class="an-trend"><span class="an-trend__top"><svg class="an-trend__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="4" height="16" rx=".8"/><rect x="9.5" y="6" width="4" height="14" rx=".8"/><path d="M15.4 7.2l3.6-1 3 12.8-3.6 1z"/></svg><span class="an-trend__fig" aria-hidden="true"><span class="an-trend__word">SERIES</span></span></span><b class="an-trend__title">シリーズ作品の受賞が多い</b><span class="an-trend__text">グラフトンのキンジー・ミルホーン、コナリーのハリー・ボッシュ、ペニーのガマシュ警部など、ファンに長く読まれてきたシリーズの一冊がたびたび選ばれています。</span></li>
+        <li class="an-trend"><span class="an-trend__top"><svg class="an-trend__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.8" cy="9.6" r="2.6"/><path d="M15.6 14.4a4.6 4.6 0 0 1 5 5.1"/></svg><span class="an-trend__fig" aria-hidden="true">6<small>人</small></span></span><b class="an-trend__title">複数回の受賞者が多い</b><span class="an-trend__text">6人の作家が3回以上受賞しています（下のコラム参照）。</span></li>
+        <li class="an-trend"><span class="an-trend__top"><svg class="an-trend__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9.2" cy="12" r="5.8"/><circle cx="14.8" cy="12" r="5.8"/></svg><span class="an-trend__fig" aria-hidden="true">14<small> / 41作</small></span></span><b class="an-trend__title">マカヴィティ賞との重なり</b><span class="an-trend__text">ミステリ愛好家団体の会員投票で選ばれるマカヴィティ賞とは受賞作がよく重なり、全41作のうち14作が両方を受賞しています。</span></li>
+        <li class="an-trend"><span class="an-trend__top"><svg class="an-trend__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4"/><path d="M16 6h2.5a2.5 2.5 0 0 1-2.6 4"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5"/></svg><span class="an-trend__fig" aria-hidden="true">3<small>作</small></span></span><b class="an-trend__title">エドガー賞との重なり</b><span class="an-trend__text">最優秀長編賞を両方で受けたのは『密造人の娘』『ありふれた祈り』『ブルーバード、ブルーバード』の3作です。CWAゴールド・ダガーとの重なりはありません。</span></li>
+        <li class="an-trend"><span class="an-trend__top"><svg class="an-trend__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17l5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg><span class="an-trend__fig" aria-hidden="true">3<small>度</small></span></span><b class="an-trend__title">近年の流れ</b><span class="an-trend__text">2020年代は、アメリカ南部の小さな町を舞台にしたS・A・コスビーの犯罪小説が3度受賞しています。</span></li>
       </ul>
       <h3 class="ed-theme" id="authors-col">何度も選ばれてきた作家たち</h3>
       <figure class="an-chart" aria-labelledby="chart-cap"><figcaption id="chart-cap"><b>3回以上受賞した作家（長編部門）</b><span>6人で全41作のうち23作、約56％を占めます。</span></figcaption><ol class="an-chart__list"><li><a class="an-chart__row" href="#au-louise-penny"><span class="an-chart__name">ルイーズ・ペニー</span><span class="an-chart__track"><span class="an-chart__bar" style="--w:100.0%"></span></span><span class="an-chart__n">6回</span></a></li><li><a class="an-chart__row" href="#au-michael-connelly"><span class="an-chart__name">マイクル・コナリー</span><span class="an-chart__track"><span class="an-chart__bar" style="--w:66.7%"></span></span><span class="an-chart__n">4回</span></a></li><li><a class="an-chart__row" href="#au-laura-lippman"><span class="an-chart__name">ローラ・リップマン</span><span class="an-chart__track"><span class="an-chart__bar" style="--w:66.7%"></span></span><span class="an-chart__n">4回</span></a></li><li><a class="an-chart__row" href="#au-sue-grafton"><span class="an-chart__name">スー・グラフトン</span><span class="an-chart__track"><span class="an-chart__bar" style="--w:50.0%"></span></span><span class="an-chart__n">3回</span></a></li><li><a class="an-chart__row" href="#au-william-kent-krueger"><span class="an-chart__name">ウィリアム・ケント・クルーガー</span><span class="an-chart__track"><span class="an-chart__bar" style="--w:50.0%"></span></span><span class="an-chart__n">3回</span></a></li><li><a class="an-chart__row" href="#au-s-a-cosby"><span class="an-chart__name">S・A・コスビー</span><span class="an-chart__track"><span class="an-chart__bar" style="--w:50.0%"></span></span><span class="an-chart__n">3回</span></a></li></ol></figure>
@@ -1701,7 +1882,7 @@
       <li><a href="#start">最初の一冊を選ぶなら</a></li>
       <li><a href="#about">アンソニー賞とは</a></li>
       <li><a href="#list">歴代受賞作一覧</a></li>
-      <li><a href="#picks">海外ミステリ小説おすすめ24選</a>
+      <li><a href="#picks">アンソニー賞セレクト｜海外ミステリ小説おすすめ24選</a>
         <ol>
           <li><a href="#t-psycho">心理ミステリ・サスペンス</a></li>
           <li><a href="#t-noir">重厚な犯罪小説・ノワール</a></li>
