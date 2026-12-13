@@ -1888,6 +1888,89 @@ const books = [
     },
   },
   {
+    id: "antimemetics-division",
+    primarySection: "新着・注目の翻訳本",
+    titleJa: "反ミーム部門は存在しない",
+    titleOriginal: "There Is No Antimemetics Division",
+    author: "qntm",
+    country: "イギリス",
+
+    publisherJa: "早川書房",
+    labelJa: "ハヤカワ文庫SF",
+    translator: "鳴庭真人",
+    publicationDateJa: "2026年7月",
+    formatJa: "文庫",
+    translationStatus: "translated",
+    isbnJa: "9784150125264",
+
+    coverJa: "",
+    coverJaUrl: "https://www.hayakawa-online.co.jp/img/goods/L/12526.jpg",
+    coverOriginal: "",
+    coverOriginalUrl: "",
+    coverAlt: "『反ミーム部門は存在しない』書影",
+    purchaseUrl: "https://www.hayakawa-online.co.jp/shop/g/g0000012526/",
+
+    genre: ["SF", "ホラー"],
+    mood: ["SF", "ホラー"],
+    badges: ["日本語版あり", "話題の新刊"],
+    awards: [],
+    japanRecognition: [],
+    readerReaction: "",
+
+    adaptation: "",
+    section: ["新着・注目の翻訳本"],
+
+    // カードの紹介文（管理人の原稿。空行で段落を分ける）
+    summary: "ガツンとくるSFホラー小説。超常的な存在がこの世界にいる。それらは、どこまでも拡散するミーム性とは逆に、認識しづらく、記憶に残らない「反ミーム」性を持っている。そんな異常な存在「アンノウン」に、秘密組織〈機関〉の反ミーム部門で立ち向かう主人公たちを描いた作品です。\n\n" +
+      "あらすじを読んでもよくわからなかったので、逆に興味を持って手に取ってみました。すさまじい超常現象が次々に起こり、人類にとって絶体絶命のピンチからどう勝機を見出すのか。映像的な場面が多く、『X-ファイル』っぽさもあったり、アンノウンが引き起こす超常現象は、〈ジョジョ〉や〈HUNTER×HUNTER〉の「能力」を彷彿とさせたり。想像力をかき立てられて読む手が止まらない、エンタメ感満載の良作です。",
+    recommendedFor: "",
+
+    curatorPick: false,
+    weeklyPick: true,
+    weeklyIssue: "2026-12-13",
+    addedDate: "2026-12-13",
+    isNew: true,
+
+    hasAdminComment: true,
+    adminCommentTitle: "読後メモ",
+    adminComment: `【読後メモ】
+
+ガツンとくるSFホラー小説。超常的な存在がこの世界にいる。それらは、どこまでも拡散するミーム性とは逆に、認識しづらく、記憶に残らない「反ミーム」性を持っている。そんな異常な存在「アンノウン」に、秘密組織〈機関〉の反ミーム部門で立ち向かう主人公たちを描いた作品です。
+
+あらすじを読んでもよくわからなかったので、逆に興味を持って手に取ってみました。すさまじい超常現象が次々に起こり、人類にとって絶体絶命のピンチからどう勝機を見出すのか。映像的な場面が多く、『X-ファイル』っぽさもあったり、アンノウンが引き起こす超常現象は、〈ジョジョ〉や〈HUNTER×HUNTER〉の「能力」を彷彿とさせたり。想像力をかき立てられて読む手が止まらない、エンタメ感満載の良作です。`,
+
+    relatedBooks: [],
+    links: [],
+    editionsJa: [{"format": "文庫", "date": "2026年7月15日", "note": "ハヤカワ文庫SF、400ページ", "cover": true}],
+
+    // 作品詳細ページ（新デザイン）用。あらすじ・読みどころは年間ベスト（7位）の掲載文、書誌は早川書房の商品ページ（2026-12-13確認）
+    detail: {
+      "seoTitle": "『反ミーム部門は存在しない』あらすじ・感想｜qntm｜FICTION RADAR",
+      "seoDescription": "qntm『反ミーム部門は存在しない』のあらすじ・読みどころ・ネタバレなしの感想。記憶や記録から自らを消し去る存在「反ミーム」に、秘密組織の反ミーム部門が立ち向かう。「SCP財団」発のSFホラー。日本語版の書誌情報も紹介。",
+      "catch": "覚えていられない敵と、忘れ続ける組織",
+      "tags": [
+        "SF",
+        "ホラー"
+      ],
+      "synopsis": "人の記憶や記録から自らを消し去る、得体の知れない存在「反ミーム」。人類を守るため、その脅威にひそかに立ち向かう秘密組織の部門がある。しかし相手を認識しても、すぐに忘れてしまう。職員たちは、自分が何と戦っていたのかさえ覚えていられない。インターネット上の共同創作「SCP財団」から生まれた物語。",
+      "highlights": [
+        "「覚えていられない」という設定そのものが、物語の組み立てにまで入り込んでいるのが本作の面白さ。読んでいる側も、登場人物と同じように何かが抜け落ちていく感覚を味わうことになります。SFの発想とホラーの不気味さが混ざり合った、ジャンルの境目にある作品。インターネット発の物語が一冊の長篇として翻訳されたという点でも、今年の翻訳SFの中で異色の存在です。"
+      ],
+      "featuredIn": [
+        {
+          "label": "【2026年】海外小説おすすめ10選",
+          "note": "7位で紹介",
+          "url": "best-translated-fiction-2026.html#rank7"
+        },
+        {
+          "label": "【2026年】海外小説カタログ",
+          "note": "2026年7月の刊行作",
+          "url": "translated-fiction-2026.html#b-antimemetics-division"
+        }
+      ]
+    },
+  },
+  {
     id: "kioku-ni-nai-satsujin",
     primarySection: "サスペンス・犯罪小説",
     titleJa: "記憶にない殺人",
@@ -2325,6 +2408,7 @@ const STATIC_BOOK_IDS = [
   "alperton-angels",
   "yoake-madeni-dareka-ga",
   "kioku-ni-nai-satsujin",
+  "antimemetics-division",
 ];
 
 /* 作品詳細ページのURL（相対） */
@@ -2530,28 +2614,7 @@ function mainTitle(book) {
    ========================================================= */
 const TOP_CATALOG_STEP = 9; // TOPカタログの初期表示件数＝「もっと作品を見る」1回で追加する件数
 
-/* TOP「注目の海外小説」の先頭に固定で出す作品（作品データ books には含めない＝作品一覧・カテゴリ・作品詳細ページには出ない）。
-   カードは cardHtml() で共通デザイン。href でリンク先を指定、summary の空行（\n\n）で段落を分ける。
-   books-generator（plans/books-generator/render.js）も同じ並び（TOP_PICKS → 作品データの9作品）で静的カードを書き出す。2026-12-13 追加 */
-const TOP_PICKS = [
-  {
-    id: "top-antimemetics-division",
-    titleJa: "反ミーム部門は存在しない",
-    author: "qntm",
-    translationStatus: "translated",
-    publicationDateJa: "2026年7月",
-    coverJaUrl: "https://www.hayakawa-online.co.jp/img/goods/L/12526.jpg",
-    coverAlt: "『反ミーム部門は存在しない』書影",
-    href: "best-translated-fiction-2026.html#rank7",   // 年間ベスト（7位）の作品紹介へ
-    detail: { tags: ["SF", "ホラー"] },
-    summary: "ガツンとくるSFホラー小説。超常的な存在がこの世界にいる。それらは、どこまでも拡散するミーム性とは逆に、認識しづらく、記憶に残らない「反ミーム」性を持っている。そんな異常な存在「アンノウン」に、秘密組織〈機関〉の反ミーム部門で立ち向かう主人公たちを描いた作品です。\n\n" +
-      "あらすじを読んでもよくわからなかったので、逆に興味を持って手に取ってみました。すさまじい超常現象が次々に起こり、人類にとって絶体絶命のピンチからどう勝機を見出すのか。映像的な場面が多く、『X-ファイル』っぽさもあったり、アンノウンが引き起こす超常現象は、〈ジョジョ〉や〈HUNTER×HUNTER〉の「能力」を彷彿とさせたり。想像力をかき立てられて読む手が止まらない、エンタメ感満載の良作です。",
-  },
-];
-/* TOP初期表示のカード：固定の作品（TOP_PICKS）→ 作品データの新しい順に9作品 */
-function topCatalogList(catalog) {
-  return TOP_PICKS.concat(catalog.slice(0, TOP_CATALOG_STEP));
-}
+const TOP_FEATURED_COUNT = 10; // TOP「注目の海外小説」に出す作品数（作品データの追加日の新しい順。2026-12-13 9→10）
 const state = { query: "", genre: "all", activeSection: "all", topCount: TOP_CATALOG_STEP };
 
 /* 作品カード（一覧・TOP・カテゴリ共通。2026-12 作品詳細ページに合わせて整理）
@@ -2597,7 +2660,7 @@ function cardHtml(book) {
   const tags = (d.tags || []).slice(0, CARD_TAGS_MAX).map((t) => `<li>${escapeHtml(t)}</li>`).join("");
   const pub = cardPubLabel(book);
   return `
-  <a class="card card--v2" href="${book.href || bookUrl(book.id)}">
+  <a class="card card--v2" href="${bookUrl(book.id)}">
     ${coverHtml(book, "cover--card")}
     <div class="card__body">
       ${pub ? `<p class="card__date">${pub}</p>` : ""}
@@ -2705,10 +2768,10 @@ function renderIndex() {
   // 全作品を更新日の新しい順に、各作品1回だけ表示。まず12件、「もっと見る」で全件。
   // カテゴリは棚ではなくカード上のタグ＋一覧ページへの導線として扱う。
   const catalog = applyFilters(books.filter((b) => b.translationStatus === "translated"));
-  // TOP：注目の海外小説は先頭の固定作品（TOP_PICKS）＋9作品だけ。検索・絞り込み・追加表示は作品一覧ページ（books.html）に任せる。
+  // TOP：注目の海外小説は TOP_FEATURED_COUNT（10）作品だけ。検索・絞り込み・追加表示は作品一覧ページ（books.html）に任せる。
   // 「すべての作品を見る」リンクは index.html の固定HTML
   if (setHead("注目の海外小説", "いま話題の翻訳本や、いまあらためて注目したい海外小説を紹介します。")) {
-    root.innerHTML = `<div class="cards">${topCatalogList(catalog).map(cardHtml).join("")}</div>`;
+    root.innerHTML = `<div class="cards">${catalog.slice(0, TOP_FEATURED_COUNT).map(cardHtml).join("")}</div>`;
     initCovers(root);
     return;
   }
