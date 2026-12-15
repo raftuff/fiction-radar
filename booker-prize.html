@@ -970,6 +970,13 @@
       .bk-effect__card { grid-template-columns: 72px minmax(0, 1fr); }
       .bk-effect__cover img { width: 72px; }
     }
+
+    /* 2026-12-15 幅広のときだけタイトルを「世界が認めた／海外小説の傑作／ブッカー賞 歴代受賞作／全作紹介」で改行 */
+    .an-hero__title .br-wide { display: none; }
+    @media (min-width: 1281px) {
+      .an-hero__h1a .nb { display: inline; }
+      .an-hero__title .br-wide { display: inline; }
+    }
   </style>
 </head>
 <body id="top">
@@ -1010,7 +1017,7 @@
           <p class="an-hero__eyebrow">海外文学入門｜文学賞ガイド</p>
         </div>
         <div class="an-hero__head">
-          <h1 class="an-hero__title"><span class="an-hero__h1a"><span class="nb">世界が</span><span class="nb">認めた海外小説の傑作</span></span><span class="vh">｜</span><span class="an-hero__h1b"><span class="nb">ブッカー賞</span> <span class="nb">歴代受賞作</span> <span class="nb">全作紹介</span></span></h1>
+          <h1 class="an-hero__title"><span class="an-hero__h1a"><span class="nb">世界が</span><span class="nb">認めた<br class="br-wide">海外小説の傑作</span></span><span class="vh">｜</span><span class="an-hero__h1b"><span class="nb">ブッカー賞</span> <span class="nb">歴代受賞作</span> <span class="nb">全作紹介</span></span></h1>
           <p class="an-hero__meta">公開：<time datetime="2026-12-15">2026年12月15日</time>｜最終更新：<time datetime="2026-12-15">2026年12月15日</time>｜選・文：FICTION RADAR</p>
         </div>
         <div class="an-hero__leadbox">
